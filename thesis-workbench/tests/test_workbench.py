@@ -59,6 +59,40 @@ class PromptTests(unittest.TestCase):
             self.assertIn("Dùng thống nhất chuẩn riêng của bài", output)
             self.assertNotIn("Dùng thống nhất chuẩn Harvard", output)
 
+    def test_progressive_entry_and_mode_routing(self):
+        from project_gate import evaluate_gate
+        from build_prompt import TASKS
+        entry = (ROOT.parent / "SKILL.md").read_bytes()
+        self.assertLess(len(entry), 8 * 1024)
+        self.assertLess(len((ROOT / "PROMPT_LUAN_VAN.md").read_bytes()), 8 * 1024)
+        assert "PEEL" not in entry.decode()
+        assert "PEEL" not in (ROOT / "rules/core.vi.md").read_text()
+        for mode in ("assignment", "thesis"):
+            profile = {"mode": mode}
+            output = assemble("draft", profile)
+            self.assertIn("# Làm rõ dự án", output)
+            self.assertNotIn("# Viết phần luận văn", output)
+            self.assertEqual("# Assignment Mode" in output, mode == "assignment")
+            self.assertIn("mode", output)
+            self.assertFalse(evaluate_gate(profile, None, "draft")["can_execute"])
+        with self.assertRaises(ValueError):
+            assemble("draft", {"mode": "unknown"})
+
+    def test_draft_peel_is_conditional_and_review_detects_missing_reason(self):
+        draft = (ROOT / "prompts/07-draft.md").read_text()
+        review = (ROOT / "rules/review-criteria.vi.md").read_text()
+        self.assertIn("Analyse", draft)
+        self.assertIn("Không ép vào mở bài", draft)
+        self.assertIn("dẫn chứng có nguồn", review)
+        self.assertNotIn("PEEL", assemble("general"))
+        self.assertNotIn("PEEL", assemble("draft"))  # Gate chưa được xác nhận.
+        import json
+        profile = json.loads((ROOT / "examples/demo-project/project.json").read_text())
+        state = json.loads((ROOT / "examples/demo-project/project_state.json").read_text())
+        self.assertIn("PEEL", assemble("draft", profile, state=state))
+        self.assertNotIn("# Năm nhóm", assemble("draft", profile, state=state))
+        self.assertIn("# Năm nhóm", assemble("review", profile, state=state))
+
     def test_invalid_profiles_and_task_fail(self):
         with self.assertRaises(ValueError):
             assemble("unknown")
@@ -180,7 +214,7 @@ class RepositoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             copy = Path(tmp) / "repo"
             shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "output"))
-            path = copy / "rules/core.vi.md"
+            path = copy / "rules/entry.vi.md"
             path.write_text(path.read_text(encoding="utf-8") + "\nQuy tắc mới.\n", encoding="utf-8")
             self.assertTrue(any("chưa được sinh lại" in error for error in verify(copy)))
 

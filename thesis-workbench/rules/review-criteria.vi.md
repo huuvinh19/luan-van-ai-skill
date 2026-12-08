@@ -11,6 +11,8 @@ Lần từ từng yêu cầu của đề/rubric đến đoạn, bảng hoặc k�
 - **Áp dụng vào tình huống:** chi tiết nào của chính trường hợp đó làm cơ sở cho kết luận?
 - **Đề xuất:** biện pháp xử lý phát hiện nào, và vì sao phù hợp?
 
+Với đoạn thực sự cần phân tích/đánh giá, kiểm tra đủ luận điểm rõ, dẫn chứng có nguồn và giải thích tác động. Nếu mới kể lại hoặc nêu ý suông, đánh dấu cần viết lại phần đó; không ép PEEL vào đoạn giới thiệu, kết luận hoặc định nghĩa ngắn.
+
 Chỉ dùng câu hỏi tương ứng với yêu cầu thật. Tên mục hoặc độ dài không chứng minh bài đã đáp ứng.
 
 ## 2. Nguồn và dữ liệu

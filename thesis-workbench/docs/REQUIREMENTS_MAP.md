@@ -31,7 +31,7 @@
 
 Bảng này đối chiếu thiết kế chỉ dẫn với yêu cầu. Nó không phải kết quả đánh giá một luận văn cụ thể và không chứng nhận rằng mô hình luôn thực hiện đúng mọi chỉ dẫn.
 
-Kết quả đối chiếu nguồn, các điểm đã sửa và giới hạn còn lại: [đợt rà ngày 2026-10-17](AUDIT_2026-10-17.md).
+Kết quả đối chiếu nguồn, các điểm đã sửa và giới hạn còn lại: [đợt rà ngày 2026-10-17](../archive/AUDIT_2026-10-17.md).
 
 ## Bổ sung 2026-10-23: prompt và bộ nhớ dự án
 
@@ -47,4 +47,4 @@ Kết quả đối chiếu nguồn, các điểm đã sửa và giới hạn cò
 
 ## Bổ sung 2026-10-31: năm nhóm rà bài
 
-Cả năm yêu cầu mới được đưa vào rules/review-criteria.vi.md và được ghép vào SKILL.md, prompt tổng, mọi công đoạn. prompts/08-review.md, 09-citations.md và 14-self-review.md, CHECKLIST cùng mẫu self-review hướng dẫn áp dụng. Nhóm JSON tương ứng là content, source_verification, in_text_citations, reference_list và language_presentation; audit_self_review.py phát hiện nhóm thiếu hoặc trạng thái chưa kiểm tra bị giấu sau kết luận ready. Nguồn, câu dẫn và hình thức vẫn cần đọc/xem thực tế; code không tự xác minh chúng.
+Cả năm yêu cầu mới được đưa vào rules/review-criteria.vi.md và được nạp theo công đoạn review/citations/self-review, không nạp vào mọi prompt. prompts/08-review.md, 09-citations.md và 14-self-review.md, CHECKLIST cùng mẫu self-review hướng dẫn áp dụng. Nhóm JSON tương ứng là content, source_verification, in_text_citations, reference_list và language_presentation; audit_self_review.py phát hiện nhóm thiếu hoặc trạng thái chưa kiểm tra bị giấu sau kết luận ready. Nguồn, câu dẫn và hình thức vẫn cần đọc/xem thực tế; code không tự xác minh chúng.

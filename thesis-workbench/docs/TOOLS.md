@@ -83,3 +83,5 @@ Script không gọi mô hình để chọn prompt, không tự ghi prompt hoặc
 ## Kiểm tra hồ sơ năm nhóm từ 1.3.1
 
 Với review_type=academic, audit_self_review.py yêu cầu mọi tiêu chí có review_area hợp lệ và đủ năm nhóm. Nhóm thiếu hoặc chưa kiểm tra ngăn kết luận ready_for_scope; not_checked phải có việc cần làm và giới hạn. Báo cáo không ghi review_type được xử lý như general để giữ tương thích hồ sơ công cụ cũ. clear chỉ cho biết các khai báo nhất quán, không có nghĩa AI đã đọc nguồn, xem bố cục hoặc chấm bài đúng.
+
+Chọn nhanh chế độ bằng trường `"mode": "assignment"` hoặc `"mode": "thesis"` trong project.json. Chỉ module của task hiện tại được ghép; không cần nạp 14 module một lúc.

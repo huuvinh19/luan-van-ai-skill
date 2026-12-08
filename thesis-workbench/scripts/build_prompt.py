@@ -52,15 +52,9 @@ SUPERSEDED_REVIEW_MODULES = {
 
 
 def shared_rules(root: Path, style: str = "Harvard") -> list[str]:
-    core = (root / "rules/core.vi.md").read_text(encoding="utf-8")
-    if core.count("{{CITATION_STYLE}}") != 1:
-        raise ValueError("Quy tắc phải có đúng một biến CITATION_STYLE.")
+    entry = (root / "rules/entry.vi.md").read_text(encoding="utf-8").rstrip()
     label = "riêng của bài" if style == "custom" else style
-    sections = [core.replace("{{CITATION_STYLE}}", label).rstrip()]
-    for name in ("project-dialogue.vi.md", "project-memory.vi.md", "request-refinement.vi.md",
-                 "candid-review.vi.md", "review-criteria.vi.md"):
-        sections.append((root / "rules" / name).read_text(encoding="utf-8").rstrip())
-    return sections
+    return [entry, f"Dùng thống nhất chuẩn {label} theo đề/mẫu giảng viên; với kiểu tác giả–năm mặc định, dẫn ở cuối câu trước dấu chấm. Không tự áp kiểu này cho chuẩn đánh số."]
 
 
 def review_state_view(state: dict, root: Path) -> dict:
@@ -106,12 +100,17 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
     gate = evaluate_gate(profile, state, task)
     style = (profile or {}).get("citation_style", "Harvard")
     sections = shared_rules(root, style)
+    mode = (profile or {}).get("mode", "thesis")
+    if mode == "assignment":
+        sections.append((root / "rules/assignment-mode.vi.md").read_text(encoding="utf-8").rstrip())
     if style == "custom" and not (profile.get("instructor_citation_guide") or "").strip():
         sections.append("Hồ sơ chọn chuẩn riêng nhưng chưa cung cấp mẫu. "
                         "Hỏi tên chuẩn hoặc xin đoạn mẫu trước khi định dạng phần chưa rõ. "
                         "Vẫn có thể đối chiếu nhận định với nguồn và phát hiện mục trùng.")
     selected_task = "outline" if gate["status"] == "plan" else task if gate["can_execute"] or task in {"intake", "clarify"} else "clarify"
     sections.append((root / "prompts" / TASKS[selected_task]).read_text(encoding="utf-8").rstrip())
+    if selected_task in {"review", "self-review", "citations"}:
+        sections.append((root / "rules/review-criteria.vi.md").read_text(encoding="utf-8").rstrip())
     sections.append(
         "# Trạng thái chuẩn bị công việc\n\n"
         "Trạng thái dưới đây kiểm tra các khai báo trong hồ sơ, không chứng minh mô hình đã hiểu đúng. "

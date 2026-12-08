@@ -19,7 +19,7 @@ Luồng mới bắt buộc chọn/giữ prompt sau bối cảnh, lấy đề/ti�
 
 Ba hội thoại mới chỉ được giao skill và yêu cầu thực tế giả lập, không nhận đáp án hoặc chẩn đoán. Marketing chọn review rồi xin đề/bài/mục tiêu, giữ phạm vi và xuất lại được prompt, bảy yêu cầu cùng dàn ý trước xác nhận. IT chọn outline, liên kết yêu cầu với kế hoạch; khi tiền phạt trở thành bắt buộc, cập nhật yêu cầu cũ và nêu cách tính chưa được cung cấp. Ca chỉ sửa prompt vẫn giữ biến và không chạy phỏng vấn hay viết bài. Đây là kiểm thử hữu hạn trong cùng mô hình mặc định, không phải chứng nhận đa mô hình hoặc trí nhớ vĩnh viễn.
 
-Đầu vào, phản hồi và kết quả công cụ nằm trong [nhật ký 1.3.0](project-memory-validation-2026-10-23.json). Công cụ vẫn chỉ kiểm tra khai báo; phải đọc đề/bài thật để xác nhận đầy đủ yêu cầu và chất lượng nguồn. Hồ sơ cũ thiếu trường mới cần bổ sung từ dữ kiện thực tế, không tự tạo prompt, tiêu chí hoặc xác nhận cho một dự án thật.
+Đầu vào, phản hồi và kết quả công cụ nằm trong [nhật ký 1.3.0](../archive/project-memory-validation-2026-10-23.json). Công cụ vẫn chỉ kiểm tra khai báo; phải đọc đề/bài thật để xác nhận đầy đủ yêu cầu và chất lượng nguồn. Hồ sơ cũ thiếu trường mới cần bổ sung từ dữ kiện thực tế, không tự tạo prompt, tiêu chí hoặc xác nhận cho một dự án thật.
 
 ## Cập nhật 1.3.1 — 2026-10-31
 
@@ -27,7 +27,7 @@ Ba hội thoại mới chỉ được giao skill và yêu cầu thực tế gi�
 
 Thêm năm kiểm tra cho báo cáo đủ nhóm, nhóm thiếu, nhóm sai kiểu/tên, khai báo giới hạn khi chưa xem bố cục và exit code CLI. Tổng cộng 66/66 unit/integration tests đạt; bản sinh, snapshot, module, giấy phép, liên kết và metadata của skill đã cài đều qua kiểm tra.
 
-Một hội thoại mới đã chọn review, xác nhận phạm vi rồi chấm/sửa theo đủ năm nhóm: sửa phép tính 12/20 thành 60%; bác suy rộng/nhân quả; nhận ra citation lệch năm, entry thiếu, nguồn lặp/không dùng; không nhận đã xác minh nguồn hoặc xem định dạng từ văn bản thuần. Đầu vào và phản hồi ở additional_runs của [nhật ký hành vi](behavior-samples.json). Đây là kiểm thử hữu hạn, không chứng nhận đa mô hình hay khả năng kiểm chứng nguồn/bố cục khi không truy cập được chúng.
+Một hội thoại mới đã chọn review, xác nhận phạm vi rồi chấm/sửa theo đủ năm nhóm: sửa phép tính 12/20 thành 60%; bác suy rộng/nhân quả; nhận ra citation lệch năm, entry thiếu, nguồn lặp/không dùng; không nhận đã xác minh nguồn hoặc xem định dạng từ văn bản thuần. Đầu vào và phản hồi ở additional_runs của [nhật ký hành vi](../archive/behavior-samples.json). Đây là kiểm thử hữu hạn, không chứng nhận đa mô hình hay khả năng kiểm chứng nguồn/bố cục khi không truy cập được chúng.
 
 ## Cập nhật 1.4.0 — 2026-11-19
 
@@ -50,3 +50,7 @@ Bản mới có một [bộ tiêu chí](../rules/review-criteria.vi.md) cho báo
 Đã thử chín phiên bản module chung cũ tìm thấy trong lịch sử, mỗi phiên bản với và không có ghi chú riêng (18 đầu vào). Mẫu cũ được dẫn về bản hiện hành, ghi chú riêng còn nguyên và hồ sơ gốc không bị sửa. Bốn kiểm tra hồi quy mới gồm: module hiện hành không nhân đôi; giữ phần rubric viết thêm; không rút mất prompt đã biên tập; không đưa nội dung module chấm vào bước chờ xác nhận. Tổng 72 kiểm tra tự động đạt.
 
 Hai bài thử bằng văn bản trong hai cuộc trao đổi riêng: (1) chấm toàn một đoạn về chương trình tích điểm: phân biệt tỷ lệ đúng với kết luận nhân quả thiếu căn cứ, xác nhận vị trí dấu dẫn đúng, nhận ra mục danh mục bị lặp và nêu giới hạn khi chưa thấy tệp định dạng; (2) kiểm tra lại một câu có hai nhận xét trước đó: xác nhận đã có đủ tử số/mẫu số và sửa “10%” thành “10 điểm phần trăm”, chỉ trả một câu và một ghi chú. Đây là kiểm tra trên dữ liệu bài tập, không phải chứng nhận mọi đầu ra đều hết lặp.
+
+## Bản 1.5.0 — 2026-12-08
+
+SKILL.md chỉ còn phần định tuyến và quy tắc ngắn; prompt tổng không chứa đủ 14 module. Chọn Assignment Mode (4 bước) hoặc Thesis Mode (module theo công đoạn). PEEL chỉ trong module viết, và bộ rà chỉ xuất hiện lúc review/citations/self-review. Các biên bản kiểm thử cũ được chuyển sang ../archive/; không đổi nội dung snapshot nguồn hoặc dữ liệu mẫu.

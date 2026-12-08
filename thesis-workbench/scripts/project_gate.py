@@ -23,6 +23,8 @@ def validate_profile(profile: dict) -> None:
     if profile.get("citation_style", "Harvard") not in CITATION_STYLES:
         raise ValueError("Chọn một citation_style: " + ", ".join(CITATION_STYLES)
                          + ". Với chuẩn khác, chọn custom và ghi tên/mẫu trong instructor_citation_guide.")
+    if profile.get("mode", "thesis") not in ("thesis", "assignment"):
+        raise ValueError("mode chỉ nhận thesis hoặc assignment.")
     limit = profile.get("word_limit")
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("word_limit phải là số nguyên dương hoặc null.")

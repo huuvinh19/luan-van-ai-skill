@@ -7,3 +7,7 @@ Giữ đúng dữ liệu và trải nghiệm thực tế người viết cung c�
 Gắn trích dẫn theo chuẩn đã chốt với câu/ý dùng nguồn và cập nhật danh mục tương ứng. Nếu thiếu bằng chứng, xử lý phần đó theo yêu cầu đã thống nhất, đồng thời nêu giới hạn ở ghi chú riêng. Trả phần dùng trong bài tách khỏi nhận xét.
 
 Trước khi viết, đọc lại active_prompt, project_memory và known_errors liên quan. Đối chiếu từng đoạn với mã yêu cầu và mục dàn ý; dùng đề/rubric gốc để phát hiện cả lỗi của dàn ý. Sau khi sửa, cập nhật hồ sơ và kiểm tra lại phần thay đổi. Không ghi nhật ký hoặc bảng tự kiểm vào phần nộp bài.
+
+## PEEL chỉ khi cần lập luận sâu
+
+Với đoạn thân bài thực sự yêu cầu Analyse hoặc Evaluate/Critically Evaluate (thường gắn Merit/Distinction), dùng PEEL như kiểm tra tư duy: luận điểm rõ → dẫn chứng/số liệu có nguồn phù hợp → giải thích tác động → liên kết với câu hỏi. Không ép vào mở bài, kết bài, giới thiệu doanh nghiệp, bảng SWOT/4P/PESTEL hoặc định nghĩa ngắn mức Pass. Viết tự nhiên: không ghi nhãn “Luận điểm/Dẫn chứng”, không lặp kiểu mở câu; brief và rubric luôn đứng trên công thức.

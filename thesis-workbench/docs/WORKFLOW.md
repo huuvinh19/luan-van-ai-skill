@@ -12,3 +12,5 @@
 Bộ nhớ gồm project.json, project_state.json và progress.md khi có file; trong chat giữ hồ sơ bằng văn bản. Không gọi đó là trí nhớ vĩnh viễn hoặc nhận đã lưu file chưa thực sự lưu. Mẫu và ví dụ công khai không chứa dữ kiện của người viết.
 
 Quy tắc chọn prompt và bộ nhớ nằm trong prompt tổng và SKILL.md, nên AI đọc tệp cốt lõi vẫn thực hiện được mà không chạy script. Công cụ [audit](TOOLS.md) chỉ kiểm tra hồ sơ khai báo; chiều sâu, độ đúng nguồn và mức P/M/D vẫn phải đối chiếu bài thực tế. Xem [CHECKLIST](CHECKLIST.md) khi tự rà.
+
+Assignment Mode dùng [luồng bốn bước](../rules/assignment-mode.vi.md); Thesis Mode dùng công đoạn phù hợp trong bộ module, không cần chạy tất cả.

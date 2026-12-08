@@ -110,11 +110,11 @@ class SelfReviewTests(unittest.TestCase):
         self.report["grade"] = {"value": "D", "criterion_ids": ["UNKNOWN"]}
         self.assertTrue({"invalid_criterion_id", "grade_without_criteria"}.issubset(self.codes()))
 
-    def test_candid_review_policy_is_wired_into_every_task(self):
+    def test_candid_review_core_hint_is_wired_into_every_task(self):
         for task in TASKS:
             with self.subTest(task=task):
                 content = assemble(task)
-                self.assertIn("# Phản biện có căn cứ, trò chuyện có cá tính và tự rà công tâm", content)
+                self.assertIn("phản biện bằng căn cứ", content)
 
 
 if __name__ == "__main__":
