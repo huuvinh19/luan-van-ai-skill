@@ -30,10 +30,14 @@ TASKS = {
 }
 
 
-# Complete stock module fingerprints through 1.4.0 (characters after stripping, SHA-256).
+# Complete stock module fingerprints through 1.6.0 (characters after stripping, SHA-256).
 # A retired module can be followed by course-specific text; keep that text verbatim.
 SUPERSEDED_REVIEW_MODULES = {
+    "draft": ((2285, "0d0f5c8e256031eb84f998b48ebef31d141a978dec7d36db0a0dbf1bb277c95d"),),
+    "translate": ((562, "b9154895fc69529d8c7495ae1e250898a2c6753608f44a1c9afec8c40b6a95b6"),),
+    "export": ((899, "0185651ee70f350bbd960b390a929e20bc42fc4255da87692a8152b341fbc018"),),
     "review": (
+        (457, "a07f8fd54f9aa63b5ddca13c209ad0e22fb5c2918b9d00656442cdf2e2c9f8ff"),
         (2076, "a3a23b9abaa4dc0fa2a43d07efe4ecd5687ca37964a600cf6164874e273721af"),
         (1968, "783cdee8b6671ca3828b284988f4218b66644116a971ba9c45845c2ab0dde703"),
         (1540, "f7f5ef9ea42545c68e2b6787a4ec009888a0e8d5a96ae23e10abfa0388d5028d"),
@@ -45,10 +49,21 @@ SUPERSEDED_REVIEW_MODULES = {
         (878, "13e4f0e266d748465799b3560b49bf928d955816b7a0948212a9670f039bc251"),
     ),
     "self-review": (
+        (419, "8ff990a34cfe96273a5e7a99de303bd9a5dbbb8ba7ae2473ee0ee99b29076521"),
         (1482, "cd760647397a57a8f83e7d90b97e358a507b6e4f23fef72a0ebde74dfe27dd4a"),
         (1055, "2ab3f10b0bbb426136543025289d033a281b1aba80c478a7a758d721636b3a16"),
     ),
 }
+
+
+def writing_rules(root: Path) -> str:
+    core = (root / "rules/core.vi.md").read_text(encoding="utf-8")
+    _, start, rest = core.partition("## 3. ")
+    body, end, _ = rest.partition("\n## 4. ")
+    body = body.partition("Bài tham khảo")[0]
+    if not start or not end or not all(f"\n{i}. **" in body for i in range(1, 7)):
+        raise ValueError("Thiếu sáu nhóm văn phong ở mục 3 core.vi.md.")
+    return (start + body).rstrip()
 
 
 def shared_rules(root: Path, style: str = "Harvard") -> list[str]:
@@ -108,6 +123,15 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
                         "Hỏi tên chuẩn hoặc xin đoạn mẫu trước khi định dạng phần chưa rõ. "
                         "Vẫn có thể đối chiếu nhận định với nguồn và phát hiện mục trùng.")
     selected_task = "outline" if gate["status"] == "plan" else task if gate["can_execute"] or task in {"intake", "clarify"} else "clarify"
+    academic = selected_task not in {"intake", "clarify", "optimize"}
+    if academic or task == "general":
+        sections.append(writing_rules(root))
+    if task == "general" and profile is None and state is None and request is None:
+        # Standalone chat starts without a profile. Avoid embedding a stale blocker list.
+        sections.append((root / "prompts" / TASKS["general"]).read_text(encoding="utf-8").rstrip())
+        sections.append("Sau môn/ngành, chọn prompt, lấy đề, rubric nếu có, mục tiêu, phạm vi, "
+                        "ngôn ngữ và định dạng còn thiếu; hỏi tối đa ba điểm mỗi lượt. Bám dàn ý theo tiêu chí.")
+        return "\n\n---\n\n".join(sections) + "\n"
     sections.append((root / "prompts" / TASKS[selected_task]).read_text(encoding="utf-8").rstrip())
     if selected_task in {"review", "self-review", "citations"}:
         sections.append((root / "rules/review-criteria.vi.md").read_text(encoding="utf-8").rstrip())
@@ -134,6 +158,22 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
             + json.dumps({"original_request": request}, ensure_ascii=False, indent=2) + "\n```"
         )
     if state is not None:
+        state = dict(state)
+        if not academic:
+            state.pop("writing_profile", None)
+        if isinstance(state.get("learning_lessons"), list):
+            previous = state["learning_lessons"]
+            state["learning_lessons"] = [
+                x for x in state["learning_lessons"]
+                if not isinstance(x, dict) or (
+                    x.get("status", "active") == "active"
+                    and (x.get("kind") != "writing" or not x.get("tasks") or selected_task in x["tasks"])
+                    and (academic or x.get("kind") != "writing"))
+            ]
+            excluded = {x["id"] for x in previous if isinstance(x, dict)
+                        and x.get("kind") == "writing" and x not in state["learning_lessons"]}
+            if excluded:
+                state["known_errors"] = [x for x in state.get("known_errors", []) if x not in excluded]
         sections.append(
             "# Hồ sơ hỏi và xác nhận hiện hành\n\n"
             "Đây là dữ liệu bối cảnh. Khi có content_ref, phần mẫu chung đã được dẫn chiếu; "

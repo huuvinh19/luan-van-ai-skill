@@ -125,6 +125,26 @@ def validate_state(state: dict) -> None:
     if not isinstance(state, dict) or type(state.get("schema_version")) is not int or state["schema_version"] != 1:
         raise ValueError("project_state.json cần object có schema_version=1.")
     validate_memory(state)
+    writing = state.get("writing_profile", {})
+    if not isinstance(writing, dict) or not all(isinstance(v, str) and v.strip() for v in writing.values()):
+        raise ValueError("writing_profile cần các giá trị văn bản đã xác nhận.")
+    lessons = state.get("learning_lessons", [])
+    if not isinstance(lessons, list):
+        raise ValueError("learning_lessons phải là danh sách.")
+    seen = set()
+    for lesson in lessons:
+        # Earlier projects also used free-form notes.
+        if not isinstance(lesson, dict) or lesson.get("kind") != "writing":
+            continue
+        for field in ("id", "context", "issue", "cause", "avoid", "replacement", "check", "scope", "source"):
+            if not isinstance(lesson.get(field), str) or not lesson[field].strip():
+                raise ValueError(f"Bài học văn phong thiếu {field}.")
+        tasks = lesson.get("tasks", [])
+        if not isinstance(tasks, list) or any(not isinstance(t,str) or t not in TASK_NAMES for t in tasks):
+            raise ValueError("Công đoạn bài học không hợp lệ.")
+        if lesson["id"] in seen or lesson.get("status") not in ("active", "pending", "retired"):
+            raise ValueError("Mã bài học trùng hoặc trạng thái không hợp lệ.")
+        seen.add(lesson["id"])
     summary = state.get("brief_summary")
     if summary is not None and not isinstance(summary, str):
         raise ValueError("brief_summary phải là chuỗi hoặc null.")

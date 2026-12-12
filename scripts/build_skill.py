@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 WORKBENCH = ROOT / "thesis-workbench"
 sys.path.insert(0, str(WORKBENCH / "scripts"))
-from build_prompt import assemble, shared_rules
+from build_prompt import assemble
 
 PREFIX = """---
 name: luan-van-ai-skill
@@ -27,6 +27,8 @@ ROUTE = """## Chọn chế độ
 - Người học có thể yêu cầu đổi chế độ; giữ những thông tin và yêu cầu còn hiệu lực.
 
 ## Nạp đúng phần cần làm
+
+Trước khi xử lý văn bản học thuật ở cả hai chế độ, đọc [mục 3 bắt buộc](thesis-workbench/rules/core.vi.md#3-viết-rõ-ràng-và-nhất-quán) nếu chưa nạp; dùng lại trong lượt biên tập.
 
 Đọc [quy tắc hỏi dự án](thesis-workbench/rules/project-dialogue.vi.md) và [bộ nhớ/prompt](thesis-workbench/rules/project-memory.vi.md) khi bắt đầu hoặc đổi phạm vi. Chỉ mở module tương ứng trong [danh mục](thesis-workbench/prompts/README.md): 01–02 khi tiếp nhận/lập dàn ý, 03–06 khi thật sự nghiên cứu hoặc phân tích, 07 khi viết, 08/14 khi chấm/tự rà, 09 khi xử lý nguồn; 10–13 khi dịch/xuất/tối ưu/làm rõ. Khi rà bài, đọc [năm nhóm kiểm tra](thesis-workbench/rules/review-criteria.vi.md); khi dùng nguồn, đọc [chính sách trích dẫn](thesis-workbench/docs/CITATION_POLICY.md). Đọc [phản biện](thesis-workbench/rules/candid-review.vi.md) khi nhận xét; chi tiết khác xem tài liệu liên kết từ module được chọn.
 

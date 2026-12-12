@@ -43,3 +43,21 @@ Khi có yêu cầu mới, cập nhật hồ sơ, yêu cầu và dàn ý bị ả
 Ghi trong project_state.json, mục learning_lessons; không lập kho thứ hai chồng lên hồ sơ. Mỗi mục có mã, vị trí/tình huống, biểu hiện, nguyên nhân (hoặc nghi vấn), cách đã sửa, điều cấm, hành vi thay thế, cách kiểm, phạm vi (đoạn/dự án/dùng chung), trạng thái (pending/active/retired) và căn cứ xác nhận. Ghi khi có lỗi, feedback, thay đổi quy tắc hoặc quyết định có giá trị dùng lại. Giữ bài học sau khi đã sửa; nếu tái diễn, bổ sung lần xảy ra và đổi cách phòng thay vì lập bản sao. Hợp nhất trùng ý; quy tắc bị thay thế chuyển retired. Chỉ dùng mục active đúng phạm vi; quy tắc dùng chung cần xác nhận, không suy rộng từ một yêu cầu cục bộ.
 
 Trước khi làm, truy xuất yêu cầu, quyết định, nguồn đã kiểm và bài học liên quan, kể cả lỗi cùng loại ở chương khác. Không nạp cả hồ sơ cho một câu; kiểm lại nguồn khi phiên bản, phạm vi hoặc bằng chứng đổi. Sau khi sửa, đối chiếu những mục phụ thuộc trực tiếp và áp dụng cách kiểm của bài học liên quan. Nếu không có nơi lưu, giữ trong ngữ cảnh và trả bản bàn giao gồm quyết định, phiên bản, bài học còn hiệu lực và câu hỏi mở. Chỉ khẳng định đã lưu khi thực sự lưu được; không đưa hồ sơ riêng vào repo public.
+
+## Project Writing Profile
+
+Trong project_state.json riêng, writing_profile là object tùy chọn. Chỉ ghi trường đã xác nhận bằng chuỗi: language, variant, level, terminology, length, depth, paragraphs, argument, headings, bullets, tables, punctuation, citation, avoid, samples, instructor. Mô tả đặc điểm mẫu đã duyệt thay vì chép mẫu. Nếu xung đột với đề hoặc project.json, hỏi lại phần ảnh hưởng trước khi dùng; đừng suy đoán từ một lần sửa.
+
+Ví dụ minh họa cách cập nhật cùng hồ sơ (không thay thế các trường khác):
+
+```json
+{
+  "writing_profile": {"variant":"British English","samples":"Mở bằng kết quả đo, rồi giải thích giới hạn."},
+  "known_errors": ["W1"],
+  "learning_lessons": [
+    {"kind":"writing","id":"W1","context":"Đánh giá thử nghiệm","issue":"Gọi chênh lệch là tác động","cause":"Có thể đã bỏ qua thiết kế quan sát","avoid":"Không suy nhân quả","replacement":"Nêu chênh lệch và giới hạn","check":"Có đối chứng phù hợp không?","scope":"Dự án này","status":"active","source":"Phản hồi đã xác nhận"}
+  ]
+}
+```
+
+Khi phát hiện lỗi có thể tái diễn, tìm theo ngữ cảnh và biểu hiện trước khi thêm; known_errors chỉ dẫn mã một lần. Nếu lặp, cập nhật nguyên nhân, cách sửa và phép kiểm cùng mã. Dùng tasks tùy chọn để giới hạn công đoạn (ví dụ ["draft","review","self-review"]); bỏ trống nếu áp dụng xuyên bước. Đọc đúng scope trước khi áp dụng; bỏ mã hết hiệu lực khỏi known_errors. Ghi vào tệp dự án riêng nếu có quyền, đọc lại bằng load_state trước khi báo đã lưu.

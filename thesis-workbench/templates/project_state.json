@@ -5,5 +5,7 @@
   "open_questions": [],
   "active_prompt": null,
   "project_memory": null,
-  "known_errors": []
+  "known_errors": [],
+  "writing_profile": {},
+  "learning_lessons": []
 }

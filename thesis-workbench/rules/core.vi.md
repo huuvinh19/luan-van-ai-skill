@@ -24,14 +24,16 @@ Phân biệt ba loại nội dung: thông tin của nguồn; kết quả tính t
 
 ## 3. Viết rõ ràng và nhất quán
 
-- Tránh câu sáo rỗng, lặp từ, cấu trúc hoặc luận điểm mà không thêm thông tin.
-- Ưu tiên đoạn văn có phân tích; dùng bảng và gạch đầu dòng khi giúp trình bày, tránh chia vụn ý thành danh sách chung chung.
-- Không lạm dụng dấu gạch ngang dài. Giữ nguyên dấu câu trong trích dẫn nguyên văn khi cần.
-- Không bịa dữ liệu, ví dụ, chiến dịch, kết quả hoặc tài liệu tham khảo. Nêu rõ thông tin chưa xác minh.
-- Không để câu lệnh, hội thoại hoặc lời dẫn của chatbot lọt vào phần nộp bài.
-- Giữ giọng văn và thuật ngữ nhất quán, các đoạn liên kết hợp lý. Không tạo cảm xúc bằng lời hoa mỹ hay trải nghiệm bịa đặt.
+Áp dụng trước khi soạn và khi biên tập. Với đoạn phân tích, xác định câu hỏi, căn cứ, cơ chế nếu biết, tác động và kết luận có thể bảo vệ. Không ép định nghĩa theo khuôn hay thêm phản biện cho cân đối.
 
-Kiểm tra độ rõ, chính xác và hữu ích của cách diễn đạt. Không áp dụng máy móc hạn ngạch độ dài câu hay đổi thuật ngữ chỉ để tránh lặp. Bài tham khảo về cách viết: https://help.brandsvietnam.com/vi/article/dau-hieu-nhan-biet-noi-dung-duoc-viet-boi-ai-3zy07d/
+1. **Giá trị từng câu.** Thử đổi tên đối tượng: nếu vẫn đúng với mọi nơi, nêu ai làm gì, vì sao và hệ quả theo bằng chứng hoặc cắt. So mở/kết và nhịp các đoạn; bỏ ý lặp, lời đệm và thuật ngữ phô trương. “Có thể thấy”, “đóng vai trò quan trọng”, “not only… but also”, “plays a crucial role”, “Moreover/However” chỉ là tín hiệu: giữ nếu đúng logic và thêm nghĩa, không thay đồng nghĩa cho có.
+2. **Mạch ý.** Phát triển các ý liên quan thành đoạn theo quan hệ thực, không ghép cơ học hay chia vụn bằng tiêu đề. Dùng bảng, hình, danh sách khi đề yêu cầu hoặc giúp đọc rõ hơn.
+3. **Hình thức.** Gỡ mệnh đề rối, ngoặc liên tiếp, gạch dài, hai chấm, chấm phẩy, ngoặc kép hay in đậm thừa theo ngữ cảnh. Bảo toàn nguyên văn, thuật ngữ và công thức.
+4. **Căn cứ.** Tách nguồn tồn tại, đã đọc và thực sự chứng minh đúng đối tượng, phương pháp, phạm vi. Phân biệt phép tính, suy luận và đề xuất chưa triển khai. Thiếu căn cứ thì thu hẹp kết luận hoặc báo riêng; không chế chi tiết, chính sách, trải nghiệm hay cảm xúc.
+5. **Bản nộp.** Tách lệnh, hội thoại, lời dẫn, ghi chú, lịch sử sửa, checklist, đường dẫn nội bộ và nhãn rubric không được yêu cầu. Xử lý chỗ trống hoặc báo chưa hoàn tất. Giữ phương pháp, xuất xứ dữ liệu, giới hạn, trích liệu và khai báo AI bắt buộc.
+6. **Nhất quán.** So với writing_profile đã xác nhận và đoạn liên quan từ câu tới chương, kể cả assignment cùng dự án: ngôn ngữ, thuật ngữ, giọng học thuật, phạm vi và cách dẫn. Không ép đồng dạng độ dài, nhịp câu hoặc bố cục.
+
+Bài tham khảo về cách viết: https://help.brandsvietnam.com/vi/article/dau-hieu-nhan-biet-noi-dung-duoc-viet-boi-ai-3zy07d/
 
 ## 4. Chọn chuẩn trích dẫn
 

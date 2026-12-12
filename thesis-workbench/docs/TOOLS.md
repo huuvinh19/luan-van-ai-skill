@@ -87,3 +87,9 @@ Với review_type=academic, audit_self_review.py yêu cầu mọi tiêu chí có
 Chọn nhanh chế độ bằng trường `"mode": "assignment"` hoặc `"mode": "thesis"` trong project.json. Chỉ module của task hiện tại được ghép; không cần nạp 14 module một lúc.
 
 Mẫu hồ sơ mới đặt `require_confirmation: false`: khi đủ dữ kiện và dàn ý hợp lệ, nêu cách hiểu rồi làm trong phạm vi đã giao. Đặt `true` khi cần chờ xác nhận; hồ sơ cũ thiếu trường giữ cách chờ cũ. Dù ở chế độ nào, vẫn xử lý điểm chưa rõ trước và xin phép trước thay đổi lớn chưa được giao.
+
+### Rà văn bản tại máy
+
+Chạy `python scripts/audit_self_review.py --text bai.txt` từ thesis-workbench, có thể kèm `--report`. Đọc UTF-8, tách đoạn bằng dòng trống. text_warnings chỉ báo dòng có đoạn trùng, chỗ giữ chỗ hoặc nhãn nội bộ; mã thoát 1 dành cho lỗi hồ sơ, không phải cảnh báo văn bản. Xem ngữ cảnh (ví dụ bản ghi phỏng vấn), không tự xóa. Không đánh giá lập luận, đo độ tự nhiên hay đọc bố cục Word.
+
+Ví dụ giả định: “Hệ thống đóng vai trò quan trọng” → “Khi cảm biến ngắt, hệ thống không ghi được nhiệt độ.” Chỉ dùng nếu nhật ký xác nhận. “However, more channels do not guarantee satisfaction” → “Customers may have to repeat verification when switching channels.” Đây là rủi ro cần kiểm tra, không phải kết quả đã quan sát. Xem [hồ sơ văn phong](../rules/project-memory.vi.md) để lưu phản hồi riêng.

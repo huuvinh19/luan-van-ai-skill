@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import json
 from pathlib import Path
 import sys
@@ -119,12 +120,39 @@ def audit_review(report: dict) -> dict:
     }
 
 
+def inspect_text(text: str) -> list[dict]:
+    """Return locations, never a quality score or a copy of private text."""
+    warnings = []
+    seen = {}
+    for paragraph in re.finditer(r"\S[^\n]*(?:\n(?![ \t]*\n)[^\n]+)*", text):
+        line = text.count("\n", 0, paragraph.start()) + 1
+        key = " ".join(paragraph.group().split())
+        if key in seen:
+            warnings.append({"code": "duplicate_paragraph", "line": line, "first_line": seen[key]})
+        else:
+            seen[key] = line
+    for line, value in enumerate(text.splitlines(), 1):
+        if re.search(r"\[(?:TODO|TBD|bổ sung|chèn nguồn)\b|\{\{[^}]+\}\}", value, re.I):
+            warnings.append({"code": "placeholder", "line": line})
+        if re.match(r"\s*(?:assistant|system|user|ghi chú nội bộ|prompt|chatgpt)\s*:", value, re.I):
+            warnings.append({"code": "possible_internal_note", "line": line})
+    return warnings
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--text", type=Path, help="Bản văn bản thuần UTF-8 để cảnh báo hình thức.")
+
     args = parser.parse_args(argv)
     try:
-        result = audit_review(json.loads(args.report.read_text(encoding="utf-8-sig")))
+        if not (args.report or args.text):
+            parser.error("Cần --report hoặc --text.")
+        result = audit_review(json.loads(args.report.read_text(encoding="utf-8-sig"))) if args.report else {
+            "semantic_checks": "not_performed", "issues": [], "mechanical_status": "not_requested"}
+        if args.text:
+            result["text_warnings"] = inspect_text(args.text.read_text(encoding="utf-8-sig"))
+            result["text_limits"] = "Xét theo ngữ cảnh; không tự xóa, không chấm chất lượng hay nhận diện AI."
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 1 if result["issues"] else 0
     except (OSError, ValueError, TypeError) as exc:
