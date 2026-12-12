@@ -25,6 +25,8 @@ def validate_profile(profile: dict) -> None:
                          + ". Với chuẩn khác, chọn custom và ghi tên/mẫu trong instructor_citation_guide.")
     if profile.get("mode", "thesis") not in ("thesis", "assignment"):
         raise ValueError("mode chỉ nhận thesis hoặc assignment.")
+    if "require_confirmation" in profile and type(profile["require_confirmation"]) is not bool:
+        raise ValueError("require_confirmation phải là boolean.")
     limit = profile.get("word_limit")
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("word_limit phải là số nguyên dương hoặc null.")
@@ -235,10 +237,10 @@ def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
         status, action = "clarify", "Chỉ đọc đầu vào để làm rõ và hỏi tối đa 3 câu chính; chưa triển khai nội dung bài."
     elif gaps:
         status, action = "plan", "Bóc tách từng yêu cầu, lập dàn ý liên kết tiêu chí và ghi project_memory; chưa viết/phân tích bài."
-    elif not confirmed:
+    elif not confirmed and profile.get("require_confirmation", True):
         status, action = "confirm", "Tóm tắt cách hiểu cụ thể, đợi người viết xác nhận; không tự ghi xác nhận."
     else:
-        status, action = "ready", "Tiếp tục phạm vi đã được xác nhận; hỏi lại nếu phát hiện điểm mới ảnh hưởng cách làm."
+        status, action = "ready", "Nêu ngắn cách hiểu và tiếp tục phạm vi đã rõ; hỏi lại nếu phát hiện điểm mới ảnh hưởng cách làm."
     priority = [q for q in blockers if q["id"] in {"assignment", "rubric", "target_outcome"}]
     questions = identity_questions or (priority + [q for q in blockers if q not in priority])[:3]
     stage = "course_and_discipline" if identity_questions else "project_details" if blockers else status

@@ -26,15 +26,13 @@ Khi chưa đủ rõ, chỉ được đọc/kiểm tra đầu vào, ghi nhận th
 
 Chỉ hỏi thông tin cần cho phạm vi hiện tại. Chưa chọn được phương pháp không cản việc người viết đang yêu cầu cùng bàn chọn phương pháp; chưa có toàn bộ dữ liệu không cản việc làm rõ kế hoạch thu thập. Những nội dung chưa đến bước cần quyết định được ghi riêng, không kéo dài hỏi vô hạn.
 
-## Chờ xác nhận cách hiểu
+## Xác nhận cách hiểu
 
-Đây là đối chiếu cách hiểu trong quy trình người viết đã chọn, không phải xin thêm quyền thực hiện. Một yêu cầu đầy đủ chưa tự xác nhận bản tóm tắt chưa được trình bày. Ở bước này, chỉ tóm tắt và hỏi xác nhận; chưa kèm bản nháp, kể cả khi đã đủ dữ kiện. Được kiểm tra và phản biện dữ kiện để làm rõ đầu vào trước đó.
-
-Khi các điểm ảnh hưởng cách làm đã được giải quyết, tóm tắt ngắn bằng lời cụ thể: “Tao hiểu dự án là…, phần cần làm là…, dùng…, đầu ra…, tiêu chí…”. Nêu rõ lựa chọn chưa áp dụng nếu cần. Hỏi người viết xác nhận hoặc sửa cách hiểu này trước khi triển khai lần đầu. Nếu câu trả lời bổ sung hoặc thay đổi điều quan trọng, cập nhật và làm rõ tiếp. Chỉ nhận xác nhận gắn với bản tóm tắt hiện hành; không mang một lời đồng ý cũ sang đề hoặc phạm vi khác.
+Tóm tắt mục tiêu, phạm vi, dữ liệu, phần phải giữ và đầu ra. Khi đủ rõ và được giao làm, tiếp tục ngay; chỉ chờ nếu người học yêu cầu xác nhận hoặc thay đổi lớn nằm ngoài phạm vi được giao. Với điểm mơ hồ ảnh hưởng kết quả, hỏi đúng điểm đó. Không ghi người học đã đồng ý nếu họ chưa trả lời.
 
 ## Được triển khai và tiếp tục dự án
 
-Sau khi người viết xác nhận, làm việc đã được giao trong phạm vi đó. Không hỏi lại xin phép từng phần nếu đã được giao làm toàn bộ. Trước mỗi công đoạn, đối chiếu yêu cầu mới với hồ sơ đã chốt. Nếu không có điểm mới ảnh hưởng cách làm, tiếp tục; không bắt đầu lại cuộc phỏng vấn.
+Khi phạm vi rõ và đã được giao, tiếp tục trong phạm vi đó. Không hỏi lại xin phép từng phần nếu đã được giao làm toàn bộ. Trước mỗi công đoạn, đối chiếu yêu cầu mới với hồ sơ đã chốt. Nếu không có điểm mới ảnh hưởng cách làm, tiếp tục; không bắt đầu lại cuộc phỏng vấn.
 
 Nếu phát hiện đề/rubric thay đổi, dữ liệu mâu thuẫn, phần chưa hiểu, hoặc yêu cầu mới làm thay đổi ý nghĩa/phạm vi, tạm dừng phần bị ảnh hưởng, hỏi để giải quyết rồi cập nhật cách hiểu. Không tự mở rộng công việc. Người viết có thể xác định lại phạm vi hoặc chọn rõ một giả định; ghi nhận lựa chọn thực tế đó, không tự tạo sự chấp thuận.
 

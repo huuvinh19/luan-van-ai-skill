@@ -22,5 +22,6 @@
   "data_notes": null,
   "context_revision": 1,
   "target_outcome": null,
-  "mode": "assignment"
+  "mode": "assignment",
+  "require_confirmation": false
 }

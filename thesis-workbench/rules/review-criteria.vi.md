@@ -42,3 +42,10 @@ Ghi mỗi lỗi một lần ở nhóm giải thích đúng nguyên nhân nhất:
 Trong hồ sơ tự rà, ghi kết quả cả năm nhóm: đã đáp ứng, đáp ứng một phần, chưa đáp ứng hoặc chưa kiểm tra. Khi chấm toàn bài hay được yêu cầu chi tiết, cho người viết thấy kết quả từng nhóm; khi sửa một đoạn, chỉ báo điều hữu ích cho đoạn đó. Nêu rõ giới hạn. Chỉ cho điểm hoặc nhận định mức P/M/D khi có thang/rubric thật và bằng chứng tương ứng; không cam kết điểm.
 
 Tự rà bản cuối trong một lượt riêng với cùng tiêu chí. Sửa trong phạm vi được giao rồi kiểm tra lại phần bị ảnh hưởng; chỉ ghi đã sửa khi có bằng chứng sau sửa. Cập nhật lỗi từng mắc vào hồ sơ dự án. Một lần sửa không đòi chấm lại toàn bài trừ khi thay đổi lan sang phần khác, có căn cứ mới hoặc người viết yêu cầu. Hồ sơ JSON học thuật dùng `review_type=academic` và `review_area`; kiểm tra tự động chỉ đối chiếu khai báo.
+
+## Hai lượt, theo phạm vi ảnh hưởng
+
+1. Nội dung: đối chiếu yêu cầu, lập luận, nguồn, dữ liệu và giới hạn. Khi chỉ sửa câu chữ, so số liệu, đơn vị, công thức, trích dẫn và ý nghĩa với bản gốc. Sửa lỗi có căn cứ trước lượt hai.
+2. Biên tập: đọc đoạn trong ngữ cảnh liền kề; bỏ câu sáo, ý lặp và phản biện gượng. Kiểm tra chuyển ý, thuật ngữ và trình bày. Đối chiếu lại các điểm vừa đổi với bài học còn hiệu lực; chỉ rà phần phụ thuộc trực tiếp và báo lỗi ngoài phạm vi thay vì tự sửa.
+
+Câu hỏi thường: kiểm nhanh. Câu/đoạn học thuật: hai lượt cục bộ. Mục: hai lượt tiêu chuẩn. Chương/phương pháp/dữ liệu: kiểm thêm nguồn gốc, phép tính và các mục dùng kết quả. Toàn bài hoặc trước nộp: rà toàn diện theo brief, guidelines và feedback đã chốt. Hai lượt có thể thực hiện trong một lần trả lời, không cần gọi thêm AI. Kết thúc khi lỗi trong phạm vi đã xử lý hoặc ghi rõ giới hạn; chỉ kiểm thêm nếu có phát hiện hoặc thay đổi mới.
