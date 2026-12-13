@@ -1,0 +1,180 @@
+"""Local project operations. No network, implicit writes or semantic grading."""
+import argparse
+import copy
+import json
+from pathlib import Path
+
+TYPES = {"auto", "btec", "assignment", "research", "technical", "essay", "report", "group", "other"}
+SUPPORT = {"assisted", "collaborative", "review"}
+LESSON = ("id", "issue", "basis", "cause", "replacement", "check", "scope", "exceptions", "status")
+
+
+def filled(item, fields):
+    return isinstance(item, dict) and all(isinstance(item.get(k), str) and item[k].strip() for k in fields)
+
+
+def address(state):
+    pref = state.get("conversation", {})
+    if pref.get("confirmed") is True and not pref.get("disabled"):
+        if pref.get("address") in ("Anh", "Chị", "tao/mày"):
+            return pref["address"]
+        if pref.get("adult") is True and pref.get("address") in ("Bae", "Cục cưng", "Tình yêu"):
+            return pref["address"]
+    return "bạn"
+
+
+def validate(state):
+    if any(k in state for k in ("mentor", "mentor_mode")):
+        raise ValueError("Tính năng chưa phát hành.")
+    if state.get("support", "assisted") not in SUPPORT:
+        raise ValueError("Chỉ dùng assisted, collaborative hoặc review.")
+    for key in ("conversation", "document_style"):
+        if not isinstance(state.get(key, {}), dict):
+            raise ValueError(key)
+    for key in ("changes", "feedback"):
+        if not isinstance(state.get(key, []), list):
+            raise ValueError(key)
+    memory = state.get("project_memory") or {}
+    rows = memory.get("outline", [])
+    deps = {row["id"]: row.get("depends_on", []) for row in rows}
+    done = set()
+    while len(done) < len(rows):
+        ready = {k for k, v in deps.items() if isinstance(v, list)
+                 and all(isinstance(i, str) and i in done for i in v)}
+        if not ready - done:
+            raise ValueError("Phụ thuộc vòng, sai kiểu hoặc thiếu mục.")
+        done.update(ready)
+    if "revision" in memory and (type(memory["revision"]) is not int or memory["revision"] < 1):
+        raise ValueError("revision phải là số nguyên dương.")
+    pending = state.get("recheck", {})
+    if not isinstance(pending, dict) or set(pending) - set(deps):
+        raise ValueError("Mục cần rà không tồn tại.")
+
+
+def outline_gaps(memory):
+    gaps = []
+    reqs = {x["id"]: x for x in memory["requirements"]}
+    if not memory.get("revision"):
+        gaps.append("Chưa ghi phiên bản dàn ý.")
+    for rid, row in reqs.items():
+        if not filled(row, ("verb", "subject", "scope", "evidence_needed")):
+            gaps.append(rid + ": thiếu động từ, đối tượng, phạm vi hoặc căn cứ.")
+    for section in memory["outline"]:
+        subjects = section.get("subjects")
+        if not filled(section, ("purpose", "check")) or not isinstance(subjects, list):
+            gaps.append(section["id"] + ": thiếu mục đích, đối tượng hoặc cách kiểm.")
+        elif any(reqs[i].get("subject") not in subjects for i in section["requirement_ids"]):
+            gaps.append(section["id"] + ": sai đối tượng liên kết.")
+    return gaps
+
+
+def closure(rows, ids, reverse=False):
+    found = set(ids)
+    if not found or found - {x["id"] for x in rows}:
+        raise ValueError("Mã mục không tồn tại.")
+    while True:
+        before = len(found)
+        for row in rows:
+            deps = row.get("depends_on", [])
+            if reverse and row["id"] in found:
+                found.update(deps)
+            if not reverse and found.intersection(deps):
+                found.add(row["id"])
+        if before == len(found):
+            return sorted(found)
+
+
+def revise(state, event):
+    result = copy.deepcopy(state)
+    m = result["project_memory"]
+    if not filled(event, ("source", "reason", "kind")) or event.get("revision") != m.get("revision"):
+        raise ValueError("Thiếu căn cứ hoặc dùng sai phiên bản.")
+    kind = event["kind"]
+    if kind not in ("reinforce", "change", "foundation"):
+        raise ValueError("Phân loại hướng dẫn trước.")
+    affected = []
+    if kind != "reinforce":
+        if kind == "foundation" and not filled(event, ("approval",)):
+            raise ValueError("Cần xác nhận thay đổi nền tảng.")
+        old = m["outline"]
+        reqs = {x["id"]: x for x in m["requirements"]}
+        sections = {x["id"]: x for x in old}
+        changed = {x["id"] for x in event.get("requirements", [])}
+        touched = {x["id"] for x in event.get("outline", [])}
+        if not changed and not touched:
+            raise ValueError("Thiếu thay đổi.")
+        for row in event.get("requirements", []):
+            reqs[row["id"]] = row
+        for row in event.get("outline", []):
+            sections[row["id"]] = row
+        m.update(requirements=list(reqs.values()), outline=list(sections.values()), revision=m["revision"] + 1)
+        touched.update(x["id"] for x in old + m["outline"] if changed.intersection(x["requirement_ids"]))
+        affected = closure(m["outline"], touched)
+        result.setdefault("recheck", {}).update(dict.fromkeys(affected, m["revision"]))
+        # Preserve provenance, never manufacture confirmation of the new revision.
+        result["previous_confirmation"] = result.get("user_confirmation")
+        result["user_confirmation"] = None
+        if len(changed) != len(event.get("requirements", [])) or len({x["id"] for x in event.get("outline", [])}) != len(event.get("outline", [])):
+            raise ValueError("Thay đổi trùng mã.")
+    result.setdefault("changes", []).append({**event, "affected": affected, "new_revision": m["revision"],
+                                            "prior_outline": state["project_memory"] if affected else None})
+    return result
+
+
+def merge(existing, incoming):
+    result = copy.deepcopy(existing)
+    for row in incoming:
+        if (not filled(row, LESSON) or row["scope"] != "shared" or row["status"] != "active"
+                or row.get("approved") is not True or row.get("redacted") is not True):
+            raise ValueError("Chỉ trao đổi bài học chung đã duyệt và ẩn danh.")
+        clean = {k: row[k] for k in (*LESSON, "approved", "redacted")}
+        for prior in result:
+            if not isinstance(prior, dict):
+                continue
+            if prior.get("id") == clean["id"]:
+                if prior != clean:
+                    raise ValueError("Xung đột mã bài học; đối chiếu trước khi nhập.")
+                break
+            if (prior.get("scope") == "shared" and prior.get("issue", "").strip().casefold()
+                    == clean["issue"].strip().casefold()):
+                if any(prior.get(k) != clean[k] for k in LESSON if k != "id"):
+                    raise ValueError("Bài học tương tự nhưng khác căn cứ; cần hợp nhất thủ công.")
+                break
+        else:
+            result.append(clean)
+    return result
+
+
+def main():
+    from project_gate import load_state, validate_state
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=["revise", "export", "import"])
+    parser.add_argument("state", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--input", type=Path)
+    args = parser.parse_args()
+    state = load_state(args.state)
+    lessons = state.get("learning_lessons", [])
+    root = Path(__file__).resolve().parents[2]
+    if args.output.resolve().is_relative_to(root):
+        parser.error("Chọn đầu ra riêng ngoài repo.")
+    if args.operation == "export":
+        result = merge([], [x for x in lessons if isinstance(x, dict) and x.get("scope") == "shared"
+                            and x.get("status") == "active" and x.get("approved") is True
+                            and x.get("redacted") is True])
+    else:
+        if not args.input:
+            parser.error("Cần --input.")
+        data = json.loads(args.input.read_text(encoding="utf-8"))
+        if args.operation == "revise":
+            result = revise(state, data)
+        else:
+            state["learning_lessons"] = merge(lessons, data)
+            result = state
+        validate_state(result)
+    with args.output.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, indent=2, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

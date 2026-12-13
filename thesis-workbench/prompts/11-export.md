@@ -9,3 +9,5 @@ Khi dùng Word, áp dụng Heading đúng cấp và tạo mục lục phù hợp
 Nếu môi trường hỗ trợ xuất và xem file, kiểm tra bản cuối đã render sau lần sửa cuối, gồm hình/bảng thực sự hiển thị và danh mục tham khảo. Chỉ nói đã xuất/kiểm tra khi có file và bằng chứng tương ứng. Trả file hoàn chỉnh cùng ghi chú ngắn về vấn đề chưa giải quyết, không để nhật ký công việc trong thân luận văn.
 
 Đối chiếu riêng nhóm 5 trên bản cuối, kể cả chú thích, đầu/cuối trang và bình luận nếu đọc được. Không xác nhận đã sạch nếu chưa kiểm tra được.
+
+Đọc document_style của dự án: font, cỡ, Styles, đánh số, giãn dòng, lề, bố cục, mục lục, hình, bảng, chú thích, nguồn, chuẩn dẫn và định dạng xuất. Nếu người học thao tác Word, chỉ rõ vị trí chèn. Không suy định dạng từ văn bản thuần.

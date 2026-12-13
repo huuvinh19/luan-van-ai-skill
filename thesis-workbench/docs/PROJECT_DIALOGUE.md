@@ -4,7 +4,7 @@ Quy tắc của người viết, bổ sung ngày 2026-10-17: hỏi điều chưa
 
 ## Trong cuộc trò chuyện
 
-1. Chấp nhận chat tự nhiên, không cần prompt. Đọc tài liệu hiện có; đầu tiên xác định môn và ngành, chỉ hỏi thông tin còn thiếu trong hai điểm đó. Không mặc định Marketing hoặc suy ra ngành từ mã môn.
+1. Chấp nhận chat tự nhiên, không cần prompt. Đọc tài liệu hiện có; xác định loại nhiệm vụ, chỉ hỏi môn/ngành nếu cần. Không mặc định Marketing hoặc suy ra ngành từ mã môn.
 2. Sau khi đã biết môn/ngành và công việc, tự chọn/giữ prompt, lấy đề/tiêu chí/mục tiêu còn thiếu, rồi hỏi tối đa 3 câu chính mỗi lượt, ưu tiên điểm ảnh hưởng mục tiêu, phạm vi, đầu vào, tiêu chí và đầu ra. Nhận câu trả lời rồi cập nhật và hỏi tiếp đến khi rõ các vấn đề liên quan; không giới hạn tổng số lượt. Dùng [nhóm câu hỏi theo dự án và IT](PROJECT_INTAKE.md) khi cần.
 3. Khi đủ rõ, bóc từng yêu cầu và lập dàn ý có mã liên kết; lưu project_memory, rồi tóm tắt cụ thể dự án, công việc, căn cứ và đầu ra; đợi người viết xác nhận hoặc sửa. Không dùng im lặng hoặc câu “làm luôn” để tự điền câu trả lời còn thiếu.
 4. Sau xác nhận, làm phạm vi đã được giao. Trước mỗi công đoạn, tự chuẩn hóa yêu cầu và so với hồ sơ. Không hỏi lại dữ kiện còn hiệu lực.
@@ -31,7 +31,7 @@ Trước việc lớn, báo ngắn cách hiểu và đầu ra sẽ làm. Khi đ�
 
 `project_gate.py` đọc hồ sơ khai báo, không gọi mô hình và không tự ghi xác nhận. Nó không thể chứng minh người dùng thật sự đã nói câu xác nhận hoặc mô hình đã hiểu đúng. Chỉ lưu `message` sau khi có câu trả lời thực tế, gắn với tóm tắt đã trình bày. Nếu file chứa khai báo sai, script không thay thế việc đọc và đối chiếu thực tế.
 
-Khi thiếu `course_name` lẫn `course_code`, hoặc thiếu `discipline`, gate có `intake_stage=course_and_discipline`: chỉ đưa câu hỏi môn/ngành còn thiếu vào lượt hiện tại. Các câu hỏi dự án khác được giữ trong `all_blockers` để hỏi ở lượt sau. Có tên hoặc mã môn là đủ để ghi nhận thông tin ban đầu; việc hiểu nội dung môn vẫn cần đọc đề. Với nghiên cứu không gắn môn, lưu đúng mô tả đó khi người viết xác nhận, không tự đặt tên môn.
+Với task_type=auto, khi thiếu `course_name` lẫn `course_code`, hoặc thiếu `discipline`, gate có `intake_stage=course_and_discipline`: chỉ đưa câu hỏi môn/ngành còn thiếu vào lượt hiện tại. Các câu hỏi dự án khác được giữ trong `all_blockers` để hỏi ở lượt sau. Có tên hoặc mã môn là đủ để ghi nhận thông tin ban đầu; việc hiểu nội dung môn vẫn cần đọc đề. Với nghiên cứu không gắn môn, lưu đúng mô tả đó khi người viết xác nhận, không tự đặt tên môn.
 
 Mọi sửa đổi `project.json` hoặc bản tóm tắt `brief_summary` làm fingerprint tương ứng thay đổi; xác nhận cũ không còn mở bước triển khai. Với tài liệu ngoài thay nội dung nhưng tên không đổi, tăng `context_revision`. Với điểm chưa rõ phát sinh trong lúc làm, ghi câu hỏi chặn tương ứng trong `project_state.json`. Hash hồ sơ không tự phát hiện mọi thay đổi hoặc mâu thuẫn ngữ nghĩa của tài liệu/yêu cầu tự do; mô hình vẫn cần đối chiếu nội dung thật ở mỗi lượt.
 

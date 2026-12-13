@@ -13,20 +13,20 @@ from build_prompt import assemble
 
 PREFIX = """---
 name: luan-van-ai-skill
-description: Hỗ trợ bài assignment BTEC/Cao đẳng/Đại học và luận văn theo đề, rubric, ngành và môn thực tế. Hỏi rõ dự án, chọn chế độ Assignment hoặc Thesis, lập dàn ý, viết/chấm sửa có căn cứ, trích dẫn đúng chuẩn và phản biện công tâm.
+description: Academic Companion hỗ trợ học tập đa ngành, bài tập, BTEC, báo cáo, dự án kỹ thuật, nghiên cứu và luận văn. Giải thích, đồng viết, soạn thảo hoặc phản biện theo đề và bằng chứng.
 ---
-
-# Luận Văn AI Skill
 
 """
 
-ROUTE = """## Chọn chế độ
+ROUTE = """## Điều hướng
 
-- **Assignment Mode**: nếu là bài assignment với brief/rubric, đọc [luồng BTEC 4 bước](thesis-workbench/rules/assignment-mode.vi.md). Tự dùng chế độ này khi người học đã nói rõ bài assignment; nếu mơ hồ, hỏi ngắn. Các động từ gợi ý độ sâu, rubric thật quyết định mức P/M/D.
-- **Thesis Mode**: khi là nghiên cứu/luận văn cần quy trình đầy đủ, đọc [quy trình dự án](thesis-workbench/docs/WORKFLOW.md) và [mục lục module](thesis-workbench/prompts/README.md). Không ép làm đủ 14 bước cho một nhiệm vụ nhỏ.
-- Người học có thể yêu cầu đổi chế độ; giữ những thông tin và yêu cầu còn hiệu lực.
+- Với câu hỏi đơn lẻ, dùng quy tắc trên. Khi cần cá nhân hóa, đọc [giọng trao đổi](thesis-workbench/rules/candid-review.vi.md).
+- Assignment Mode: [bài tập và BTEC](thesis-workbench/rules/assignment-mode.vi.md). Thesis Mode: [nghiên cứu](thesis-workbench/docs/WORKFLOW.md). Dự án kỹ thuật chọn module theo đầu ra, không bắt buộc quy trình luận văn.
+- Khi lập hoặc đổi dàn ý, đọc [kiểm định và phiên bản](thesis-workbench/prompts/02-outline.md); rà lại các mục bị ảnh hưởng trước khi dùng tiếp.
 
 ## Nạp đúng phần cần làm
+
+Mở [mục 6](thesis-workbench/rules/core.vi.md#6-dung-lượng-và-độ-sâu) khi lập ngân sách từ, viết, rút gọn hay rà; dùng [hồ sơ](thesis-workbench/rules/project-memory.vi.md) khi kiểm tra trạng thái và [quy tắc đóng lỗi](thesis-workbench/rules/review-criteria.vi.md) khi sửa lỗi.
 
 Trước khi xử lý văn bản học thuật ở cả hai chế độ, đọc [mục 3 bắt buộc](thesis-workbench/rules/core.vi.md#3-viết-rõ-ràng-và-nhất-quán) nếu chưa nạp; dùng lại trong lượt biên tập.
 

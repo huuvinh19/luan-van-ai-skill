@@ -1,6 +1,6 @@
 # Công cụ và giới hạn kiểm tra
 
-Python 3.10 trở lên; không cần pip, API key hoặc kết nối mạng. Các lệnh dưới chạy trong thư mục repo. Công cụ không gọi mô hình AI.
+Python 3.10 trở lên; không cần pip, API key hoặc kết nối mạng. Các lệnh dưới chạy từ thesis-workbench/. Công cụ không gọi mô hình AI.
 
 ## Ghép prompt
 
@@ -20,7 +20,7 @@ Khi ghép prompt chấm, tự rà hoặc trích dẫn, bộ tiêu chí chung ch�
 
 Với task làm bài, nếu hồ sơ chưa rõ hoặc chưa xác nhận, script thay module công đoạn bằng module hỏi/làm rõ. Tạo được file prompt trả 0 không có nghĩa được phép làm bài: đọc trạng thái trong prompt. Lỗi đầu vào trả exit code 2. `--task optimize` chỉ sửa prompt, không thực hiện nhiệm vụ bên trong.
 
-Khi thiếu môn hoặc ngành, gate ưu tiên hỏi hai điểm đó trước (`intake_stage=course_and_discipline`), giữ các câu hỏi dự án khác để xử lý ở lượt sau. Không có prompt viết sẵn không cản việc hỗ trợ trong chat; script không phải điều kiện để bắt đầu. Ngành IT được xử lý theo đề và sản phẩm thực tế, không có mặc định ngành Marketing.
+Với task_type=auto, khi thiếu môn hoặc ngành, gate ưu tiên hỏi hai điểm đó trước (`intake_stage=course_and_discipline`), giữ các câu hỏi dự án khác để xử lý ở lượt sau. Không có prompt viết sẵn không cản việc hỗ trợ trong chat; script không phải điều kiện để bắt đầu. Ngành IT được xử lý theo đề và sản phẩm thực tế, không có mặc định ngành Marketing.
 
 ## Kiểm tra bước hỏi/xác nhận
 
@@ -86,10 +86,58 @@ Với review_type=academic, audit_self_review.py yêu cầu mọi tiêu chí có
 
 Chọn nhanh chế độ bằng trường `"mode": "assignment"` hoặc `"mode": "thesis"` trong project.json. Chỉ module của task hiện tại được ghép; không cần nạp 14 module một lúc.
 
-Mẫu hồ sơ mới đặt `require_confirmation: false`: khi đủ dữ kiện và dàn ý hợp lệ, nêu cách hiểu rồi làm trong phạm vi đã giao. Đặt `true` khi cần chờ xác nhận; hồ sơ cũ thiếu trường giữ cách chờ cũ. Dù ở chế độ nào, vẫn xử lý điểm chưa rõ trước và xin phép trước thay đổi lớn chưa được giao.
+Với project_size=single, cấu hình `require_confirmation: false`: khi đủ dữ kiện và dàn ý hợp lệ, nêu cách hiểu rồi làm trong phạm vi đã giao. Đặt `true` khi cần chờ xác nhận; hồ sơ cũ thiếu trường giữ cách chờ cũ. Dù ở chế độ nào, vẫn xử lý điểm chưa rõ trước và xin phép trước thay đổi lớn chưa được giao.
 
 ### Rà văn bản tại máy
 
 Chạy `python scripts/audit_self_review.py --text bai.txt` từ thesis-workbench, có thể kèm `--report`. Đọc UTF-8, tách đoạn bằng dòng trống. text_warnings chỉ báo dòng có đoạn trùng, chỗ giữ chỗ hoặc nhãn nội bộ; mã thoát 1 dành cho lỗi hồ sơ, không phải cảnh báo văn bản. Xem ngữ cảnh (ví dụ bản ghi phỏng vấn), không tự xóa. Không đánh giá lập luận, đo độ tự nhiên hay đọc bố cục Word.
 
 Ví dụ giả định: “Hệ thống đóng vai trò quan trọng” → “Khi cảm biến ngắt, hệ thống không ghi được nhiệt độ.” Chỉ dùng nếu nhật ký xác nhận. “However, more channels do not guarantee satisfaction” → “Customers may have to repeat verification when switching channels.” Đây là rủi ro cần kiểm tra, không phải kết quả đã quan sát. Xem [hồ sơ văn phong](../rules/project-memory.vi.md) để lưu phản hồi riêng.
+
+## Hồ sơ v2
+
+Sao chép mẫu sang thư mục riêng ngoài repo. Trong project.json chọn task_type: btec, assignment, research, technical, essay, report, group hoặc other. auto giữ luồng hỏi môn/ngành cũ khi chưa phân loại. Với technical ghi acceptance, với research ghi research_question. Dùng project_size=multi cho bài lớn (luôn chờ duyệt dàn ý), single cho việc nhỏ. Hồ sơ v1 không có trường mới vẫn chạy như cũ.
+
+Trong project_state.json chọn support: assisted, collaborative hoặc review. Đổi trường này không làm mất xác nhận. conversation nhận address, confirmed, disabled và adult khi cần; không lưu tuổi cụ thể. document_style ghi chỉ dẫn đã xác nhận về Styles, cỡ, hình, bảng và đầu ra. Chỉ dùng dữ liệu giả lập trong repo.
+
+Để chuyển hồ sơ cũ sang multi: giữ bản sao; thêm revision nguyên dương vào project_memory. Mỗi requirement bổ sung verb, subject, scope, evidence_needed. Mỗi mục thêm purpose, subjects (danh sách mã đối tượng), check, depends_on (mã mục tiền đề). Đồng bộ profile_sha256 và xác nhận lại theo quy trình trên. Ghi đúng revision và nguyên văn ở requirements.csv. Các mã khớp không chứng minh nội dung đúng.
+
+Ví dụ CLI (thay PRIVATE bằng thư mục riêng, dùng tên đầu ra mới):
+
+~~~bash
+python scripts/build_prompt.py --quick --request-file PRIVATE/question.txt
+python scripts/build_prompt.py --task draft --section S2 --profile PRIVATE/project.json --state PRIVATE/project_state.json
+python scripts/companion.py revise PRIVATE/project_state.json PRIVATE/next.json --input PRIVATE/change.json
+python scripts/companion.py export PRIVATE/project_state.json PRIVATE/lessons.json
+python scripts/companion.py import PRIVATE/project_state.json PRIVATE/merged.json --input PRIVATE/lessons.json
+python scripts/audit_self_review.py --report PRIVATE/report.json --state PRIVATE/project_state.json
+~~~
+
+change.json: revision hiện tại, source, reason, kind (reinforce chỉ ghi nhận, change sửa, foundation cần approval thực tế), requirements và/hoặc outline là danh sách hàng thay thế đầy đủ theo mã. Duyệt next.json trước khi dùng. Xem changes và recheck, đối chiếu lại các mục bị ảnh hưởng, ghi bằng chứng trong progress rồi bỏ mã đã xử lý khỏi recheck. Báo cáo toàn bài dùng revision hiện hành và criterion id trùng từng mã bắt buộc, ngoài năm nhóm kiểm tra. Không tự tạo xác nhận.
+
+Trao đổi learning_lessons: chỉ chuyển mục scope=shared, status=active, approved=true, redacted=true với các chuỗi id, issue, basis, cause, replacement, check, exceptions. Tự rà nội dung để loại dữ liệu riêng trước khi đánh dấu. Script không tự ẩn danh văn bản tự do. Nhập trùng chính xác chỉ giữ một; xung đột cần người dùng giải quyết. Công cụ không tự thay tệp gốc.
+
+## RC2: dung lượng, lỗi và biên nhận
+
+Trong project.json, word_limit cũ chỉ là số chưa phân loại. Khi rõ quy định, thêm word_policy, ví dụ:
+
+~~~json
+{"kind":"hard","max":800,"source":"Brief p.1","scope":"Toàn bài, gồm chú thích","exclusions":[],"tolerance":null,"penalty":null}
+~~~
+
+kind: hard, recommended, flexible, preference, unspecified. min/max là biên hiệu lực đã xác minh, tính cả dung sai nếu brief thật sự cho phép. Lưu nguyên văn căn cứ, không cộng lần hai. Chỉ hard chặn nộp. Chưa rõ cách đếm thì không xác nhận. Trong project_state.json thêm word_budget theo mã dàn ý, ví dụ {"S1":{"min":40,"max":60,"reason":"Định nghĩa bắt buộc"}}. Khoảng là gợi ý; ghi kế hoạch mọi phần tính từ. Dùng word_count, count_basis, count_version và document_version cho tổng thực đo trên đúng bản. project_gate hiển thị word_check, audit_project cảnh báo xung đột và bản đếm cũ; không tự đếm Word hay chặn việc sửa.
+
+Giữ known_errors cũ. Với lỗi quan trọng ghi mã trong tracked_errors và giữ một findings trong báo cáo; thêm document_version vào cả báo cáo và hồ sơ. Ví dụ minh họa:
+
+~~~json
+{"id":"E2","requirement_id":"P1","location":"2.1","issue":"Thiếu điều kiện","evidence":"v1 ghi luôn","action":"Khôi phục ngưỡng","severity":"major","status":"VERIFIED","history":[{"status":"OPEN","version":"v1"},{"status":"FIXED_PENDING_VERIFICATION","version":"v2"},{"status":"VERIFIED","version":"v2","verification":"So mục 2.1 với bảng 1: chỉ áp dụng dưới 100 yêu cầu/giây."}]}
+~~~
+
+Mã P1 phải có trong criteria. Nếu tái diễn, nối REOPENED vào lịch sử và cập nhật status, sau đó sửa và kiểm lại. Dùng audit_self_review.py --report ... --state ... cho toàn bài. Tự đối chiếu bằng chứng thực tế: script không thể biết người ghi đã đọc bản sửa hay chưa. Trạng thái open/resolved vẫn dùng được cho hồ sơ cũ.
+
+~~~bash
+python scripts/build_prompt.py --task general --out PRIVATE/prompt.md --receipt PRIVATE/read.json
+python scripts/build_prompt.py --check-receipt PRIVATE/read.json --out PRIVATE/prompt.md
+~~~
+
+Chạy từ thesis-workbench. Khi lập cho một dự án, thêm --state PRIVATE/project_state.json vào cả hai lệnh, thêm --profile PRIVATE/project.json khi tạo. Biên nhận ghi module được chọn, revision và SHA-256 file đã đọc cùng prompt; không gửi dữ liệu đi. LOADED chỉ dành cho bộ ghép file, không chứng minh nền tảng AI đã nạp hoặc áp dụng. Quick không có module nên không chứng nhận LOADED. Hash kiểm tra thay đổi, không phải chữ ký. Nếu hồ sơ thay đổi, tạo lại biên nhận. Ghi execution theo [hồ sơ](../rules/project-memory.vi.md), không dựa vào lời kể của phiên cũ.

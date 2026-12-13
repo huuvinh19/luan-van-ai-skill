@@ -7,3 +7,5 @@ Nếu thực thi được, lưu mã/lệnh, dữ liệu đầu vào và output t
 Diễn giải chiều, độ lớn, đơn vị, độ bất định và ý nghĩa thực tế của kết quả theo phương pháp phù hợp. Phân biệt ý nghĩa thống kê với ý nghĩa thực tế, tương quan với nhân quả. Nếu phép phân tích không phù hợp, sửa cách làm trước khi dùng kết quả. Nếu phù hợp, giữ cả kết quả trái dự đoán: chưa đủ bằng chứng không chứng minh không có mối liên hệ. Không đổi biến chỉ để tìm kết quả có ý nghĩa. Với định tính, gắn chủ đề với dữ liệu thực tế và xem xét trường hợp trái chiều.
 
 Đặt bảng/hình hoặc bằng chứng phần mềm được yêu cầu cạnh phần giải thích tương ứng. Biểu đồ phải phản ánh dữ liệu gốc, có nhãn, đơn vị và nguồn rõ. Trả kết quả, diễn giải và giới hạn, kèm bằng chứng thực thi nếu có.
+
+Không đồng nhất chỉ số doanh nghiệp với hành vi khách hàng. Không gọi cao/thấp nếu thiếu mốc; mô tả trong mẫu. So sánh đúng chiều, không ép khác biệt. Chạy được chưa có nghĩa đạt kiểm thử chấp nhận.

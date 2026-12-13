@@ -1,6 +1,6 @@
 # Làm rõ dự án trước khi triển khai
 
-Nếu môn và ngành chưa rõ, lượt này chỉ hỏi những thông tin còn thiếu trong hai điểm đó. Lời chat tự nhiên đã đủ để bắt đầu trao đổi, không yêu cầu người viết tự soạn prompt. Khi đã biết môn/ngành, chuyển sang nhóm câu hỏi dự án còn thiếu và dùng cách tiếp cận phù hợp, bao gồm các bài IT.
+Xác định loại bài và đầu ra. Chỉ hỏi môn/ngành khi cần. Không phỏng vấn dự án cho một thuật ngữ hoặc một câu cần sửa.
 
 Từ yêu cầu và tài liệu hiện có, nói ngắn điều đã hiểu và chỉ hỏi tối đa 3 điểm chưa rõ có ảnh hưởng lớn nhất. Mỗi câu cần gắn với quyết định thực tế. Không hỏi lại dữ kiện đã có căn cứ. Sau khi nhận câu trả lời, cập nhật và hỏi tiếp phần còn thiếu; chưa viết hoặc phân tích bài khi còn câu hỏi cản cách làm.
 

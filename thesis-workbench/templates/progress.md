@@ -25,3 +25,7 @@
 - Lỗi từng mắc và cách kiểm tra để tránh lặp:
 - Điểm mới thay thế yêu cầu cũ:
 - Tóm tắt/prompt bàn giao khi đổi chat:
+
+- Phiên bản dàn ý, hướng dẫn mới, nguồn, mục ảnh hưởng, trạng thái xác nhận và căn cứ rà lại:
+- Phiên bản bài nhận feedback và đối chiếu kết quả chấm thực tế:
+- Theo thay đổi: execution (phiên bản, điểm vào, bước, phần đọc, phần thiếu, sản phẩm, phép kiểm), mã lỗi cần theo dõi và bản tài liệu.

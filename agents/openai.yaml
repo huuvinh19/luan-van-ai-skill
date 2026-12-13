@@ -1,4 +1,4 @@
 interface:
-  display_name: "Luận Văn AI Skill"
+  display_name: "Academic Companion"
   short_description: "Chọn prompt, giữ yêu cầu và viết luận có căn cứ"
-  default_prompt: "Dùng $luan-van-ai-skill để hỗ trợ luận văn của tôi, hỏi rõ bối cảnh, chọn và giữ prompt phù hợp, lấy đề/tiêu chí/mục tiêu, lập dàn ý rồi đối chiếu khi viết và sửa."
+  default_prompt: "Dùng $luan-van-ai-skill để hỗ trợ học tập theo yêu cầu thực tế; chỉ hỏi phần thiếu có ảnh hưởng."
