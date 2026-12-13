@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import companion
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +24,12 @@ def validate_profile(profile: dict) -> None:
     if profile.get("citation_style", "Harvard") not in CITATION_STYLES:
         raise ValueError("Chọn một citation_style: " + ", ".join(CITATION_STYLES)
                          + ". Với chuẩn khác, chọn custom và ghi tên/mẫu trong instructor_citation_guide.")
+    if profile.get("task_type", "auto") not in companion.TYPES:
+        raise ValueError("task_type không hợp lệ.")
+    if profile.get("project_size", "single") not in ("single", "multi"):
+        raise ValueError("project_size không hợp lệ.")
+    if any(k in profile for k in ("mentor", "mentor_mode", "support")):
+        raise ValueError("Chỉ cấu hình hỗ trợ chính thức trong project_state.")
     if profile.get("mode", "thesis") not in ("thesis", "assignment"):
         raise ValueError("mode chỉ nhận thesis hoặc assignment.")
     if "require_confirmation" in profile and type(profile["require_confirmation"]) is not bool:
@@ -30,7 +37,7 @@ def validate_profile(profile: dict) -> None:
     limit = profile.get("word_limit")
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("word_limit phải là số nguyên dương hoặc null.")
-    for field in ("author", "institution", "discipline", "course_code", "course_name",
+    for field in ("acceptance", "author", "institution", "discipline", "course_code", "course_name",
                   "topic", "research_question", "current_scope", "language",
                   "instructor_citation_guide", "target_language", "output_format",
                   "assignment_status", "assignment_notes", "rubric_status", "rubric_notes",
@@ -125,6 +132,7 @@ def validate_state(state: dict) -> None:
     if not isinstance(state, dict) or type(state.get("schema_version")) is not int or state["schema_version"] != 1:
         raise ValueError("project_state.json cần object có schema_version=1.")
     validate_memory(state)
+    companion.validate(state)
     writing = state.get("writing_profile", {})
     if not isinstance(writing, dict) or not all(isinstance(v, str) and v.strip() for v in writing.values()):
         raise ValueError("writing_profile cần các giá trị văn bản đã xác nhận.")
@@ -205,40 +213,49 @@ def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
 
     course_known = any(isinstance(profile.get(field), str) and profile[field].strip()
                        for field in ("course_name", "course_code"))
-    if not course_known:
-        ask("course", "Mày đang làm luận cho môn nào? Cho tao tên môn, mã môn nếu có.",
+    kind = profile.get("task_type", "auto")
+    if kind == "auto" and not course_known:
+        ask("course", "Bạn cần hỗ trợ môn nào?",
             "Cần xác định môn trước khi chọn cách hỗ trợ dự án.")
-    if not isinstance(profile.get("discipline"), str) or not profile["discipline"].strip():
-        ask("discipline", "Mày học ngành hoặc chuyên ngành gì?",
+    if kind == "auto" and not (profile.get("discipline") or "").strip():
+        ask("discipline", "Bạn học ngành hoặc chuyên ngành gì?",
             "Không mặc định Marketing, IT hoặc suy ra ngành từ mã môn.")
     identity_questions = list(blockers)
 
     for field, qid, question in (
-        ("topic", "topic", "Dự án đang về vấn đề/đề tài nào, hoặc mày đang cần cùng chọn đề tài?"),
+        ("topic", "topic", "Dự án đang về vấn đề/đề tài nào, hoặc bạn đang cần cùng chọn đề tài?"),
         ("current_scope", "scope", "Phạm vi đang giao là toàn bài hay phần nào, và cần kết quả gì?"),
         ("output_format", "format", "Đầu ra cần là nội dung trong chat, Word, PDF hay dạng nào?"),
     ):
+        if field == "topic" and kind not in {"auto", "research"}:
+            continue
         if not isinstance(profile.get(field), str) or not profile[field].strip():
             ask(qid, question, "Thông tin này làm thay đổi cách thực hiện.")
     if not isinstance(profile.get("language"), str) or not profile["language"].strip():
         ask("language", "Ngôn ngữ bài cần dùng là gì?", "Cần xác định ngôn ngữ đầu ra.")
+    if kind == "research" and not (profile.get("research_question") or "").strip() and task not in ("outline", "sources", "intake"):
+        ask("research_question", "Câu hỏi nghiên cứu hiện hành là gì?", "Cần chọn phương pháp đúng.")
+    if kind == "technical" and not (profile.get("acceptance") or "").strip():
+        ask("acceptance", "Sản phẩm cần qua phép thử nào?", "Cần tiêu chí nghiệm thu.")
+    if kind == "btec" and not course_known:
+        ask("unit", "Unit nào áp dụng?", "Đối chiếu brief.")
     assignment = profile.get("assignment_status")
     if assignment == "provided":
         if not any(item.strip() for item in profile.get("assignment_materials", [])):
             ask("assignment", "Đề/hướng dẫn hiện hành là tài liệu nào?", "Chưa chỉ được đầu vào của đề.")
     elif assignment == "self_defined":
         if not (profile.get("assignment_notes") or "").strip():
-            ask("assignment", "Phạm vi tự xác định nào đã được mày chọn?", "Cần ghi nhận lựa chọn thực tế của người viết.")
+            ask("assignment", "Phạm vi tự xác định nào đã được bạn chọn?", "Cần ghi nhận lựa chọn thực tế của người viết.")
     else:
-        ask("assignment", "Mày có đề/hướng dẫn giảng viên không, hay đây là công việc tự xác định?", "Không tự suy đoán yêu cầu dự án.")
+        ask("assignment", "Bạn có đề/hướng dẫn giảng viên không, hay đây là công việc tự xác định?", "Không tự suy đoán yêu cầu dự án.")
     rubric = profile.get("rubric_status")
     if rubric not in ("provided", "not_applicable") or not (profile.get("rubric_notes") or "").strip():
         ask("rubric", "Có rubric/tiêu chí cụ thể nào phải theo, hay phạm vi này không chấm theo rubric?", "Cần căn cứ kiểm tra kết quả, không tự tạo tiêu chí.")
     if not (profile.get("target_outcome") or "").strip():
-        ask("target_outcome", "Mục tiêu mày muốn đạt được ở phần việc này là gì?", "Tách mục tiêu mong muốn khỏi tiêu chí chấm thực tế.")
+        ask("target_outcome", "Mục tiêu bạn muốn đạt được ở phần việc này là gì?", "Tách mục tiêu mong muốn khỏi tiêu chí chấm thực tế.")
     if task == "analysis":
         if profile.get("data_status") not in ("provided", "not_applicable") or not (profile.get("data_notes") or "").strip():
-            ask("data", "Dữ liệu/output nào sẽ dùng, hay mày chỉ cần hướng dẫn phương pháp?", "Chưa rõ căn cứ và phạm vi phân tích.")
+            ask("data", "Dữ liệu/output nào sẽ dùng, hay bạn chỉ cần hướng dẫn phương pháp?", "Chưa rõ căn cứ và phạm vi phân tích.")
     for item in (state or {}).get("open_questions", []):
         affects = item.get("affects", [])
         if item["status"] == "open" and item.get("blocking", True) and (not affects or task in affects):
@@ -253,11 +270,15 @@ def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
         and confirmation.get("memory_sha256") == memory_fingerprint(state or {})
     )
     gaps = memory_gaps(state, digest)
+    multi = profile.get("project_size") == "multi"
+    memory = (state or {}).get("project_memory")
+    if memory and multi:
+        gaps.extend(companion.outline_gaps(memory))
     if blockers:
         status, action = "clarify", "Chỉ đọc đầu vào để làm rõ và hỏi tối đa 3 câu chính; chưa triển khai nội dung bài."
     elif gaps:
         status, action = "plan", "Bóc tách từng yêu cầu, lập dàn ý liên kết tiêu chí và ghi project_memory; chưa viết/phân tích bài."
-    elif not confirmed and profile.get("require_confirmation", True):
+    elif not confirmed and (multi or profile.get("require_confirmation", True)):
         status, action = "confirm", "Tóm tắt cách hiểu cụ thể, đợi người viết xác nhận; không tự ghi xác nhận."
     else:
         status, action = "ready", "Nêu ngắn cách hiểu và tiếp tục phạm vi đã rõ; hỏi lại nếu phát hiện điểm mới ảnh hưởng cách làm."

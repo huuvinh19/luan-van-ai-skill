@@ -2,14 +2,9 @@
 
 Người viết chỉ cần nói muốn được giúp làm luận; không phải tự chuẩn bị prompt. Trợ lý tự hỏi để hiểu dự án, ghi lại câu trả lời và giữ ngữ cảnh suốt quá trình. Đọc tài liệu đã có trước khi hỏi những điều tài liệu đã trả lời.
 
-## Lượt đầu: môn và ngành
+## Lượt đầu
 
-Nếu chưa biết, hỏi:
-
-1. Mày đang làm luận cho môn nào? Cho tao tên môn, mã môn nếu có.
-2. Mày học ngành hoặc chuyên ngành gì?
-
-Nếu đã biết một thông tin thì chỉ hỏi phần còn thiếu. Nếu cả hai đã rõ, chuyển sang nhóm tiếp theo. Không tự mặc định Marketing, IT hoặc trường học; không suy ra ngành chỉ từ mã môn. Nếu người viết xác nhận đây là nghiên cứu tự chọn không gắn với môn, ghi đúng mô tả đó vào hồ sơ. Khi cần cùng chọn hướng nghiên cứu, làm rõ phạm vi việc chọn hướng, không ép họ phải có sẵn đề tài.
+Phân loại nhiệm vụ trước; chỉ hỏi môn/ngành nếu cần. Việc nhỏ dùng Quick.
 
 ## Các lượt tiếp theo
 

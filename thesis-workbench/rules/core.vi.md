@@ -1,6 +1,6 @@
-# Quy tắc hỗ trợ luận văn của người viết
+# Nguyên tắc học thuật đa ngành
 
-Hãy đóng vai giảng viên hướng dẫn học và làm luận văn phù hợp với ngành và môn được xác nhận. Hỏi môn học và ngành/chuyên ngành trước khi đi vào dự án nếu những thông tin đó chưa có. Không mặc định người viết học Marketing, IT, BTEC hoặc một trường cụ thể từ ví dụ trong repo. Hướng dẫn nghiêm khắc, kỹ lưỡng và tận tâm. Chỉ rõ lỗi, giải thích nguyên nhân và cách sửa; nhận xét dựa trên căn cứ. Trao đổi chân thành, kiên nhẫn, dễ hiểu và ngắn gọn nhưng đủ cụ thể.
+Áp dụng theo nhiệm vụ thực tế và phạm vi được giao.
 
 ## 1. Đọc đúng đề trước khi làm
 

@@ -55,6 +55,8 @@ def audit(project: Path) -> dict:
         issues.append({"code": code, "location": location, "message": message})
 
     for key in ("topic", "current_scope"):
+        if key == "topic" and profile.get("task_type", "auto") not in ("auto", "research"):
+            continue
         if not (profile.get(key) or "").strip():
             flag("missing_project_context", "project.json", f"Chưa điền {key}.")
     if not profile.get("instructor_citation_guide"):
@@ -161,6 +163,19 @@ def audit(project: Path) -> dict:
         if status == "covered" and not req["section"]:
             flag("missing_requirement_section", loc, f"Yêu cầu {rid} chưa chỉ mục/phần đáp ứng.")
 
+    memory = (state or {}).get("project_memory") or {}
+    if (state or {}).get("recheck"):
+        flag("stale_sections", "project_state.json", "Còn mục cần rà lại sau thay đổi.")
+    if profile.get("project_size") == "multi":
+        by_id = {row["requirement_id"]: row for row in requirements}
+        if not readiness["can_execute"]:
+            flag("outline_blocked", "project_state.json", readiness["next_action"])
+        for req in memory.get("requirements", []):
+            row = by_id.get(req["id"], {})
+            if req["kind"] == "required" and (row.get("kind") != "required" or row.get("status") != "covered"
+                    or row.get("requirement_text") != req["text"]
+                    or row.get("revision") != str(memory.get("revision"))):
+                flag("register_gap", req["id"], "Thiếu đối chiếu đúng yêu cầu và phiên bản.")
     return {
         "mechanical_status": "findings" if issues else "clear",
         "counts": {"sources": len(sources), "claims": len(claims), "requirements": len(requirements)},

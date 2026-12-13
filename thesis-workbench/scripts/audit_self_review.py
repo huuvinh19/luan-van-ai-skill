@@ -99,6 +99,12 @@ def audit_review(report: dict) -> dict:
         flag("invalid_overall_verdict", "overall_verdict", "Kết luận chung không hợp lệ.")
     if verdict == "ready_for_scope" and (not judgments or any(x != "met" for x in judgments) or open_findings or missing_areas):
         flag("premature_ready_verdict", "overall_verdict", "Chưa thể ghi sẵn sàng khi tiêu chí chưa đạt/chưa kiểm tra hoặc lỗi còn mở.")
+    if verdict == "ready_for_scope":
+        for rid in report.get("required_ids", []):
+            if rid not in criteria_ids:
+                flag("missing_required_check", "criteria", f"Thiếu đối chiếu {rid}.")
+        if report.get("recheck"):
+            flag("stale_review", "recheck", "Còn phần chưa rà sau thay đổi.")
     grade = report.get("grade")
     if grade is not None:
         basis = report.get("grading_basis")
@@ -142,14 +148,27 @@ def inspect_text(text: str) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path)
+    parser.add_argument("--state", type=Path, help="Đối chiếu báo cáo toàn bài với hồ sơ.")
     parser.add_argument("--text", type=Path, help="Bản văn bản thuần UTF-8 để cảnh báo hình thức.")
 
     args = parser.parse_args(argv)
     try:
         if not (args.report or args.text):
             parser.error("Cần --report hoặc --text.")
-        result = audit_review(json.loads(args.report.read_text(encoding="utf-8-sig"))) if args.report else {
-            "semantic_checks": "not_performed", "issues": [], "mechanical_status": "not_requested"}
+        if args.state and not args.report:
+            parser.error("--state cần --report.")
+        if args.report:
+            report = json.loads(args.report.read_text(encoding="utf-8-sig"))
+            if args.state:
+                from project_gate import load_state
+                state = load_state(args.state)
+                memory = state.get("project_memory") or {}
+                report["required_ids"] = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
+                report["recheck"] = (state.get("recheck") or not report["required_ids"]
+                                     or report.get("revision") != memory.get("revision"))
+            result = audit_review(report)
+        else:
+            result = {"semantic_checks": "not_performed", "issues": [], "mechanical_status": "not_requested"}
         if args.text:
             result["text_warnings"] = inspect_text(args.text.read_text(encoding="utf-8-sig"))
             result["text_limits"] = "Xét theo ngữ cảnh; không tự xóa, không chấm chất lượng hay nhận diện AI."

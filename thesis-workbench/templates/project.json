@@ -23,5 +23,8 @@
   "context_revision": 1,
   "target_outcome": null,
   "mode": "assignment",
-  "require_confirmation": false
+  "require_confirmation": false,
+  "task_type": "auto",
+  "project_size": "multi",
+  "acceptance": null
 }

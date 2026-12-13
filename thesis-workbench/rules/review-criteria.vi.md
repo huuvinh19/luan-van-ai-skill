@@ -49,3 +49,9 @@ Tự rà bản cuối theo hai lượt dưới đây. Sửa trong phạm vi đư
 2. Biên tập: dùng đủ sáu nhóm ở [mục 3](core.vi.md#3-viết-rõ-ràng-và-nhất-quán) trên bản sau lượt một, trong ngữ cảnh và theo writing_profile. Sửa trực tiếp phần được giao, báo riêng lỗi ngoài phạm vi. Kiểm tra tính toàn vẹn của chỗ đổi và các phần phụ thuộc; giữ nguyên chỗ đã đạt.
 
 Câu hỏi thường: kiểm nhanh. Câu/đoạn học thuật: hai lượt cục bộ. Mục: hai lượt tiêu chuẩn. Chương/phương pháp/dữ liệu: kiểm thêm nguồn gốc, phép tính và các mục dùng kết quả. Toàn bài hoặc trước nộp: rà toàn diện theo brief, guidelines và feedback đã chốt. Hai lượt có thể thực hiện trong một lần trả lời, không cần gọi thêm AI. Kết thúc khi lỗi trong phạm vi đã xử lý hoặc ghi rõ giới hạn; chỉ kiểm thêm nếu có phát hiện hoặc thay đổi mới.
+
+## Đối chiếu độc lập
+
+Quay lại nguyên văn trước khi nhìn nhận xét cũ. Với từng nghĩa vụ ghi đáp ứng / một phần / chưa đáp ứng / chưa thể xác minh và căn cứ, không thưởng độ dài. Với BTEC kiểm nền tảng theo rubric thật. So kết luận với mục tiêu, bảng với câu hỏi, kiểm thử với tiêu chí kỹ thuật. Thiếu mốc so sánh thì không gắn nhãn cao/thấp. Nguồn liệt kê chưa phải tổng hợp. Đã sửa feedback không có nghĩa đã đáp ứng hết đề.
+
+Khi có phản hồi, nhận diện phiên bản, tìm lỗi cùng nguyên nhân, kiểm phần phụ thuộc và đối chiếu lại đề gốc. Không báo lại lỗi đã sửa. So kết quả chấm thật với dự đoán trước đây, phân biệt điều đã biết với giả thuyết, không đoán tiêu chí bị trượt.

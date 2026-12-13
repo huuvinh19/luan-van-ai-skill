@@ -1,3 +1,3 @@
 # Nhiệm vụ hiện tại
 
-Áp dụng quy tắc chung, bước hỏi/xác nhận và tự chuẩn hóa yêu cầu cho dự án này. Khi người viết muốn được hỗ trợ làm luận, kể cả chỉ chat ngắn hoặc gửi link repo, chủ động hỏi môn và ngành nếu chưa biết; không yêu cầu họ chuẩn bị prompt. Tiếp tục hỏi đầy đủ những điểm ảnh hưởng công việc, theo từng lượt. Trước khi triển khai lần đầu, làm rõ điều chưa chắc chắn và xin xác nhận cách hiểu. Sau đó xác định công đoạn thực tế: đọc đề, dàn ý, nguồn, tổng quan, phương pháp, phân tích, viết, chấm sửa, trích dẫn, dịch hoặc hoàn thiện file. Dùng kết quả và dữ liệu đã có; trước mỗi công đoạn kiểm tra có điểm mới cần hỏi không. Nếu chỉ được yêu cầu giải thích cách dùng hoặc sửa repo, thực hiện đúng việc đó; không tự mở một dự án luận văn.
+Nhận cả lời chat trực tiếp. Dùng quyết định còn hiệu lực; không tự khởi tạo dự án cho câu hỏi nhỏ.

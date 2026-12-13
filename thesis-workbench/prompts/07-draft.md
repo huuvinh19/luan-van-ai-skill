@@ -13,3 +13,5 @@ Trước khi viết, đọc lại active_prompt, project_memory và known_errors
 ## PEEL chỉ khi cần lập luận sâu
 
 Với đoạn thân bài thực sự yêu cầu Analyse hoặc Evaluate/Critically Evaluate (thường gắn Merit/Distinction), dùng PEEL như kiểm tra tư duy: luận điểm rõ → dẫn chứng/số liệu có nguồn phù hợp → giải thích tác động → liên kết với câu hỏi. Không ép vào mở bài, kết bài, giới thiệu doanh nghiệp, bảng SWOT/4P/PESTEL hoặc định nghĩa ngắn mức Pass. Viết tự nhiên: không ghi nhãn “Luận điểm/Dẫn chứng”, không lặp kiểu mở câu; brief và rubric luôn đứng trên công thức.
+
+Chỉ dùng bảng/hình phục vụ câu hỏi, giải thích kết quả và giới hạn; không biến bảng thành kết luận. Đối chiếu mục tiêu khi kết bài.

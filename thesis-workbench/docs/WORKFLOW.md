@@ -1,6 +1,6 @@
 # Quy trình một dự án
 
-1. Đọc ngữ cảnh đã có; hỏi môn và ngành còn thiếu, không mặc định từ ví dụ. Xác định công đoạn đang cần hỗ trợ.
+1. Đọc ngữ cảnh đã có; hỏi môn và ngành nếu cần, không mặc định từ ví dụ. Xác định công đoạn đang cần hỗ trợ.
 2. Trợ lý tự chọn module phù hợp, đọc và giữ prompt thực sự dùng cùng lý do trong active_prompt. Không bắt người viết chuẩn bị hay chọn prompt.
 3. Lấy câu hỏi/đề bài, rubric nếu có và mục tiêu muốn đạt; chỉ hỏi phần còn thiếu. Tiếp tục làm rõ đầu vào/ràng buộc ảnh hưởng phạm vi hiện tại, tối đa ba câu chính mỗi lượt.
 4. Bóc từng câu/mệnh đề thành yêu cầu R1… có nội dung, bắt buộc/gợi ý, vị trí căn cứ và cách kiểm tra. Không tự tạo rubric hoặc coi mục tiêu điểm là kết quả chấm.

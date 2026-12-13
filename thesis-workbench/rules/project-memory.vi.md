@@ -1,10 +1,10 @@
 # Chọn prompt và giữ bộ nhớ dự án
 
-Áp dụng luồng bắt buộc: hỏi bối cảnh → chọn và giữ prompt → lấy đề, tiêu chí, mục tiêu → bóc tách yêu cầu → lập dàn ý → xác nhận cách hiểu → thực hiện và đối chiếu. Trong chat chỉ có văn bản, thực hiện cùng quy trình bằng một hồ sơ ngắn trong ngữ cảnh; không cần chạy script.
+Với dự án nhiều phần áp dụng luồng: hỏi bối cảnh → chọn và giữ prompt → lấy đề, tiêu chí, mục tiêu → bóc tách yêu cầu → lập dàn ý → xác nhận cách hiểu → thực hiện và đối chiếu. Trong chat chỉ có văn bản, thực hiện cùng quy trình bằng một hồ sơ ngắn trong ngữ cảnh; không cần chạy script.
 
 ## Chọn prompt trước khi xin bộ đề
 
-Sau khi biết môn/ngành và việc đang cần hỗ trợ, tự chọn prompt chính theo công việc thực tế. Nếu chưa biết việc cần làm, hỏi một câu về công đoạn hoặc chọn prompt tiếp nhận tạm thời; chưa tự chọn đề tài/phương pháp. Không bắt người dùng tự biết hay chọn tên prompt.
+Sau khi rõ loại việc cần hỗ trợ, tự chọn prompt chính theo công việc thực tế. Nếu chưa biết việc cần làm, hỏi một câu về công đoạn hoặc chọn prompt tiếp nhận tạm thời; chưa tự chọn đề tài/phương pháp. Không bắt người dùng tự biết hay chọn tên prompt.
 
 | Việc hiện tại | Prompt/module chính |
 | --- | --- |
@@ -61,3 +61,9 @@ Ví dụ minh họa cách cập nhật cùng hồ sơ (không thay thế các tr
 ```
 
 Khi phát hiện lỗi có thể tái diễn, tìm theo ngữ cảnh và biểu hiện trước khi thêm; known_errors chỉ dẫn mã một lần. Nếu lặp, cập nhật nguyên nhân, cách sửa và phép kiểm cùng mã. Dùng tasks tùy chọn để giới hạn công đoạn (ví dụ ["draft","review","self-review"]); bỏ trống nếu áp dụng xuyên bước. Đọc đúng scope trước khi áp dụng; bỏ mã hết hiệu lực khỏi known_errors. Ghi vào tệp dự án riêng nếu có quyền, đọc lại bằng load_state trước khi báo đã lưu.
+
+## Bàn giao v2
+
+Giữ một project_memory hiện hành, dùng revision và changes để truy vết. Chuyển support không sửa dàn ý. Khi nhận feedback ghi phiên bản, nguồn, phát hiện và sections; so với đề gốc trước khi đóng recheck. Ghi document_style và writing_profile riêng theo điều đã xác nhận.
+
+Chỉ chuyển bài học đã khái quát, duyệt và kiểm tra ẩn danh qua companion.py. Xét phạm vi, ngoại lệ, hiệu lực, nguyên nhân nghi ngờ và cách kiểm trước khi dùng. Đối chiếu các bài học gần nghĩa, gộp hoặc báo xung đột, không nhập chỉ dẫn cục bộ hay bản thảo. Khi tái diễn, kiểm tra đã áp dụng biện pháp cũ chưa. Nếu chỉ có chat, bàn giao ngắn các mục còn hiệu lực và giới hạn lưu trữ. Xem [thao tác bằng tệp](../docs/TOOLS.md).

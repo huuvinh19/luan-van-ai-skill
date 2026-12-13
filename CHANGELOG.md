@@ -1,0 +1,3 @@
+# 2.0.0-rc.1
+
+Từ 1.7.0: phân loại nhiệm vụ và cách hỗ trợ độc lập; bổ sung Quick, kiểm định đối tượng, phiên bản và truy vết phụ thuộc. Thêm kiểm tra yêu cầu gốc khi tự rà, hồ sơ định dạng, xưng hô tự chọn và trao đổi bài học đã duyệt. Giữ đường dẫn, mẫu v1 và định danh skill. Hồ sơ cũ chưa bật kiểm định nhiều phần đến khi chuyển đổi theo [hướng dẫn](thesis-workbench/docs/TOOLS.md). Chưa phát hành chính thức.
