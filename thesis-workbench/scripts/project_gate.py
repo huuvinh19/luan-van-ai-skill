@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import companion
+import quality
 import hashlib
 import json
 from pathlib import Path
@@ -34,6 +35,8 @@ def validate_profile(profile: dict) -> None:
         raise ValueError("mode chỉ nhận thesis hoặc assignment.")
     if "require_confirmation" in profile and type(profile["require_confirmation"]) is not bool:
         raise ValueError("require_confirmation phải là boolean.")
+    if profile.get("word_policy") is not None:
+        quality.bounds(profile["word_policy"])
     limit = profile.get("word_limit")
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("word_limit phải là số nguyên dương hoặc null.")
@@ -131,6 +134,8 @@ def load_state(path: Path) -> dict:
 def validate_state(state: dict) -> None:
     if not isinstance(state, dict) or type(state.get("schema_version")) is not int or state["schema_version"] != 1:
         raise ValueError("project_state.json cần object có schema_version=1.")
+    if not isinstance(state.get("tracked_errors", []), list) or not all(quality.text(x) for x in state.get("tracked_errors", [])):
+        raise ValueError("tracked_errors cần danh sách mã lỗi.")
     validate_memory(state)
     companion.validate(state)
     writing = state.get("writing_profile", {})
@@ -293,6 +298,7 @@ def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
     return {
         "status": status, "can_execute": status == "ready", "requested_task": task,
         "intake_stage": stage,
+        **({"word_check": quality.budget(profile, state or {})} if profile.get("word_policy") else {}),
         "profile_sha256": digest, "questions": questions,
         "brief_sha256": brief_fingerprint(summary) if isinstance(summary, str) else None,
         "remaining_blocker_count": max(0, len(blockers) - len(questions)), "all_blockers": blockers,

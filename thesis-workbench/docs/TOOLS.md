@@ -116,3 +116,28 @@ python scripts/audit_self_review.py --report PRIVATE/report.json --state PRIVATE
 change.json: revision hiện tại, source, reason, kind (reinforce chỉ ghi nhận, change sửa, foundation cần approval thực tế), requirements và/hoặc outline là danh sách hàng thay thế đầy đủ theo mã. Duyệt next.json trước khi dùng. Xem changes và recheck, đối chiếu lại các mục bị ảnh hưởng, ghi bằng chứng trong progress rồi bỏ mã đã xử lý khỏi recheck. Báo cáo toàn bài dùng revision hiện hành và criterion id trùng từng mã bắt buộc, ngoài năm nhóm kiểm tra. Không tự tạo xác nhận.
 
 Trao đổi learning_lessons: chỉ chuyển mục scope=shared, status=active, approved=true, redacted=true với các chuỗi id, issue, basis, cause, replacement, check, exceptions. Tự rà nội dung để loại dữ liệu riêng trước khi đánh dấu. Script không tự ẩn danh văn bản tự do. Nhập trùng chính xác chỉ giữ một; xung đột cần người dùng giải quyết. Công cụ không tự thay tệp gốc.
+
+## RC2: dung lượng, lỗi và biên nhận
+
+Trong project.json, word_limit cũ chỉ là số chưa phân loại. Khi rõ quy định, thêm word_policy, ví dụ:
+
+~~~json
+{"kind":"hard","max":800,"source":"Brief p.1","scope":"Toàn bài, gồm chú thích","exclusions":[],"tolerance":null,"penalty":null}
+~~~
+
+kind: hard, recommended, flexible, preference, unspecified. min/max là biên hiệu lực đã xác minh, tính cả dung sai nếu brief thật sự cho phép. Lưu nguyên văn căn cứ, không cộng lần hai. Chỉ hard chặn nộp. Chưa rõ cách đếm thì không xác nhận. Trong project_state.json thêm word_budget theo mã dàn ý, ví dụ {"S1":{"min":40,"max":60,"reason":"Định nghĩa bắt buộc"}}. Khoảng là gợi ý; ghi kế hoạch mọi phần tính từ. Dùng word_count, count_basis, count_version và document_version cho tổng thực đo trên đúng bản. project_gate hiển thị word_check, audit_project cảnh báo xung đột và bản đếm cũ; không tự đếm Word hay chặn việc sửa.
+
+Giữ known_errors cũ. Với lỗi quan trọng ghi mã trong tracked_errors và giữ một findings trong báo cáo; thêm document_version vào cả báo cáo và hồ sơ. Ví dụ minh họa:
+
+~~~json
+{"id":"E2","requirement_id":"P1","location":"2.1","issue":"Thiếu điều kiện","evidence":"v1 ghi luôn","action":"Khôi phục ngưỡng","severity":"major","status":"VERIFIED","history":[{"status":"OPEN","version":"v1"},{"status":"FIXED_PENDING_VERIFICATION","version":"v2"},{"status":"VERIFIED","version":"v2","verification":"So mục 2.1 với bảng 1: chỉ áp dụng dưới 100 yêu cầu/giây."}]}
+~~~
+
+Mã P1 phải có trong criteria. Nếu tái diễn, nối REOPENED vào lịch sử và cập nhật status, sau đó sửa và kiểm lại. Dùng audit_self_review.py --report ... --state ... cho toàn bài. Tự đối chiếu bằng chứng thực tế: script không thể biết người ghi đã đọc bản sửa hay chưa. Trạng thái open/resolved vẫn dùng được cho hồ sơ cũ.
+
+~~~bash
+python scripts/build_prompt.py --task general --out PRIVATE/prompt.md --receipt PRIVATE/read.json
+python scripts/build_prompt.py --check-receipt PRIVATE/read.json --out PRIVATE/prompt.md
+~~~
+
+Chạy từ thesis-workbench. Khi lập cho một dự án, thêm --state PRIVATE/project_state.json vào cả hai lệnh, thêm --profile PRIVATE/project.json khi tạo. Biên nhận ghi module được chọn, revision và SHA-256 file đã đọc cùng prompt; không gửi dữ liệu đi. LOADED chỉ dành cho bộ ghép file, không chứng minh nền tảng AI đã nạp hoặc áp dụng. Quick không có module nên không chứng nhận LOADED. Hash kiểm tra thay đổi, không phải chữ ký. Nếu hồ sơ thay đổi, tạo lại biên nhận. Ghi execution theo [hồ sơ](../rules/project-memory.vi.md), không dựa vào lời kể của phiên cũ.

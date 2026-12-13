@@ -164,6 +164,9 @@ def audit(project: Path) -> dict:
             flag("missing_requirement_section", loc, f"Yêu cầu {rid} chưa chỉ mục/phần đáp ứng.")
 
     memory = (state or {}).get("project_memory") or {}
+    words = readiness.get("word_check", {})
+    if words.get("blocks_submission"):
+        flag("word_limit_unresolved", "project_state.json", "Kiểm lại tổng từ, nguồn đếm và bản hiện hành.")
     if (state or {}).get("recheck"):
         flag("stale_sections", "project_state.json", "Còn mục cần rà lại sau thay đổi.")
     if profile.get("project_size") == "multi":

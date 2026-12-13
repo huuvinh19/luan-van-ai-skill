@@ -1,6 +1,6 @@
 # Academic Companion
 
-Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.1 đang chờ nghiệm thu.
+Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.2 đang chờ nghiệm thu.
 
 **Bắt đầu:** gửi đường dẫn [SKILL.md](SKILL.md) cho trợ lý đọc được GitHub, kèm việc cần làm. Nếu không đọc được liên kết, dùng [prompt độc lập](thesis-workbench/PROMPT_LUAN_VAN.md).
 
@@ -11,6 +11,8 @@ Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, 
 Chọn **Assisted Drafting** để nhờ soạn trong phạm vi được phép, **Collaborative** để cùng viết hoặc **Review** để chỉ nhận xét. Đổi cách hỗ trợ vẫn giữ hồ sơ. Assignment Mode bám đề và rubric, Thesis Mode dùng các bước nghiên cứu cần thiết. Dự án kỹ thuật bám tiêu chí nghiệm thu. Câu hỏi ngắn được trả lời trực tiếp.
 
 Với bài lớn, kiểm tra và xác nhận dàn ý trước khi viết. Lưu đề, nguồn, phiên bản và phản hồi ngoài kho công khai. Trong chat, yêu cầu bản bàn giao khi chuyển cuộc trò chuyện. Không bịa kết quả, giấu việc dùng AI hoặc hứa điểm. Tự đọc lại căn cứ và tuân thủ quy định của trường. Script chỉ kiểm tra khai báo, không chấm thay giảng viên.
+
+**Kiểm tra Skill đang áp dụng**: hỏi câu này để xem phiên bản, module thực sự đọc, sản phẩm và căn cứ kiểm tra. Đọc GitHub không đồng nghĩa đã cài. Khi rút bài, gửi cả quy định số từ và bản cần sửa để kiểm tra ý được giữ lại. [Bằng chứng thử RC2](thesis-workbench/docs/RC2.md).
 
 **Academic Mentor Mode: COMING SOON — UNDER DEVELOPMENT AND TESTING.** Chưa bật. Vẫn có thể hỏi kiến thức bình thường.
 

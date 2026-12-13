@@ -15,3 +15,5 @@ Trước khi viết, đọc lại active_prompt, project_memory và known_errors
 Với đoạn thân bài thực sự yêu cầu Analyse hoặc Evaluate/Critically Evaluate (thường gắn Merit/Distinction), dùng PEEL như kiểm tra tư duy: luận điểm rõ → dẫn chứng/số liệu có nguồn phù hợp → giải thích tác động → liên kết với câu hỏi. Không ép vào mở bài, kết bài, giới thiệu doanh nghiệp, bảng SWOT/4P/PESTEL hoặc định nghĩa ngắn mức Pass. Viết tự nhiên: không ghi nhãn “Luận điểm/Dẫn chứng”, không lặp kiểu mở câu; brief và rubric luôn đứng trên công thức.
 
 Chỉ dùng bảng/hình phục vụ câu hỏi, giải thích kết quả và giới hạn; không biến bảng thành kết luận. Đối chiếu mục tiêu khi kết bài.
+
+Với phân tích, hỏi bằng chứng hỗ trợ luận điểm bằng cơ chế nào và kết luận đúng trong điều kiện nào. Có thể viết thẳng trong khoảng dự kiến. Dùng mục 6 core.vi.md khi biên tập; tự kiểm ý bị mất trước khi giao.

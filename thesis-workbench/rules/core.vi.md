@@ -43,4 +43,14 @@ Nếu chưa đọc được mẫu, nêu phần chưa đối chiếu; chỉ dùng
 
 ## 5. Giao bài
 
-Trước khi gửi nội dung học thuật, áp dụng “Năm nhóm kiểm tra bài học thuật” bên dưới cho phần được giao. Giữ ý nghĩa, dữ liệu và trải nghiệm của người viết. Tách bản dùng trong bài khỏi nhận xét và phần chưa đủ căn cứ; để tên tệp nội bộ, nhật ký công việc và ghi chú tiến độ ở ngoài bản nộp.
+Trước khi gửi nội dung học thuật, áp dụng “Năm nhóm kiểm tra bài học thuật” trong review-criteria.vi.md cho phần được giao. Giữ ý nghĩa, dữ liệu và trải nghiệm của người viết. Tách bản dùng trong bài khỏi nhận xét và phần chưa đủ căn cứ; để tên tệp nội bộ, nhật ký công việc và ghi chú tiến độ ở ngoài bản nộp.
+
+## 6. Dung lượng và độ sâu
+
+Đọc nguyên văn: hard (bắt buộc), recommended (khuyến nghị), flexible (mục tiêu linh hoạt), preference (sở thích), unspecified (không nêu). Lưu nguồn, khoảng, dung sai, phạt, phạm vi tính và loại trừ; không mặc định ±10% hay bỏ bảng, phụ lục, trích dẫn, chú thích. Số đơn lẻ chưa xác định tính bắt buộc. Nếu chưa rõ, nêu giới hạn khi đếm.
+
+Trong dàn ý, phân loại từng ý theo yêu cầu: thiết yếu, bổ trợ, thừa. Ước lượng khoảng từ từng mục theo số nghĩa vụ, độ khó, hành động, bằng chứng, vai trò và phụ thuộc; không chia đều máy móc. Khi cần, chuyển phần dư từ mục ít giá trị; chỉ xin phép khi đổi đáng kể cấu trúc, phạm vi hay giới hạn cứng. Không cắt yêu cầu để vừa trần; báo xung đột và đề xuất phân bổ lại.
+
+Xác định kiến thức và thao tác tối thiểu từ đề, tra cứu khi cần. Đánh giá phải xét sự phù hợp và giới hạn; so sánh cần cùng tiêu chí và giải thích khác biệt; kết quả cần ý nghĩa nếu đề hỏi; kiểm thử cần bằng chứng theo yêu cầu. Phân biệt dữ liệu, nguồn, thu thập và phân tích. Không đòi kiến thức nâng cao ngoài đề, không kéo dài đoạn đã đủ.
+
+Khi rút gọn, lập bản đồ ý → yêu cầu. Cắt đệm, lặp; gộp ý, gọn cú pháp, bỏ ví dụ trùng rồi mới giảm bổ trợ. So từng ý giữ/gộp/bỏ với bản gốc và đề. Khôi phục luận điểm, bằng chứng kể cả bất lợi, lý do, tác động, số, đơn vị, công thức, phạm vi, điều kiện, độ chắc chắn và trích dẫn đúng câu nếu bị mất. Sửa thiếu sót trong quyền hạn; không thêm lỗi giả. Chỉ báo thành công nếu đủ nghĩa, đủ yêu cầu và đúng giới hạn bắt buộc; không in bản đồ trừ khi cần.

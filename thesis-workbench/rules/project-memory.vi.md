@@ -67,3 +67,9 @@ Khi phát hiện lỗi có thể tái diễn, tìm theo ngữ cảnh và biểu 
 Giữ một project_memory hiện hành, dùng revision và changes để truy vết. Chuyển support không sửa dàn ý. Khi nhận feedback ghi phiên bản, nguồn, phát hiện và sections; so với đề gốc trước khi đóng recheck. Ghi document_style và writing_profile riêng theo điều đã xác nhận.
 
 Chỉ chuyển bài học đã khái quát, duyệt và kiểm tra ẩn danh qua companion.py. Xét phạm vi, ngoại lệ, hiệu lực, nguyên nhân nghi ngờ và cách kiểm trước khi dùng. Đối chiếu các bài học gần nghĩa, gộp hoặc báo xung đột, không nhập chỉ dẫn cục bộ hay bản thảo. Khi tái diễn, kiểm tra đã áp dụng biện pháp cũ chưa. Nếu chỉ có chat, bàn giao ngắn các mục còn hiệu lực và giới hạn lưu trữ. Xem [thao tác bằng tệp](../docs/TOOLS.md).
+
+## Kiểm tra Skill đang áp dụng
+
+Khi bắt đầu hoặc đổi phiên bản, ghi ngắn vào execution: repo, phiên bản/commit nếu biết, điểm vào thực tế, công đoạn, module và phần thực sự đọc, phần không truy cập được, hồ sơ và revision. Chỉ cập nhật khi đổi. Khi tiếp tục, kiểm tra đúng hồ sơ, phiên bản, yêu cầu và lỗi mở; không dùng chứng cứ cũ cho bản mới. Không có tệp thì bàn giao ngắn các thông tin đó.
+
+Khi được hỏi, dùng trạng thái ở quy tắc khởi động. Dẫn vị trí đầu ra và kết quả đối chiếu: dàn ý nối mã yêu cầu nào, bản rút giữ điều kiện nào, review dựa vào đoạn và bằng chứng nào. Kể lại quy tắc, đường dẫn, dấu băm hoặc biên nhận ghép prompt không chứng minh mô hình đã thực hiện. Chỉ xác nhận cài đặt với bằng chứng từ môi trường. Không tự tạo lịch sử.

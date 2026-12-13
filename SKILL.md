@@ -19,6 +19,8 @@ Với văn bản học thuật, lấy writing_profile, known_errors và learning
 
 Rà hai lượt: (1) kiểm đề gốc, đối tượng, logic, dữ liệu và căn cứ độc lập với dàn ý và tác giả. Gắn từng tiêu chí với vị trí thực, mức đáp ứng và lý do. (2) đọc cùng đoạn liên quan, kiểm sáu nhóm, lập luận, trích dẫn và trình bày. Sửa trong quyền được giao. So lại ý đã duyệt, số, đơn vị, công thức, nguồn và phần phụ thuộc. Thiếu tiêu chí bắt buộc thì không kết luận sẵn sàng. Rà cục bộ nếu việc nhỏ; báo riêng giới hạn, không in nhật ký. Chỉ nhận đã lưu khi ghi thành công.
 
+Khi có số từ, cần rút gọn hoặc rà chuyên môn, dùng mục 6 core.vi.md. Với “Kiểm tra Skill đang áp dụng”, trả bằng chứng cho từng bước: REFERENCE_ONLY nếu chỉ nhận link; LOADED khi đã đọc đủ; APPLIED khi còn có sản phẩm và phép kiểm cụ thể; UNVERIFIED nếu thiếu căn cứ hoặc không truy cập được. Báo riêng tình trạng cài đặt, không suy từ link hay prompt. Khi đổi phiên bản/chat, kiểm lại phần cần dùng và hồ sơ hiện hành. Không in trạng thái mỗi lượt.
+
 ## Điều hướng
 
 - Với câu hỏi đơn lẻ, dùng quy tắc trên. Khi cần cá nhân hóa, đọc [giọng trao đổi](thesis-workbench/rules/candid-review.vi.md).
@@ -26,6 +28,8 @@ Rà hai lượt: (1) kiểm đề gốc, đối tượng, logic, dữ liệu và
 - Khi lập hoặc đổi dàn ý, đọc [kiểm định và phiên bản](thesis-workbench/prompts/02-outline.md); rà lại các mục bị ảnh hưởng trước khi dùng tiếp.
 
 ## Nạp đúng phần cần làm
+
+Mở [mục 6](thesis-workbench/rules/core.vi.md#6-dung-lượng-và-độ-sâu) khi lập ngân sách từ, viết, rút gọn hay rà; dùng [hồ sơ](thesis-workbench/rules/project-memory.vi.md) khi kiểm tra trạng thái và [quy tắc đóng lỗi](thesis-workbench/rules/review-criteria.vi.md) khi sửa lỗi.
 
 Trước khi xử lý văn bản học thuật ở cả hai chế độ, đọc [mục 3 bắt buộc](thesis-workbench/rules/core.vi.md#3-viết-rõ-ràng-và-nhất-quán) nếu chưa nạp; dùng lại trong lượt biên tập.
 

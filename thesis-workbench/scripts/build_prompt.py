@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import companion
+import quality
 import hashlib
 import json
 from pathlib import Path
@@ -57,8 +58,12 @@ SUPERSEDED_REVIEW_MODULES = {
 }
 
 
-def writing_rules(root: Path) -> str:
-    core = (root / "rules/core.vi.md").read_text(encoding="utf-8")
+def read_rule(path):
+    return path.read_text(encoding="utf-8")
+
+
+def writing_rules(root: Path, read=read_rule) -> str:
+    core = read(root / "rules/core.vi.md")
     _, start, rest = core.partition("## 3. ")
     body, end, _ = rest.partition("\n## 4. ")
     body = body.partition("Bài tham khảo")[0]
@@ -67,13 +72,13 @@ def writing_rules(root: Path) -> str:
     return (start + body).rstrip()
 
 
-def shared_rules(root: Path, style: str = "Harvard") -> list[str]:
-    entry = (root / "rules/entry.vi.md").read_text(encoding="utf-8").rstrip()
+def shared_rules(root: Path, style: str = "Harvard", read=read_rule) -> list[str]:
+    entry = read(root / "rules/entry.vi.md").rstrip()
     label = "riêng của bài" if style == "custom" else style
     return [entry, f"Dùng thống nhất chuẩn {label} theo đề/mẫu giảng viên; với kiểu tác giả–năm mặc định, dẫn ở cuối câu trước dấu chấm. Không tự áp kiểu này cho chuẩn đánh số."]
 
 
-def review_state_view(state: dict, root: Path) -> dict:
+def review_state_view(state: dict, root: Path, read=read_rule) -> dict:
     """Render stock review text by reference; never mutate the saved prompt or its rubric."""
     active = state.get("active_prompt")
     if (not active or active["task"] not in SUPERSEDED_REVIEW_MODULES
@@ -81,7 +86,7 @@ def review_state_view(state: dict, root: Path) -> dict:
         return state
     task = active["task"]
     path = "prompts/" + TASKS[task]
-    current = (root / path).read_text(encoding="utf-8").strip()
+    current = read(root / path).strip()
     fingerprint = (len(current), hashlib.sha256(current.encode()).hexdigest())
     saved = active["content"].replace("\r\n", "\n").lstrip("\n")
     # Try the longest first: an earlier release may be a prefix of a later one.
@@ -111,10 +116,28 @@ def load_profile(path: Path) -> dict:
 
 def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
              state: dict | None = None, request: str | None = None,
-             quick: bool = False, section: str | None = None) -> str:
+             quick: bool = False, section: str | None = None, receipt: dict | None = None) -> str:
+    cache = {}
+
+    def read(path):
+        if path not in cache:
+            data = path.read_bytes()
+            cache[path] = data.decode("utf-8").replace("\r\n", "\n")
+            if receipt is not None:
+                receipt["inputs"][path.relative_to(root).as_posix()] = quality.digest(data)
+        return cache[path]
+
+    if receipt is not None:
+        receipt.clear()
+        receipt.update(inputs={}, requested=task, installation="UNVERIFIED",
+                       revision=((state or {}).get("project_memory") or {}).get("revision"),
+                       application="UNVERIFIED")
+        receipt["version"] = read(root / "VERSION").strip()
     if not isinstance(task, str) or task not in TASKS:
         raise ValueError(f"Không có công đoạn {task!r}.")
     if quick:
+        if receipt is not None:
+            receipt["selected"] = "quick"
         if state is not None:
             companion.validate(state)
         if task != "general" or section:
@@ -143,30 +166,44 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
     if section and not (state or {}).get("project_memory"):
         raise ValueError("Cần dàn ý trước khi lọc mục.")
     style = (profile or {}).get("citation_style", "Harvard")
-    sections = shared_rules(root, style)
+    sections = shared_rules(root, style, read)
     mode = (profile or {}).get("mode", "thesis")
     kind = (profile or {}).get("task_type", "auto")
     if task != "optimize" and (kind == "btec" or (kind in ("auto","assignment") and mode == "assignment")):
-        sections.append((root / "rules/assignment-mode.vi.md").read_text(encoding="utf-8").rstrip())
+        sections.append(read(root / "rules/assignment-mode.vi.md").rstrip())
     if style == "custom" and not (profile.get("instructor_citation_guide") or "").strip():
         sections.append("Hồ sơ chọn chuẩn riêng nhưng chưa cung cấp mẫu. "
                         "Hỏi tên chuẩn hoặc xin đoạn mẫu trước khi định dạng phần chưa rõ. "
                         "Vẫn có thể đối chiếu nhận định với nguồn và phát hiện mục trùng.")
     selected_task = "outline" if gate["status"] == "plan" else task if gate["can_execute"] or task in {"intake", "clarify"} else "clarify"
+    if receipt is not None:
+        receipt["selected"] = selected_task
     academic = selected_task not in {"intake", "clarify", "optimize"}
     if academic or task == "general":
-        sections.append(writing_rules(root))
+        sections.append(writing_rules(root, read))
+    if selected_task in {"intake", "outline", "draft", "review", "self-review", "export", "translate"} or (
+            (profile or {}).get("word_policy") and task != "optimize"):
+        core = read(root / "rules/core.vi.md")
+        title = "## 6. Dung lượng và độ sâu"
+        if title not in core:
+            raise ValueError("Thiếu mục 6 core.vi.md")
+        sections.append(title + core.split(title, 1)[1].split("\n## ", 1)[0].rstrip())
+    if selected_task in {"draft", "export"} and (state or {}).get("tracked_errors"):
+        review = read(root / "rules/review-criteria.vi.md")
+        sections.append("## Đóng lỗi" + review.split("## Đóng lỗi", 1)[1].split("\n## ", 1)[0])
     if task == "general" and profile is None and state is None and request is None:
+        if receipt is not None:
+            receipt["selected"] = "general"
         # Standalone chat starts without a profile. Avoid embedding a stale blocker list.
-        sections.append((root / "prompts" / TASKS["general"]).read_text(encoding="utf-8").rstrip())
+        sections.append(read(root / "prompts" / TASKS["general"]).rstrip())
         return "\n\n---\n\n".join(sections) + "\n"
     if task != "optimize":
         sections.append("Cách hỗ trợ: " + (state or {}).get("support", "assisted")
                         + "; xưng hô: " + companion.address(state or {}) + ". "
                         "Review chỉ nhận xét. Chưa rà xong recheck thì không kết luận hoàn thành.")
-    sections.append((root / "prompts" / TASKS[selected_task]).read_text(encoding="utf-8").rstrip())
+    sections.append(read(root / "prompts" / TASKS[selected_task]).rstrip())
     if selected_task in {"review", "self-review", "citations"}:
-        sections.append((root / "rules/review-criteria.vi.md").read_text(encoding="utf-8").rstrip())
+        sections.append(read(root / "rules/review-criteria.vi.md").rstrip())
     sections.append(
         "# Trạng thái chuẩn bị công việc\n\n"
         "Trạng thái dưới đây kiểm tra các khai báo trong hồ sơ, không chứng minh mô hình đã hiểu đúng. "
@@ -191,6 +228,11 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
         )
     if state is not None and task != "optimize":
         state = dict(state)
+        if state.get("execution"):
+            record = state["execution"]
+            if not isinstance(record, dict) or record.get("version") != read(root / "VERSION").strip() or (
+                    record.get("revision") != (state.get("project_memory") or {}).get("revision")):
+                state["execution"] = {"status": "UNVERIFIED", "action": "Đối chiếu lại phiên bản và hồ sơ."}
         for key in ("changes", "conversation", "previous_confirmation"):
             state.pop(key, None)
         if selected_task not in ("review", "self-review", "export"):
@@ -228,7 +270,7 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
             "project_instructions giữ phần riêng của bài. Hồ sơ gốc không bị sửa. "
             "Câu hỏi ảnh hưởng công đoạn sau vẫn phải được giải quyết khi đến công đoạn đó; "
             "không biến khai báo trong file thành xác nhận thay người viết.\n\n```json\n"
-            + json.dumps(review_state_view(state, root), ensure_ascii=False, indent=2) + "\n```"
+            + json.dumps(review_state_view(state, root, read), ensure_ascii=False, indent=2) + "\n```"
         )
     return "\n\n---\n\n".join(sections) + "\n"
 
@@ -236,6 +278,8 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=TASKS, default="general")
+    parser.add_argument("--receipt", type=Path, help="Biên nhận ghép prompt, không chứng nhận AI đã làm.")
+    parser.add_argument("--check-receipt", type=Path, help="Kiểm biên nhận với prompt ở --out, không ghi.")
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--section")
     parser.add_argument("--profile", type=Path)
@@ -247,10 +291,26 @@ def main(argv: list[str] | None = None) -> int:
         profile = load_profile(args.profile) if args.profile else None
         state = load_state(args.state) if args.state else None
         request = args.request_file.read_text(encoding="utf-8-sig") if args.request_file else None
-        result = assemble(args.task, profile, state=state, request=request, quick=args.quick, section=args.section)
+        if args.check_receipt:
+            if not args.out:
+                parser.error("--check-receipt cần --out")
+            saved = json.loads(args.check_receipt.read_text(encoding="utf-8"))
+            revision = ((state or {}).get("project_memory") or {}).get("revision")
+            status = quality.execution_status(ROOT, saved, args.out.read_bytes(), revision)
+            print(json.dumps({"builder": status, "application": "UNVERIFIED", "installation": "UNVERIFIED"}))
+            return 0 if status == "LOADED" else 1
+        receipt = {} if args.receipt else None
+        if args.receipt and (not args.out or args.receipt.exists() or args.receipt.resolve() == args.out.resolve()):
+            parser.error("Cần --out và tệp biên nhận mới, riêng biệt.")
+        result = assemble(args.task, profile, state=state, request=request, quick=args.quick,
+                          section=args.section, receipt=receipt)
         if args.out:
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(result, encoding="utf-8")
+            if receipt is not None:
+                receipt["prompt_sha256"] = quality.digest(args.out.read_bytes())
+                with args.receipt.open("x", encoding="utf-8") as stream:
+                    json.dump(receipt, stream, indent=2)
             print(f"Đã tạo {args.out}")
         else:
             sys.stdout.write(result)

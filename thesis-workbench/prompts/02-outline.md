@@ -13,3 +13,5 @@ Tách riêng động từ, đối tượng, phạm vi, độ sâu, bằng chứn
 Mỗi mục có purpose, subjects, luận điểm, phương pháp, bằng chứng khả thi và cách đánh giá; thêm kiến thức, hình/bảng nếu hữu ích. Gắn depends_on tới mục làm tiền đề. Lần ngược từng mục về yêu cầu; đủ tiêu đề chưa đủ đúng. Trình bản đã kiểm định để xác nhận trước bài lớn.
 
 Khi nhận hướng dẫn mới: ghi nguyên văn, nguồn, mức bắt buộc và xung đột; hướng dẫn củng cố thì chỉ ghi nhận. Nếu đổi, cập nhật đúng mã yêu cầu và mục liên quan, tăng revision, lưu lý do và danh sách mục phụ thuộc kể cả kết luận. Nếu sai nền tảng, quay lại thiết kế và xin xác nhận trước khi đổi. Đánh dấu phần cũ cần rà, báo ngắn tác động, không viết lại phần độc lập. Chỉ bỏ dấu khi đã đối chiếu bản mới với đề và có căn cứ.
+
+Theo mục 6 core.vi.md, ghi khoảng từ và lý do theo mã mục khi cần. Đối chiếu tổng tối thiểu với trần khả dụng trước khi viết.

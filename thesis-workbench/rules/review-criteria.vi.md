@@ -55,3 +55,7 @@ Câu hỏi thường: kiểm nhanh. Câu/đoạn học thuật: hai lượt cụ
 Quay lại nguyên văn trước khi nhìn nhận xét cũ. Với từng nghĩa vụ ghi đáp ứng / một phần / chưa đáp ứng / chưa thể xác minh và căn cứ, không thưởng độ dài. Với BTEC kiểm nền tảng theo rubric thật. So kết luận với mục tiêu, bảng với câu hỏi, kiểm thử với tiêu chí kỹ thuật. Thiếu mốc so sánh thì không gắn nhãn cao/thấp. Nguồn liệt kê chưa phải tổng hợp. Đã sửa feedback không có nghĩa đã đáp ứng hết đề.
 
 Khi có phản hồi, nhận diện phiên bản, tìm lỗi cùng nguyên nhân, kiểm phần phụ thuộc và đối chiếu lại đề gốc. Không báo lại lỗi đã sửa. So kết quả chấm thật với dự đoán trước đây, phân biệt điều đã biết với giả thuyết, không đoán tiêu chí bị trượt.
+
+## Đóng lỗi
+
+Đối chiếu độ đủ và ý mất theo mục 6 core.vi.md. Tự rà trong cùng phiên là self-review, không phải chấm độc lập. Với lỗi quan trọng giữ cùng mã findings, mã yêu cầu, vị trí, căn cứ, mức ảnh hưởng, biện pháp và phiên bản. OPEN → FIXED_PENDING_VERIFICATION khi sửa → VERIFIED chỉ sau khi kiểm đúng bản và ghi bằng chứng mới. Tái diễn thì REOPENED cùng mã, tìm nguyên nhân và kiểm lại. Không hạ mức hay đổi kết luận vì người dùng đồng ý hoặc phản đối. Có lỗi nghiêm trọng chưa xác minh thì không kết luận sẵn sàng.

@@ -26,5 +26,6 @@
   "require_confirmation": false,
   "task_type": "auto",
   "project_size": "multi",
-  "acceptance": null
+  "acceptance": null,
+  "word_policy": null
 }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import quality
 import re
 import json
 from pathlib import Path
@@ -84,12 +85,26 @@ def audit_review(report: dict) -> dict:
                 flag("missing_finding_detail", loc, f"Lỗi cần {field} cụ thể.")
         if item.get("severity") not in ("critical", "major", "minor"):
             flag("invalid_severity", loc, "Mức ảnh hưởng cần critical/major/minor.")
-        if item.get("status") not in ("open", "resolved"):
-            flag("invalid_finding_status", loc, "Trạng thái lỗi cần open hoặc resolved.")
-        if item.get("status") == "open":
+        status = item.get("status")
+        if "history" in item or status in quality.FLOW:
+            problem = quality.closure_issue(item, report.get("document_version"))
+            if problem:
+                flag(problem, loc, "Thiếu căn cứ đóng lỗi hoặc lịch sử không hợp lệ.")
+            if item.get("requirement_id") not in criteria_ids:
+                flag("unlinked_finding", loc, "Không tìm thấy mã yêu cầu.")
+                problem = "unlinked_finding"
+            if problem or status != "VERIFIED":
+                open_findings = True
+        elif status == "resolved" and has_text(item.get("verification")):
+            if fid in report.get("tracked_errors", []) or (report.get("document_version") and item.get("severity") != "minor"):
+                open_findings = True
+                flag("legacy_fix", loc, "Kiểm lại lỗi cũ trên phiên bản hiện tại.")
+        else:
             open_findings = True
-        elif item.get("status") == "resolved" and not has_text(item.get("verification")):
-            flag("unverified_fix", loc, "Đã ghi sửa xong nhưng chưa ghi căn cứ kiểm tra sau sửa.")
+            if status == "resolved":
+                flag("unverified_fix", loc, "Thiếu căn cứ kiểm tra sau sửa.")
+            elif status != "open":
+                flag("invalid_finding_status", loc, "Trạng thái lỗi không hợp lệ.")
     if not all(has_text(x) for x in report["remaining_limits"]):
         flag("invalid_limits", "remaining_limits", "Giới hạn cần ghi bằng chuỗi có nội dung.")
     if "not_checked" in judgments and not report["remaining_limits"]:
@@ -100,6 +115,9 @@ def audit_review(report: dict) -> dict:
     if verdict == "ready_for_scope" and (not judgments or any(x != "met" for x in judgments) or open_findings or missing_areas):
         flag("premature_ready_verdict", "overall_verdict", "Chưa thể ghi sẵn sàng khi tiêu chí chưa đạt/chưa kiểm tra hoặc lỗi còn mở.")
     if verdict == "ready_for_scope":
+        for fid in report.get("tracked_errors", []):
+            if fid not in finding_ids:
+                flag("missing_tracked_error", "findings", f"Thiếu lịch sử lỗi {fid}.")
         for rid in report.get("required_ids", []):
             if rid not in criteria_ids:
                 flag("missing_required_check", "criteria", f"Thiếu đối chiếu {rid}.")
@@ -163,6 +181,9 @@ def main(argv: list[str] | None = None) -> int:
                 from project_gate import load_state
                 state = load_state(args.state)
                 memory = state.get("project_memory") or {}
+                if state.get("document_version") and state["document_version"] != report.get("document_version"):
+                    raise ValueError("Báo cáo khác phiên bản tài liệu.")
+                report["tracked_errors"] = state.get("tracked_errors", [])
                 report["required_ids"] = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
                 report["recheck"] = (state.get("recheck") or not report["required_ids"]
                                      or report.get("revision") != memory.get("revision"))
