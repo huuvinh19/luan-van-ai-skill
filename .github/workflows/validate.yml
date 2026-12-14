@@ -1,0 +1,33 @@
+name: Validate Academic Companion
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check generated entries
+        run: |
+          python3 scripts/build_skill.py --check
+          python3 thesis-workbench/scripts/verify_repo.py
+      - name: Verify source manifest
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          manifest = json.loads(Path("SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
+          expected = manifest["files_sha256"]
+          tracked = set(subprocess.check_output(["git", "ls-files"], text=True).splitlines()) - {"SOURCE_MANIFEST.json"}
+          if set(expected) != tracked:
+              raise SystemExit("Manifest file set mismatch: " + repr(sorted(set(expected) ^ tracked)))
+          for name, digest in expected.items():
+              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit("Manifest hash mismatch: " + name)
+          PY
+      - name: Unit and integration tests
+        run: python3 -m unittest discover -s thesis-workbench/tests -v

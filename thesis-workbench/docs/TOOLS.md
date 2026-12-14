@@ -141,3 +141,7 @@ python scripts/build_prompt.py --check-receipt PRIVATE/read.json --out PRIVATE/p
 ~~~
 
 Chạy từ thesis-workbench. Khi lập cho một dự án, thêm --state PRIVATE/project_state.json vào cả hai lệnh, thêm --profile PRIVATE/project.json khi tạo. Biên nhận ghi module được chọn, revision và SHA-256 file đã đọc cùng prompt; không gửi dữ liệu đi. LOADED chỉ dành cho bộ ghép file, không chứng minh nền tảng AI đã nạp hoặc áp dụng. Quick không có module nên không chứng nhận LOADED. Hash kiểm tra thay đổi, không phải chữ ký. Nếu hồ sơ thay đổi, tạo lại biên nhận. Ghi execution theo [hồ sơ](../rules/project-memory.vi.md), không dựa vào lời kể của phiên cũ.
+
+## RC3: điều hướng và kiểm trạng thái Web
+
+[Danh mục task](../config/module-routing.json) là nguồn chung của TASKS, TASK_NAMES và contract. Builder dùng task thực tế sau gate, không dùng contract draft khi gate đang làm rõ. Quick giữ đường đi nhẹ; bản general độc lập giữ ngắn. web_runtime.py cung cấp load_routes, plan, record_issues và contract_text; chỉ tính từ khả năng/metadata khai báo, không kết nối mạng hoặc chạy công cụ thay AI. Plan không chứng minh đã truy cập hay lưu; record_issues rỗng không chứng minh APPLIED. Khi dùng build_prompt --receipt, biên nhận thêm hash danh mục; không nhận biên nhận cũ là của phiên bản mới. Xem [Runbook](AI_EXECUTION_RUNBOOK.md), [thiết lập Web](CHATGPT_WEB_SETUP.md) và [ca nghiệm thu](WEB_ACCEPTANCE.md).

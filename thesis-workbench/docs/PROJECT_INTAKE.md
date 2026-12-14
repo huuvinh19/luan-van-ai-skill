@@ -36,6 +36,6 @@ Không tự coi mọi bài IT là dự án làm website, tự chọn stack hoặ
 
 ## Khi đủ hiểu
 
-Tóm tắt môn/ngành, vấn đề, phạm vi được giao, tài liệu/dữ liệu hoặc sản phẩm, đầu ra, tiêu chí và lựa chọn đã thống nhất. Đợi người viết xác nhận hoặc sửa trước khi triển khai lần đầu. Xác nhận cũ không áp cho môn hoặc phạm vi mới. Sau đó tiếp tục việc đã giao; chỉ hỏi lại điểm mới có ảnh hưởng.
+Tóm tắt môn/ngành, vấn đề, phạm vi được giao, tài liệu/dữ liệu hoặc sản phẩm, đầu ra, tiêu chí và lựa chọn đã thống nhất. Với bài lớn, đợi xác nhận dàn ý; việc nhỏ hoặc phạm vi đã rõ và được giao thì tiếp tục theo entry và quy tắc hỏi dự án. Hồ sơ CLI giữ cấu hình require_confirmation hiện hành; không tự tạo xác nhận. Xác nhận cũ không áp cho thay đổi nền tảng hay phần bị ảnh hưởng. Sau đó tiếp tục việc đã giao; chỉ hỏi lại điểm mới có ảnh hưởng.
 
 Trong môi trường có file, ghi thông tin vào project.json, câu hỏi/xác nhận vào project_state.json và tiến độ vào progress.md. Trong chat, giữ tóm tắt hiện hành và chuyển tóm tắt khi đổi cuộc trò chuyện. Giữ nguyên yêu cầu gốc và không nhận đã lưu file khi chưa lưu được.

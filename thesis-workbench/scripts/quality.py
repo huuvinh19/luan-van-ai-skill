@@ -98,8 +98,10 @@ def execution_status(root, receipt, prompt, revision=None):
         return "UNVERIFIED"
     from build_prompt import TASKS
     module = TASKS.get(receipt["selected"])
-    required = {"VERSION", "rules/entry.vi.md", "prompts/" + str(module)}
+    required = {"VERSION", "rules/entry.vi.md", "config/module-routing.json", "prompts/" + str(module)}
     if not module or not required.issubset(receipt["inputs"]):
+        return "UNVERIFIED"
+    if not (root / "VERSION").is_file() or receipt.get("version") != (root / "VERSION").read_text(encoding="utf-8").strip():
         return "UNVERIFIED"
     for name, expected in receipt["inputs"].items():
         path = (root / name).resolve()

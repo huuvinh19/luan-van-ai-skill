@@ -1,3 +1,7 @@
+# 2.0.0-rc.3
+
+Web Runtime dự phòng theo khả năng; hướng dẫn Project Web và AI Execution Runbook; dùng chung danh mục task cho builder/gate, hợp đồng theo task thực tế, kiểm stale theo task/bản tài liệu, Continuous Improvement X100 trên hồ sơ cũ. Giữ Mentor chưa bật và Quick. Xem [audit và giới hạn](thesis-workbench/docs/RC3-AUDIT.md), [ca nghiệm thu Web](thesis-workbench/docs/WEB_ACCEPTANCE.md).
+
 # 2.0.0-rc.2
 
 Bổ sung kế hoạch từ, kiểm tra độ đủ chuyên môn, đối chiếu ý sau rút gọn, lịch sử xác minh lỗi và biên nhận ghép prompt tùy chọn. Giữ Quick và hồ sơ cũ. Xem [kiểm thử và giới hạn](thesis-workbench/docs/RC2.md).

@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import companion
 import quality
+import web_runtime
 import hashlib
 import json
 from pathlib import Path
 import sys
 
-TASK_NAMES = {"general", "intake", "outline", "sources", "literature", "methodology",
-              "analysis", "draft", "review", "citations", "translate", "export", "optimize", "clarify", "self-review"}
+TASK_NAMES = set(web_runtime.TASKS)
 
 
 # Other institutional or publisher styles use "custom" and the project guide.

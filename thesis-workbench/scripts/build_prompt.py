@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import companion
 import quality
+import web_runtime
 import hashlib
 import json
 from pathlib import Path
@@ -13,23 +14,7 @@ import sys
 from project_gate import evaluate_gate, load_state, validate_profile
 
 ROOT = Path(__file__).resolve().parents[1]
-TASKS = {
-    "general": "00-general.md",
-    "intake": "01-intake.md",
-    "outline": "02-outline.md",
-    "sources": "03-sources.md",
-    "literature": "04-literature.md",
-    "methodology": "05-methodology.md",
-    "analysis": "06-analysis.md",
-    "draft": "07-draft.md",
-    "review": "08-review.md",
-    "citations": "09-citations.md",
-    "translate": "10-translate.md",
-    "export": "11-export.md",
-    "optimize": "12-optimize.md",
-    "clarify": "13-clarify.md",
-    "self-review": "14-self-review.md",
-}
+TASKS = web_runtime.TASKS
 
 
 # Complete stock module fingerprints through 1.6.0 (characters after stripping, SHA-256).
@@ -145,6 +130,9 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
         return ("Giải thích ngắn, đúng căn cứ; không lập dự án. Academic Mentor Mode chưa phát hành. Nếu cần viết bài lớn hãy chuyển sang tiếp nhận. "
                 "Xưng hô: " + companion.address(state or {}) + ". Không nịnh hoặc bịa.\n"
                 + json.dumps({"question": request}, ensure_ascii=False) + "\n")
+    routes = web_runtime.load_routes(root, read, check_files=False)
+    if web_runtime.task_map(routes) != TASKS:
+        raise ValueError("Danh mục công đoạn khác bản đang chạy; cần đồng bộ phiên bản.")
     if (state or {}).get("support") == "review" and task in ("draft", "general"):
         task = "review"
     gate = evaluate_gate(profile, state, task)
@@ -201,6 +189,7 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
         sections.append("Cách hỗ trợ: " + (state or {}).get("support", "assisted")
                         + "; xưng hô: " + companion.address(state or {}) + ". "
                         "Review chỉ nhận xét. Chưa rà xong recheck thì không kết luận hoàn thành.")
+    sections.append(web_runtime.contract_text(routes, selected_task))
     sections.append(read(root / "prompts" / TASKS[selected_task]).rstrip())
     if selected_task in {"review", "self-review", "citations"}:
         sections.append(read(root / "rules/review-criteria.vi.md").rstrip())
@@ -230,9 +219,15 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
         state = dict(state)
         if state.get("execution"):
             record = state["execution"]
-            if not isinstance(record, dict) or record.get("version") != read(root / "VERSION").strip() or (
-                    record.get("revision") != (state.get("project_memory") or {}).get("revision")):
-                state["execution"] = {"status": "UNVERIFIED", "action": "Đối chiếu lại phiên bản và hồ sơ."}
+            issues = web_runtime.record_issues(
+                record, version=read(root / "VERSION").strip(),
+                revision=(state.get("project_memory") or {}).get("revision"),
+                task=selected_task, document_version=state.get("document_version"))
+            if issues:
+                state["execution"] = {"status": "UNVERIFIED", "action": "Đối chiếu lại phiên bản và hồ sơ.", "issues": issues}
+            else:
+                state["execution"] = {**record, "prior_status": record["status"], "status": "UNVERIFIED",
+                                      "action": "Bản ghi trước không chứng minh đã áp dụng ở lượt này."}
         for key in ("changes", "conversation", "previous_confirmation"):
             state.pop(key, None)
         if selected_task not in ("review", "self-review", "export"):

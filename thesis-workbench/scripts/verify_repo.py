@@ -11,6 +11,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 from build_prompt import ROOT, TASKS, assemble
+import web_runtime
 
 
 def verify(root: Path = ROOT) -> list[str]:
@@ -34,8 +35,14 @@ def verify(root: Path = ROOT) -> list[str]:
         csv_records = list(csv.DictReader(stream))
     if csv_records != records:
         errors.append("Hai dạng JSON và CSV của snapshot không khớp.")
-    if (root / "PROMPT_LUAN_VAN.md").read_text(encoding="utf-8") != assemble("general", root=root):
-        errors.append("PROMPT_LUAN_VAN.md chưa được sinh lại từ quy tắc/module hiện hành.")
+    try:
+        routes = web_runtime.load_routes(root)
+        if web_runtime.task_map(routes) != TASKS:
+            errors.append("Danh mục công đoạn không khớp bộ ghép prompt.")
+        if (root / "PROMPT_LUAN_VAN.md").read_text(encoding="utf-8") != assemble("general", root=root):
+            errors.append("PROMPT_LUAN_VAN.md chưa được sinh lại từ quy tắc/module hiện hành.")
+    except (OSError, ValueError, TypeError) as exc:
+        errors.append(f"Không kiểm tra được router/prompt: {exc}")
     for filename in TASKS.values():
         if not (root / "prompts" / filename).is_file():
             errors.append(f"Thiếu module: {filename}")

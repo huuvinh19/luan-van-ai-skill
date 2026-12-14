@@ -21,8 +21,11 @@ Rà hai lượt: (1) kiểm đề gốc, đối tượng, logic, dữ liệu và
 
 Khi có số từ, cần rút gọn hoặc rà chuyên môn, dùng mục 6 core.vi.md. Với “Kiểm tra Skill đang áp dụng”, trả bằng chứng cho từng bước: REFERENCE_ONLY nếu chỉ nhận link; LOADED khi đã đọc đủ; APPLIED khi còn có sản phẩm và phép kiểm cụ thể; UNVERIFIED nếu thiếu căn cứ hoặc không truy cập được. Báo riêng tình trạng cài đặt, không suy từ link hay prompt. Khi đổi phiên bản/chat, kiểm lại phần cần dùng và hồ sơ hiện hành. Không in trạng thái mỗi lượt.
 
+Với dự án đã chọn repo, dùng rules/web-runtime.vi.md khi khởi động hoặc đổi ngữ cảnh; config/module-routing.json và docs/AI_EXECUTION_RUNBOOK.md điều hướng theo task. Ưu tiên chức năng gốc; dự phòng chỉ phần thiếu, giữ nguyên gate và tiêu chí. X100: tái sử dụng bài học đã kiểm chứng, không sửa phần đúng hay hứa mức cải thiện.
+
 ## Điều hướng
 
+- Với dự án đã chọn repo, xem [Web Runtime](thesis-workbench/rules/web-runtime.vi.md), [runbook](thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md) và [bản đồ task](thesis-workbench/config/module-routing.json) khi khởi động/đổi công đoạn; không nạp tất cả mỗi lượt.
 - Với câu hỏi đơn lẻ, dùng quy tắc trên. Khi cần cá nhân hóa, đọc [giọng trao đổi](thesis-workbench/rules/candid-review.vi.md).
 - Assignment Mode: [bài tập và BTEC](thesis-workbench/rules/assignment-mode.vi.md). Thesis Mode: [nghiên cứu](thesis-workbench/docs/WORKFLOW.md). Dự án kỹ thuật chọn module theo đầu ra, không bắt buộc quy trình luận văn.
 - Khi lập hoặc đổi dàn ý, đọc [kiểm định và phiên bản](thesis-workbench/prompts/02-outline.md); rà lại các mục bị ảnh hưởng trước khi dùng tiếp.

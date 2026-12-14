@@ -1,8 +1,8 @@
 # Academic Companion
 
-Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.2 đang chờ nghiệm thu.
+Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.3 là bản thử nghiệm đang chờ nghiệm thu.
 
-**Bắt đầu:** gửi đường dẫn [SKILL.md](SKILL.md) cho trợ lý đọc được GitHub, kèm việc cần làm. Nếu không đọc được liên kết, dùng [prompt độc lập](thesis-workbench/PROMPT_LUAN_VAN.md).
+**Bắt đầu:** gửi đường dẫn [SKILL.md](SKILL.md) cho trợ lý đọc được GitHub, kèm việc cần làm. Với một Project trên ChatGPT Web, xem [thiết lập một lần](thesis-workbench/docs/CHATGPT_WEB_SETUP.md). Nếu không đọc được liên kết, dùng snapshot đúng phiên bản hoặc [prompt độc lập](thesis-workbench/PROMPT_LUAN_VAN.md) và báo phần module chưa truy xuất. Web Runtime là lớp dự phòng từng khả năng, không tự cài Skill hay ép AI tuân thủ tuyệt đối. [Runbook](thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md) · [Nghiệm thu RC3](thesis-workbench/docs/RC3-AUDIT.md).
 
 > Đề yêu cầu Evaluate ở P1. Giúp tôi lập dàn ý từ brief, chưa viết bài.
 >

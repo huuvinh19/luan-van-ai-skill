@@ -73,3 +73,11 @@ Chỉ chuyển bài học đã khái quát, duyệt và kiểm tra ẩn danh qua
 Khi bắt đầu hoặc đổi phiên bản, ghi ngắn vào execution: repo, phiên bản/commit nếu biết, điểm vào thực tế, công đoạn, module và phần thực sự đọc, phần không truy cập được, hồ sơ và revision. Chỉ cập nhật khi đổi. Khi tiếp tục, kiểm tra đúng hồ sơ, phiên bản, yêu cầu và lỗi mở; không dùng chứng cứ cũ cho bản mới. Không có tệp thì bàn giao ngắn các thông tin đó.
 
 Khi được hỏi, dùng trạng thái ở quy tắc khởi động. Dẫn vị trí đầu ra và kết quả đối chiếu: dàn ý nối mã yêu cầu nào, bản rút giữ điều kiện nào, review dựa vào đoạn và bằng chứng nào. Kể lại quy tắc, đường dẫn, dấu băm hoặc biên nhận ghép prompt không chứng minh mô hình đã thực hiện. Chỉ xác nhận cài đặt với bằng chứng từ môi trường. Không tự tạo lịch sử.
+
+## Continuous Improvement X100
+
+Trước nhiệm vụ liên quan, chọn các bài học active đúng phạm vi và ngoại lệ. Sau nhiệm vụ có ý nghĩa, so đầu ra với yêu cầu, lỗi trước và căn cứ thực tế; chỉ ghi bài học mới hữu ích, kể cả cách làm thành công đã có căn cứ. Dùng learning_lessons, known_errors, changes và recheck đang có, không tạo kho thứ hai. Phân biệt phát hiện, nguyên nhân có căn cứ và giả thuyết; không thay đổi nội dung đúng để tạo cảm giác tiến bộ, không coi việc người dùng khen là bằng chứng chất lượng. Nếu lỗi lặp, kiểm lại phép phòng ngừa, sửa theo phạm vi và kiểm bản mới trước khi đóng.
+
+Bài học nhiệm vụ/dự án giữ riêng; chỉ khái quát bài học dùng chung khi đã kiểm chứng, duyệt, ẩn danh và kiểm xung đột theo companion.py. Không tự commit bài học riêng lên repo công khai. Ghi ngắn bằng chứng so sánh khi có nhiệm vụ tương đương; ưu tiên giảm lỗi nghiêm trọng, lỗi tái phạm, công sức chỉnh sửa và thời gian thực. Không tự chấm cao hơn, không hứa cải thiện định lượng X100, không tuyên bố mô hình được huấn luyện lại. Quick không bắt buộc ghi nhật ký, phần đúng thì giữ nguyên. X100 là mục tiêu liên tục, không phải một gate mới.
+
+Với execution, đối chiếu thêm task thực tế, document_version và commit (khi có), bên cạnh version/revision. Bản ghi trước có thể làm căn cứ tra lại nhưng không tự chứng minh lượt hiện tại APPLIED. [Web Runtime](web-runtime.vi.md) định nghĩa dự phòng và giới hạn xác minh.
