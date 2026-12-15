@@ -1,0 +1,165 @@
+{
+  "general": {
+    "module": "00-general.md",
+    "resources": [
+      "rules/project-dialogue.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Identify the current request; use Quick for isolated questions.",
+    "output": "Select the relevant task or answer a bounded request.",
+    "check": "Do not start an unnecessary whole-project workflow."
+  },
+  "intake": {
+    "module": "01-intake.md",
+    "resources": [
+      "rules/project-dialogue.vi.md",
+      "rules/project-memory.vi.md"
+    ],
+    "before": "Read the supplied brief and existing decisions first.",
+    "output": "Record requirements and only consequential missing inputs.",
+    "check": "Keep required versus suggested and original source locations distinct."
+  },
+  "outline": {
+    "module": "02-outline.md",
+    "resources": [
+      "rules/project-memory.vi.md",
+      "rules/core.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Resolve the scope and read the original requirements.",
+    "output": "Versioned requirement-linked outline, evidence and word plan where relevant.",
+    "check": "Validate both directions, subject, feasibility, dependencies and required confirmation."
+  },
+  "sources": {
+    "module": "03-sources.md",
+    "resources": [
+      "docs/CITATION_POLICY.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Know the claim or research question and source restrictions.",
+    "output": "Relevant sources and actual verification states.",
+    "check": "A found URL or metadata is not content evidence."
+  },
+  "literature": {
+    "module": "04-literature.md",
+    "resources": [
+      "rules/core.vi.md",
+      "docs/CITATION_POLICY.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Use the question and relevant sources actually read.",
+    "output": "Synthesis, disagreements and bounded gap.",
+    "check": "No unsupported claim of novelty or mere source listing."
+  },
+  "methodology": {
+    "module": "05-methodology.md",
+    "resources": [
+      "rules/core.vi.md",
+      "rules/project-memory.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Know the question, feasible evidence and constraints.",
+    "output": "Suitable design and justified limitations.",
+    "check": "Method answers the question; do not change foundations without authority."
+  },
+  "analysis": {
+    "module": "06-analysis.md",
+    "resources": [
+      "rules/core.vi.md",
+      "docs/CITATION_POLICY.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Check the data, method, scope and actual outputs.",
+    "output": "Evidence-based interpretation with limits.",
+    "check": "No invented results or causal claims without design support."
+  },
+  "draft": {
+    "module": "07-draft.md",
+    "resources": [
+      "rules/core.vi.md",
+      "rules/review-criteria.vi.md",
+      "rules/project-memory.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Use the current authorised scope, outline, evidence and open errors.",
+    "output": "Clean draft; separate limitations and notes.",
+    "check": "Check original requirements, depth, citations, meaning and affected sections."
+  },
+  "review": {
+    "module": "08-review.md",
+    "resources": [
+      "rules/review-criteria.vi.md",
+      "rules/candid-review.vi.md",
+      "rules/core.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Use original criteria and the actual current artifact.",
+    "output": "Evidence-located findings and justified scope verdict.",
+    "check": "Findings require evidence. Only edit explicitly authorised scope."
+  },
+  "citations": {
+    "module": "09-citations.md",
+    "resources": [
+      "docs/CITATION_POLICY.md",
+      "rules/review-criteria.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Read claims, relevant sources and required citation style.",
+    "output": "Two-way claim/source/reference audit.",
+    "check": "Do not fabricate bibliographic fields or claim source verification from metadata."
+  },
+  "translate": {
+    "module": "10-translate.md",
+    "resources": [
+      "rules/core.vi.md",
+      "rules/review-criteria.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Read the exact original and target language/style.",
+    "output": "Meaning-preserving translation.",
+    "check": "Keep claims, numbers, citations, conditions and certainty."
+  },
+  "export": {
+    "module": "11-export.md",
+    "resources": [
+      "rules/core.vi.md",
+      "rules/review-criteria.vi.md",
+      "rules/project-memory.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Use the current approved content, actual style and open issues.",
+    "output": "Requested artifact and explicit verification scope.",
+    "check": "Count hard limits and inspect rendered layout only when actually possible."
+  },
+  "optimize": {
+    "module": "12-optimize.md",
+    "resources": [
+      "rules/request-refinement.vi.md"
+    ],
+    "before": "Read the prompt and preserve its intent.",
+    "output": "Revised prompt only.",
+    "check": "No execution of the assignment contained inside it."
+  },
+  "clarify": {
+    "module": "13-clarify.md",
+    "resources": [
+      "rules/project-dialogue.vi.md",
+      "rules/project-memory.vi.md"
+    ],
+    "before": "Inspect available evidence and actual blocking questions.",
+    "output": "Resolve or ask only relevant unresolved points.",
+    "check": "Do not manufacture confirmation or block unaffected work."
+  },
+  "self-review": {
+    "module": "14-self-review.md",
+    "resources": [
+      "rules/review-criteria.vi.md",
+      "rules/candid-review.vi.md",
+      "rules/core.vi.md",
+      "rules/human-like-writing.vi.md"
+    ],
+    "before": "Re-read the original criteria and actual version; not earlier self-grades.",
+    "output": "Evidence-linked review and authorised fixes.",
+    "check": "Recheck changed/dependent sections before closing errors."
+  }
+}

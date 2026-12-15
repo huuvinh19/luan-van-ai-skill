@@ -49,7 +49,10 @@ class WritingTests(unittest.TestCase):
             self.assertNotIn(lesson["replacement"], assemble("review", self.profile, state=state))
             self.assertEqual(load_state(path), self.state)
         lesson["status"] = "retired"
-        self.assertNotIn("W1", assemble("draft", self.profile, state=self.state))
+        out = assemble("draft", self.profile, state=self.state)
+        saved = json.loads(out.rsplit("```json\n", 1)[1].split("\n```", 1)[0])
+        self.assertNotIn("W1", saved["known_errors"])
+        self.assertFalse(any(x.get("id") == "W1" for x in saved["learning_lessons"]))
 
     def test_skip_nonwriting(self):
         self.state.update(self.example)

@@ -1,5 +1,7 @@
 # Chọn prompt theo việc cần làm
 
+Tên task, file module và hợp đồng hiện hành nằm trong [danh mục](../config/module-routing.json); bảng dưới là hướng dẫn đọc, không định nghĩa gate khác. Xem [runbook](../docs/AI_EXECUTION_RUNBOOK.md) khi điều phối dự án trên Web.
+
 Dùng quy tắc chung cùng module được chọn. Khi rà bài, các module chấm, tự rà và trích dẫn cùng dùng [một bộ tiêu chí](../rules/review-criteria.vi.md); chỉ đầu ra của công đoạn khác nhau. `build_prompt.py` ghép tự động, thay chuẩn trích dẫn và chuyển sang module làm rõ nếu hồ sơ chưa đủ điều kiện. Trong chat thông thường, dùng SKILL.md ngắn để chọn chế độ trước; AI cần hỏi/xác nhận, tự làm rõ yêu cầu, phản biện có căn cứ và tự rà xuyên suốt dự án.
 
 | Task cho CLI | File | Kết quả cần có |

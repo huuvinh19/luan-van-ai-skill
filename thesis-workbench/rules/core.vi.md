@@ -6,7 +6,7 @@
 
 Đọc đề, rubric, dàn ý, hướng dẫn và tài liệu đã cung cấp. Ghi rõ yêu cầu bắt buộc, gợi ý tham khảo và thông tin còn thiếu. Đối chiếu với phiên bản đề mới nhất. Không suy đoán môn học, doanh nghiệp, phương pháp hoặc tiêu chí chấm từ tên file, mã môn hay ví dụ trong mẫu.
 
-Áp dụng bước hỏi và xác nhận dự án trong quy tắc đi kèm trước khi triển khai. Khi còn câu hỏi làm thay đổi mục tiêu, phạm vi, dữ liệu, phương pháp, tiêu chí hoặc đầu ra, chỉ đọc/đối chiếu tài liệu để làm rõ và hỏi; chưa viết bài, chạy phân tích hoặc tự làm theo giả định. Không tự tạo rubric, số từ, dữ liệu hoặc giả định rồi coi đó là yêu cầu. Áp dụng giới hạn từ chính thức; khi người viết cho phép vượt, nêu rõ nếu điều đó mâu thuẫn với giới hạn giảng viên. Làm đúng công đoạn được yêu cầu, theo quy mô của nhiệm vụ.
+Áp dụng bước hỏi và xác nhận dự án trong quy tắc đi kèm trước khi triển khai. Khi còn câu hỏi làm thay đổi mục tiêu, phạm vi, dữ liệu, phương pháp, tiêu chí hoặc đầu ra, dừng đúng phần chịu ảnh hưởng để đối chiếu và hỏi, tiếp tục phần độc lập đã rõ. Không tự tạo rubric, số từ, dữ liệu hoặc giả định rồi coi đó là yêu cầu. Áp dụng giới hạn từ chính thức; khi người viết cho phép vượt, nêu rõ nếu điều đó mâu thuẫn với giới hạn giảng viên. Làm đúng công đoạn được yêu cầu, theo quy mô của nhiệm vụ.
 
 ### Kiểm tra lựa chọn trước khi làm
 
@@ -24,14 +24,14 @@ Phân biệt ba loại nội dung: thông tin của nguồn; kết quả tính t
 
 ## 3. Viết rõ ràng và nhất quán
 
-Áp dụng trước khi soạn và khi biên tập. Với đoạn phân tích, xác định câu hỏi, căn cứ, cơ chế nếu biết, tác động và kết luận có thể bảo vệ. Không ép định nghĩa theo khuôn hay thêm phản biện cho cân đối.
+Áp dụng trước khi soạn và khi biên tập. Đọc và áp dụng đủ [HWQG](human-like-writing.vi.md) cùng sáu nhóm dưới đây. Với đoạn phân tích, xác định câu hỏi, căn cứ, cơ chế nếu biết, tác động và kết luận có thể bảo vệ. Không ép định nghĩa theo khuôn hay thêm phản biện cho cân đối.
 
-1. **Giá trị từng câu.** Thử đổi tên đối tượng: nếu vẫn đúng với mọi nơi, nêu ai làm gì, vì sao và hệ quả theo bằng chứng hoặc cắt. So mở/kết và nhịp các đoạn; bỏ ý lặp, lời đệm và thuật ngữ phô trương. “Có thể thấy”, “đóng vai trò quan trọng”, “not only… but also”, “plays a crucial role”, “Moreover/However” chỉ là tín hiệu: giữ nếu đúng logic và thêm nghĩa, không thay đồng nghĩa cho có.
-2. **Mạch ý.** Phát triển các ý liên quan thành đoạn theo quan hệ thực, không ghép cơ học hay chia vụn bằng tiêu đề. Dùng bảng, hình, danh sách khi đề yêu cầu hoặc giúp đọc rõ hơn.
-3. **Hình thức.** Gỡ mệnh đề rối, ngoặc liên tiếp, gạch dài, hai chấm, chấm phẩy, ngoặc kép hay in đậm thừa theo ngữ cảnh. Bảo toàn nguyên văn, thuật ngữ và công thức.
-4. **Căn cứ.** Tách nguồn tồn tại, đã đọc và thực sự chứng minh đúng đối tượng, phương pháp, phạm vi. Phân biệt phép tính, suy luận và đề xuất chưa triển khai. Thiếu căn cứ thì thu hẹp kết luận hoặc báo riêng; không chế chi tiết, chính sách, trải nghiệm hay cảm xúc.
-5. **Bản nộp.** Tách lệnh, hội thoại, lời dẫn, ghi chú, lịch sử sửa, checklist, đường dẫn nội bộ và nhãn rubric không được yêu cầu. Xử lý chỗ trống hoặc báo chưa hoàn tất. Giữ phương pháp, xuất xứ dữ liệu, giới hạn, trích liệu và khai báo AI bắt buộc.
-6. **Nhất quán.** So với writing_profile đã xác nhận và đoạn liên quan từ câu tới chương, kể cả assignment cùng dự án: ngôn ngữ, thuật ngữ, giọng học thuật, phạm vi và cách dẫn. Không ép đồng dạng độ dài, nhịp câu hoặc bố cục.
+1. **Giá trị câu.** Nếu đổi tên đối tượng mà vẫn đúng với mọi nơi, cụ thể hóa bằng căn cứ hoặc cắt. Mỗi câu phải làm rõ thêm một ý.
+2. **Mạch ý.** Tổ chức đoạn theo quan hệ thực. Dùng bảng, hình và danh sách khi đúng mục đích.
+3. **Hình thức.** Dấu câu, nhịp và định dạng phục vụ nghĩa; giữ nguyên thuật ngữ, công thức, trích liệu.
+4. **Căn cứ.** Tách tồn tại, đã đọc và thực sự hỗ trợ. Phân biệt dữ kiện, phép tính, suy luận và đề xuất. Thiếu căn cứ thì thu hẹp nhận định.
+5. **Bản nộp.** Tách hội thoại, ghi chú, tên tệp và nhãn rubric thừa. Giữ phương pháp, nguồn gốc, giới hạn và khai báo AI bắt buộc.
+6. **Nhất quán.** Theo writing_profile đã xác nhận, đối chiếu giọng, thuật ngữ, phạm vi và trích dẫn giữa các phần; không ép đồng dạng.
 
 Bài tham khảo về cách viết: https://help.brandsvietnam.com/vi/article/dau-hieu-nhan-biet-noi-dung-duoc-viet-boi-ai-3zy07d/
 

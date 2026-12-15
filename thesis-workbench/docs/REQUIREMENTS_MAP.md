@@ -22,7 +22,7 @@
 | Tự kiểm tra yêu cầu, kiến thức, phương pháp, nguồn và hình thức | review-criteria mục 1–5; review |
 | Sửa lỗi trước khi gửi; nêu riêng phần thiếu căn cứ | review-criteria phần ghi kết quả; review; export; progress.md |
 | Áp dụng xuyên suốt; tách nhận xét và phần nộp | Mục 5; toàn bộ module; AGENTS.md |
-| Tóm tắt và đợi xác nhận trước khi triển khai lần đầu | project-dialogue; PROJECT_DIALOGUE; project_gate.py; build_prompt.py |
+| Xác nhận dàn ý bài lớn hoặc khi gate yêu cầu | project-dialogue; PROJECT_DIALOGUE; project_gate.py; build_prompt.py |
 | Tự làm rõ prompt mà không bịa hoặc đổi ý định | request-refinement; optimize; --request-file giữ yêu cầu gốc |
 | Hỏi lại khi có thay đổi quan trọng, không hỏi lại điều đã chốt | project-dialogue; trạng thái câu hỏi theo task và fingerprint hồ sơ |
 | Không mặc nhiên tin hoặc đồng ý; phản biện bằng căn cứ | candid-review; CANDID_REVIEW; review và self-review |

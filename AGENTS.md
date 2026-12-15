@@ -1,6 +1,6 @@
 # Hướng dẫn đọc repo
 
-README giới thiệu hai chế độ; SKILL.md là điểm vào cho AI, chỉ nạp module khi cần.
+README giới thiệu Academic Companion đa ngành; SKILL.md là điểm vào cho AI. Dùng Web Runtime theo khả năng và config/module-routing.json trong thesis-workbench làm danh mục task duy nhất; không nạp module thừa.
 
 Khi người dùng yêu cầu dùng repo này để làm luận văn, đọc toàn bộ [SKILL.md](SKILL.md) trước. Tệp này chứa quy tắc khởi động và điều hướng đến module đúng công đoạn, không cần tải ZIP, cài gói hay chạy script. Nếu chỉ đọc được một phần, lấy tiếp phần còn thiếu; nếu không truy cập được, nói rõ và đề nghị người dùng dán nội dung.
 
@@ -14,4 +14,4 @@ Người viết có thể chat trực tiếp mà không có prompt. Xác định
 
 Khi sửa bộ công cụ, sửa nguồn điều hướng và module tương ứng trong `thesis-workbench/rules/`, chạy `python scripts/build_skill.py`, sau đó `python scripts/build_skill.py --check`, `python thesis-workbench/scripts/verify_repo.py` và `python -m unittest discover -s thesis-workbench/tests -v`. Không sửa riêng bản tổng rồi bỏ quên nguồn. Dùng tên trung tính trong nội dung dùng chung; không tự điền danh tính người học vào mẫu.
 
-Sau phần hỏi bối cảnh, bắt buộc tự chọn và giữ prompt, lấy đề/tiêu chí/mục tiêu còn thiếu, bóc từng yêu cầu thành dàn ý có mã liên kết. Dùng hồ sơ dự án xuyên suốt để viết/sửa và kiểm tra cả dàn ý với đề gốc. Quy tắc cốt lõi ở thesis-workbench/rules/project-memory.vi.md; không hứa nhớ vĩnh viễn hoặc đưa dự án riêng vào repo công khai.
+Với dự án cần dàn ý, sau khi làm rõ bối cảnh, tự chọn và giữ prompt, lấy đề/tiêu chí/mục tiêu còn thiếu, bóc từng yêu cầu thành dàn ý có mã liên kết. Quick không phải qua gate dự án. Dùng hồ sơ dự án xuyên suốt để viết/sửa và kiểm tra cả dàn ý với đề gốc. Quy tắc cốt lõi ở thesis-workbench/rules/project-memory.vi.md; không hứa nhớ vĩnh viễn hoặc đưa dự án riêng vào repo công khai.

@@ -183,9 +183,14 @@ def main(argv: list[str] | None = None) -> int:
                 memory = state.get("project_memory") or {}
                 if state.get("document_version") and state["document_version"] != report.get("document_version"):
                     raise ValueError("Báo cáo khác phiên bản tài liệu.")
-                report["tracked_errors"] = state.get("tracked_errors", [])
-                report["required_ids"] = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
-                report["recheck"] = (state.get("recheck") or not report["required_ids"]
+                report["review_type"] = "academic"
+                current = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
+                for key, values in (("tracked_errors", state.get("tracked_errors", [])), ("required_ids", current)):
+                    saved = report.get(key, [])
+                    if not isinstance(saved, list) or not all(isinstance(x, str) and x.strip() for x in saved):
+                        raise ValueError("Danh sách mã không hợp lệ: " + key)
+                    report[key] = sorted(set(saved).union(values))
+                report["recheck"] = (report.get("recheck") or state.get("recheck") or not current
                                      or report.get("revision") != memory.get("revision"))
             result = audit_review(report)
         else:

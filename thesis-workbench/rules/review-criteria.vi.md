@@ -46,7 +46,7 @@ Tự rà bản cuối theo hai lượt dưới đây. Sửa trong phạm vi đư
 ## Hai lượt, theo phạm vi ảnh hưởng
 
 1. Nội dung: đối chiếu lỗi cũ, suy diễn, phản biện gượng, yêu cầu, lập luận, nguồn, dữ liệu và giới hạn. Khi chỉ sửa câu chữ, so số liệu, đơn vị, công thức, trích dẫn và ý nghĩa với bản gốc. Sửa lỗi có căn cứ trước lượt hai.
-2. Biên tập: dùng đủ sáu nhóm ở [mục 3](core.vi.md#3-viết-rõ-ràng-và-nhất-quán) trên bản sau lượt một, trong ngữ cảnh và theo writing_profile. Sửa trực tiếp phần được giao, báo riêng lỗi ngoài phạm vi. Kiểm tra tính toàn vẹn của chỗ đổi và các phần phụ thuộc; giữ nguyên chỗ đã đạt.
+2. Biên tập: dùng đủ sáu nhóm ở [mục 3](core.vi.md#3-viết-rõ-ràng-và-nhất-quán) trên bản sau lượt một, trong ngữ cảnh và theo writing_profile. Kiểm thêm đủ [HWQG](human-like-writing.vi.md) trong cùng lượt, ghi lỗi một lần theo nhóm nguyên nhân. Sửa trực tiếp phần được giao, báo riêng lỗi ngoài phạm vi. Kiểm tra tính toàn vẹn của chỗ đổi và các phần phụ thuộc; giữ nguyên chỗ đã đạt.
 
 Câu hỏi thường: kiểm nhanh. Câu/đoạn học thuật: hai lượt cục bộ. Mục: hai lượt tiêu chuẩn. Chương/phương pháp/dữ liệu: kiểm thêm nguồn gốc, phép tính và các mục dùng kết quả. Toàn bài hoặc trước nộp: rà toàn diện theo brief, guidelines và feedback đã chốt. Hai lượt có thể thực hiện trong một lần trả lời, không cần gọi thêm AI. Kết thúc khi lỗi trong phạm vi đã xử lý hoặc ghi rõ giới hạn; chỉ kiểm thêm nếu có phát hiện hoặc thay đổi mới.
 
