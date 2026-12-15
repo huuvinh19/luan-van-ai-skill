@@ -1,3 +1,7 @@
+# Chưa phát hành — HWQG
+
+Bổ sung 42 quy tắc văn phong, tích hợp vào lượt biên tập hiện có, ví dụ VI và EN-GB, ca kiểm thử hồi quy. Không thay đổi rubric, hồ sơ hay chế độ hỗ trợ. Chưa xác nhận kiểm thử toàn hệ thống.
+
 # 2.0.0-rc.2
 
 Bổ sung kế hoạch từ, kiểm tra độ đủ chuyên môn, đối chiếu ý sau rút gọn, lịch sử xác minh lỗi và biên nhận ghép prompt tùy chọn. Giữ Quick và hồ sơ cũ. Xem [kiểm thử và giới hạn](thesis-workbench/docs/RC2.md).

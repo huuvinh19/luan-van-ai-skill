@@ -24,7 +24,7 @@ Phân biệt ba loại nội dung: thông tin của nguồn; kết quả tính t
 
 ## 3. Viết rõ ràng và nhất quán
 
-Áp dụng trước khi soạn và khi biên tập. Với đoạn phân tích, xác định câu hỏi, căn cứ, cơ chế nếu biết, tác động và kết luận có thể bảo vệ. Không ép định nghĩa theo khuôn hay thêm phản biện cho cân đối.
+Áp dụng trước khi soạn và khi biên tập. Đọc và áp dụng đủ [HWQG](human-like-writing.vi.md) cùng sáu nhóm dưới đây. Với đoạn phân tích, xác định câu hỏi, căn cứ, cơ chế nếu biết, tác động và kết luận có thể bảo vệ. Không ép định nghĩa theo khuôn hay thêm phản biện cho cân đối.
 
 1. **Giá trị từng câu.** Thử đổi tên đối tượng: nếu vẫn đúng với mọi nơi, nêu ai làm gì, vì sao và hệ quả theo bằng chứng hoặc cắt. So mở/kết và nhịp các đoạn; bỏ ý lặp, lời đệm và thuật ngữ phô trương. “Có thể thấy”, “đóng vai trò quan trọng”, “not only… but also”, “plays a crucial role”, “Moreover/However” chỉ là tín hiệu: giữ nếu đúng logic và thêm nghĩa, không thay đồng nghĩa cho có.
 2. **Mạch ý.** Phát triển các ý liên quan thành đoạn theo quan hệ thực, không ghép cơ học hay chia vụn bằng tiêu đề. Dùng bảng, hình, danh sách khi đề yêu cầu hoặc giúp đọc rõ hơn.

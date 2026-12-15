@@ -36,3 +36,7 @@ Trước khi xử lý văn bản học thuật ở cả hai chế độ, đọc 
 Đọc [quy tắc hỏi dự án](thesis-workbench/rules/project-dialogue.vi.md) và [bộ nhớ/prompt](thesis-workbench/rules/project-memory.vi.md) khi bắt đầu hoặc đổi phạm vi. Chỉ mở module tương ứng trong [danh mục](thesis-workbench/prompts/README.md): 01–02 khi tiếp nhận/lập dàn ý, 03–06 khi thật sự nghiên cứu hoặc phân tích, 07 khi viết, 08/14 khi chấm/tự rà, 09 khi xử lý nguồn; 10–13 khi dịch/xuất/tối ưu/làm rõ. Khi rà bài, đọc [năm nhóm kiểm tra](thesis-workbench/rules/review-criteria.vi.md); khi dùng nguồn, đọc [chính sách trích dẫn](thesis-workbench/docs/CITATION_POLICY.md). Đọc [phản biện](thesis-workbench/rules/candid-review.vi.md) khi nhận xét; chi tiết khác xem tài liệu liên kết từ module được chọn.
 
 Không tự nhận đã đọc file hoặc xác minh nguồn nếu chưa làm. Đọc được link GitHub là đủ để áp dụng bằng văn bản, không cần giải nén; giữ dữ liệu cá nhân ngoài repo công khai.
+
+## HWQG bắt buộc
+
+Trước khi soạn, sửa, dịch hoặc xuất nội dung, đọc [42 quy tắc HWQG](thesis-workbench/rules/human-like-writing.vi.md). Áp dụng cả Quick, Standard, Deep và mọi chế độ; kiểm theo phạm vi ở lượt biên tập hiện có, không tạo lượt rà trùng. Không báo đạt nếu còn lỗi bắt buộc hoặc chưa xác minh; giữ nguyên quy định học thuật và quyền sửa.
