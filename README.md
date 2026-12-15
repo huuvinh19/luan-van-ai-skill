@@ -1,6 +1,8 @@
 # Academic Companion
 
-Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.3 là bản thử nghiệm đang chờ nghiệm thu.
+Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.4 là bản thử nghiệm đang chờ nghiệm thu.
+
+[Kiến trúc và ma trận](thesis-workbench/docs/ARCHITECTURE.md) · [Kiểm toán và thử RC4](thesis-workbench/docs/RC4.md)
 
 **Bắt đầu:** gửi đường dẫn [SKILL.md](SKILL.md) cho trợ lý đọc được GitHub, kèm việc cần làm. Với một Project trên ChatGPT Web, xem [thiết lập một lần](thesis-workbench/docs/CHATGPT_WEB_SETUP.md). Nếu không đọc được liên kết, dùng snapshot đúng phiên bản hoặc [prompt độc lập](thesis-workbench/PROMPT_LUAN_VAN.md) và báo phần module chưa truy xuất. Web Runtime là lớp dự phòng từng khả năng, không tự cài Skill hay ép AI tuân thủ tuyệt đối. [Runbook](thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md) · [Nghiệm thu RC3](thesis-workbench/docs/RC3-AUDIT.md).
 
@@ -8,7 +10,7 @@ Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, 
 >
 > Dự án cần chạy offline. Chỉ rà xem các phép thử đã đủ nghiệm thu chưa.
 
-Chọn **Assisted Drafting** để nhờ soạn trong phạm vi được phép, **Collaborative** để cùng viết hoặc **Review** để chỉ nhận xét. Đổi cách hỗ trợ vẫn giữ hồ sơ. Assignment Mode bám đề và rubric, Thesis Mode dùng các bước nghiên cứu cần thiết. Dự án kỹ thuật bám tiêu chí nghiệm thu. Câu hỏi ngắn được trả lời trực tiếp.
+Chọn **Assisted Drafting** để nhờ soạn trong phạm vi được phép, **Collaborative** để cùng viết hoặc **Review** để nhận xét và chỉ sửa phần bạn cho phép. Đổi cách hỗ trợ vẫn giữ hồ sơ. Assignment Mode bám đề và rubric, Thesis Mode dùng các bước nghiên cứu cần thiết. Dự án kỹ thuật bám tiêu chí nghiệm thu. Câu hỏi ngắn được trả lời trực tiếp.
 
 Với bài lớn, kiểm tra và xác nhận dàn ý trước khi viết. Lưu đề, nguồn, phiên bản và phản hồi ngoài kho công khai. Trong chat, yêu cầu bản bàn giao khi chuyển cuộc trò chuyện. Không bịa kết quả, giấu việc dùng AI hoặc hứa điểm. Tự đọc lại căn cứ và tuân thủ quy định của trường. Script chỉ kiểm tra khai báo, không chấm thay giảng viên.
 

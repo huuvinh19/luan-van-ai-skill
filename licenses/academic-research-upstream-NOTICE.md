@@ -19,7 +19,7 @@ This project (academic-research-skills) is a personal project by Cheng-I Wu (Imb
 ## Governance
 
 How decisions are made, what cross-model review does and does not provide, and the
-end-of-life posture are stated in [GOVERNANCE.md](GOVERNANCE.md).
+end-of-life posture are stated in [GOVERNANCE.md](https://github.com/Imbad0202/academic-research-skills/blob/ebc21bf2429643fe4c2495aa99e1bbacd926772b/GOVERNANCE.md).
 
 ## License
 

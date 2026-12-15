@@ -1,4 +1,4 @@
-# Yêu cầu gốc của người viết, nhận ngày 2026-10-17
+# Hồ sơ lịch sử, không phải cấu hình toàn cục: yêu cầu gốc của người viết, nhận ngày 2026-10-17
 
 Lưu nội dung yêu cầu làm luận văn được cung cấp trong phiên tạo repo; chuẩn hóa xuống dòng và cách viết URL. Đây là yêu cầu gốc tại thời điểm tạo repo. Khi dùng, đọc quy tắc hiện hành trong SKILL.md: chuẩn giảng viên yêu cầu có ưu tiên hơn cấu hình Harvard ban đầu.
 

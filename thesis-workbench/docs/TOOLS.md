@@ -145,3 +145,17 @@ Chạy từ thesis-workbench. Khi lập cho một dự án, thêm --state PRIVAT
 ## RC3: điều hướng và kiểm trạng thái Web
 
 [Danh mục task](../config/module-routing.json) là nguồn chung của TASKS, TASK_NAMES và contract. Builder dùng task thực tế sau gate, không dùng contract draft khi gate đang làm rõ. Quick giữ đường đi nhẹ; bản general độc lập giữ ngắn. web_runtime.py cung cấp load_routes, plan, record_issues và contract_text; chỉ tính từ khả năng/metadata khai báo, không kết nối mạng hoặc chạy công cụ thay AI. Plan không chứng minh đã truy cập hay lưu; record_issues rỗng không chứng minh APPLIED. Khi dùng build_prompt --receipt, biên nhận thêm hash danh mục; không nhận biên nhận cũ là của phiên bản mới. Xem [Runbook](AI_EXECUTION_RUNBOOK.md), [thiết lập Web](CHATGPT_WEB_SETUP.md) và [ca nghiệm thu](WEB_ACCEPTANCE.md).
+
+## RC4 · từ thư mục gốc repo
+
+```sh
+python scripts/build_skill.py --check
+python thesis-workbench/scripts/verify_repo.py
+python -m unittest discover -s thesis-workbench/tests -v
+python scripts/build_skill.py --package ../skill.zip
+python thesis-workbench/scripts/build_prompt.py --quick-edit --request-file ../cau.txt
+```
+
+Dùng tên ZIP chưa tồn tại. Đóng gói kiểm bản sinh và từng SHA-256; CI còn so tập đường dẫn với git ls-files. Giải nén vào thư mục mới, mở luan-van-ai-skill, chạy lại ba lệnh đầu. Đây là gói toàn repo, gồm cả ba skill tùy chọn. Nếu nền tảng chỉ nhận một SKILL.md, dùng đường dẫn điểm vào theo README thay vì giả định có thể nhập ZIP.
+
+Nâng cấp: sao lưu dữ liệu riêng ngoài repo. Dùng nguyên project.json, project_state.json v1, claims.csv và sources.json. Không thay lịch sử hay tự ký xác nhận. Dùng lại phiên bản tài liệu, kiểm tra quyết định còn hiệu lực, tạo lại biên nhận khi đổi bản. Bài học shared phải có approved và redacted cùng đúng; thiếu thì kiểm và khử định danh thủ công trước khi chia sẻ. Với draft thêm --section ID để giới hạn phần việc; khi recheck, xem hướng dẫn phía trên. Quick dành cho câu hỏi; Quick Edit nạp đủ quy tắc biên tập mà không yêu cầu dàn ý. Chỉ dùng --out và --receipt ngoài repo hoặc trong output/ cho dữ liệu riêng.

@@ -9,7 +9,7 @@ Không cần chuyển sang Work nếu Chat có công cụ đủ cho việc đang
 3. Gửi yêu cầu thực tế. Khi muốn xác minh kết nối, gửi "Kiểm tra Skill đang áp dụng".
 
 ~~~text
-Chỉ trong Project này, sử dụng Academic Companion tại https://github.com/huuvinh19/luan-van-ai-skill, nhánh main.
+Chỉ trong Project này, sử dụng Academic Companion tại https://github.com/huuvinh19/luan-van-ai-skill, nhánh feature/rc3-full-validation cho RC4 (khi đã phát hành dùng main).
 Đọc SKILL.md, xác định phiên bản/commit và module cần dùng. Dùng Web Runtime và Execution Runbook theo điểm vào khi cần; ưu tiên truy xuất trực tiếp, không tải toàn bộ repo mỗi lượt. Giữ cùng phiên bản trong một công đoạn.
 Áp dụng đúng gate, đề gốc, hồ sơ và các lỗi còn mở. Không nhận đã cài, nạp, chạy, lưu hay đạt khi thiếu bằng chứng. Khi không truy cập được, dùng snapshot có phiên bản hoặc báo phần thiếu; không tự hạ tiêu chuẩn.
 Giữ bài học và tiến độ trong hồ sơ Project riêng; không đăng dữ liệu riêng lên repo. Quick trả lời trực tiếp. Khi tôi yêu cầu kiểm tra Skill, nêu module, phiên bản, căn cứ áp dụng và giới hạn.

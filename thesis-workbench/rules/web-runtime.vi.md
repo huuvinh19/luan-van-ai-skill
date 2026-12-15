@@ -10,7 +10,7 @@ Chỉ kiểm tra năng lực thực sự cần: đọc repo, chạy script, đ�
 
 ## Điều hướng và thực thi
 
-Dùng [bản đồ công đoạn](../config/module-routing.json) và [runbook](../docs/AI_EXECUTION_RUNBOOK.md). Phân loại từ yêu cầu mới, loại bài, cách hỗ trợ, trạng thái xác nhận và phần bị ảnh hưởng. Bản đồ mô tả task, module và hợp đồng đầu ra; Project Gate hiện có quyết định điều kiện dự án. Chọn task thực tế sau gate, không dùng task người dùng yêu cầu để lách clarify/plan/confirm. Review không được tự viết lại. Optimize chỉ sửa prompt. Academic Mentor Mode chưa bật. Dùng mục 3 và 6 core.vi.md theo loại công việc, thêm mode/citation/review/memory theo điều kiện trong điểm vào và module. Rà hai lượt và đóng lỗi theo quy tắc gốc, không thêm vòng rà trùng. Nạp phần liên quan, không tải 15 module cho một câu.
+Dùng [bản đồ công đoạn](../config/module-routing.json) và [runbook](../docs/AI_EXECUTION_RUNBOOK.md). Phân loại từ yêu cầu mới, loại bài, cách hỗ trợ, trạng thái xác nhận và phần bị ảnh hưởng. Bản đồ mô tả task, module và hợp đồng đầu ra; Project Gate hiện có quyết định điều kiện dự án. Chọn task thực tế sau gate, không dùng task người dùng yêu cầu để lách clarify/plan/confirm. Review chỉ sửa phần được giao rõ ràng, nếu không thì chỉ nhận xét. Optimize chỉ sửa prompt. Academic Mentor Mode chưa bật. Dùng mục 3 và 6 core.vi.md theo loại công việc, thêm mode/citation/review/memory theo điều kiện trong điểm vào và module. Rà hai lượt và đóng lỗi theo quy tắc gốc, không thêm vòng rà trùng. Nạp phần liên quan, không tải 15 module cho một câu.
 
 | Khả năng thiếu | Dự phòng | Giới hạn phải ghi |
 | --- | --- | --- |

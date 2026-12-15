@@ -134,3 +134,59 @@ class CompanionTests(unittest.TestCase):
         report.update(overall_verdict="ready_for_scope", required_ids=["P99"], recheck={"B": 1})
         codes = {i["code"] for i in audit_review(report)["issues"]}
         self.assertTrue({"missing_required_check", "stale_review"} <= codes)
+
+    def test_revision_scope_rc4(self):
+        event = dict(kind="change", source="brief", revision=1, reason="new criteria")
+        first = self.m["outline"][0]
+        new = c.revise(self.s, dict(event, outline=[dict(first, id="E", title="extra")]))
+        self.assertTrue(evaluate_gate(self.p, new, "draft", section="D")["can_execute"])
+        new = c.revise(self.s, dict(event, outline=[dict(first, title="changed")]))
+        new["user_confirmation"] = copy.deepcopy(self.s["user_confirmation"])
+        new["user_confirmation"].update(memory_sha256=memory_fingerprint(new))
+        self.assertEqual(evaluate_gate(self.p, new, "draft", section="C")["status"], "recheck")
+        self.assertTrue(evaluate_gate(self.p, new, "draft", section="D")["can_execute"])
+        receipt = {}
+        assemble("draft", self.p, state=new, section="C", receipt=receipt)
+        self.assertEqual(receipt["selected"], "review")
+
+    def test_combined_review_flags(self):
+        report = json.loads((ROOT / "templates/self-review.json").read_text())
+        report.update(revision=1, overall_verdict="ready_for_scope", review_type="general",
+                      tracked_errors=["E3"], required_ids=["P99"], recheck={"C": 1})
+        report["criteria"].pop()
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [Path(tmp) / name for name in ("report", "state")]
+            for path, value in zip(paths, (report, self.s)):
+                path.write_text(json.dumps(value))
+            result = subprocess.run([sys.executable, ROOT / "scripts/audit_self_review.py",
+                                     "--report", paths[0], "--state", paths[1]], capture_output=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            issues = json.loads(result.stdout)["issues"]
+            self.assertTrue({"missing_tracked_error", "stale_review", "missing_required_check"} <=
+                            {x["code"] for x in issues})
+            self.assertIn("language_presentation", str(issues))
+            self.assertIn("P99", str(issues))
+
+    def test_shared_lesson_scope(self):
+        row = dict.fromkeys(c.LESSON, "synthetic")
+        row.update(status="active", scope="shared", approved=True, redacted=True, extra="secret-x")
+        self.s["learning_lessons"] = [row, dict(row, id="not-cleared", redacted=False)]
+        out = assemble("draft", self.p, state=self.s)
+        self.assertIn("synthetic", out)
+        self.assertNotIn("secret-x", out)
+        self.assertNotIn("not-cleared", out)
+
+    def test_hwqg_rc4(self):
+        import web_runtime as wr
+        source = (ROOT / wr.HWQG).read_text()
+        for path in (ROOT.parent / "SKILL.md", ROOT / "rules/core.vi.md", ROOT / "rules/review-criteria.vi.md"):
+            self.assertIn("human-like-writing.vi.md", path.read_text())
+        for invalid in (source.replace("- HW11:", "- HW12:"), source.replace("- HW02:", "- lost:")):
+            with self.assertRaises(ValueError):
+                wr.writing_gate(lambda _: invalid)
+        for result in (assemble("general", quick_edit=True, state={"support": "review"}),
+                       assemble("draft", self.p, state=self.s)):
+            for i in range(1, 43):
+                self.assertEqual(result.count(f"HW{i:02}:"), 1)
+        self.assertIn("Review:", assemble("general", quick=True, state={"support": "review"}))
+        self.assertNotIn("HW01:", assemble("general", quick=True))

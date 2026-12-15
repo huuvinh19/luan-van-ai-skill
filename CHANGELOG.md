@@ -1,3 +1,7 @@
+# 2.0.0-rc.4
+
+Tích hợp PR #3 vào nhánh Web Runtime. Giữ HW01–HW42 trong lượt biên tập, bổ sung Quick Edit. Review tôn trọng phạm vi sửa; thay đổi dàn ý chỉ chặn phần liên quan. Khi kiểm báo cáo cùng hồ sơ, giữ cờ lỗi cả hai phía. Lọc bài học chia sẻ và kiểm đường dẫn xuất. Thêm đóng gói theo manifest. [Bằng chứng và nâng cấp](thesis-workbench/docs/RC4.md).
+
 # 2.0.0-rc.3
 
 Web Runtime dự phòng theo khả năng; hướng dẫn Project Web và AI Execution Runbook; dùng chung danh mục task cho builder/gate, hợp đồng theo task thực tế, kiểm stale theo task/bản tài liệu, Continuous Improvement X100 trên hồ sơ cũ. Giữ Mentor chưa bật và Quick. Xem [audit và giới hạn](thesis-workbench/docs/RC3-AUDIT.md), [ca nghiệm thu Web](thesis-workbench/docs/WEB_ACCEPTANCE.md).

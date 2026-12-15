@@ -64,12 +64,12 @@ def closure_issue(row, version):
     if not isinstance(history, list) or not history or not all(text(row.get(k)) for k in
             ("id", "requirement_id", "location", "issue", "evidence", "action")):
         return "missing_finding_detail"
-    previous = None
+    previous = fixed_version = None
     for event in history:
         if not isinstance(event, dict) or not text(event.get("version")):
             return "missing_version"
         status = event.get("status")
-        if status not in (FLOW[previous] if previous else {"OPEN"}):
+        if not isinstance(status, str) or status not in (FLOW[previous] if previous else {"OPEN"}):
             return "invalid_transition"
         if status == "VERIFIED" and (not text(event.get("verification")) or
                                      event["version"] != fixed_version):
@@ -99,6 +99,9 @@ def execution_status(root, receipt, prompt, revision=None):
     from build_prompt import TASKS
     module = TASKS.get(receipt["selected"])
     required = {"VERSION", "rules/entry.vi.md", "config/module-routing.json", "prompts/" + str(module)}
+    from web_runtime import HWQG, load_routes
+    if module and HWQG in load_routes(root, check_files=False)[receipt["selected"]]["resources"]:
+        required.update({HWQG, "rules/core.vi.md"})
     if not module or not required.issubset(receipt["inputs"]):
         return "UNVERIFIED"
     if not (root / "VERSION").is_file() or receipt.get("version") != (root / "VERSION").read_text(encoding="utf-8").strip():

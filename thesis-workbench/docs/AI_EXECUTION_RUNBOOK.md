@@ -28,6 +28,8 @@ Dành cho AI đã được người dùng giao sử dụng Academic Companion. �
 
 Với mỗi task, lấy module/resources trong bản đồ; không mở module không liên quan. Áp dụng bổ sung Assignment Mode khi đúng loại bài; core mục 3 khi viết/dịch/biên tập/rà/xuất, mục 6 khi có số từ, cần viết/rút gọn/rà chuyên môn; citation policy khi dùng nguồn; candid review khi nhận xét. Phần đã đọc đúng phiên bản còn trong ngữ cảnh được tái sử dụng. Không cần nạp lại cả runbook ở mỗi lượt.
 
+Nếu gate trả recheck, rà các mã pending_sections trước khi dùng kết quả cũ. Chỉ gỡ cờ sau khi đã kiểm đúng bản và ghi bằng chứng ở progress. Mục độc lập được tiếp tục bằng --section. Kết quả audit không tự sửa hồ sơ.
+
 ## 3. Hợp đồng thực thi
 
 Trước khi làm: đối chiếu before của task với yêu cầu gốc, scope, trạng thái dự án, support mode, bằng chứng và công cụ thật. Nếu thiếu điều kiện bắt buộc, giải quyết đúng điểm hoặc làm phần độc lập, không tự chuyển sang ready.
@@ -42,4 +44,4 @@ Hồ sơ riêng: project.json, project_state.json, progress.md và các bảng y
 
 ## 5. Thứ tự ưu tiên khi xung đột
 
-Chỉ dẫn nền tảng và yêu cầu hợp lệ của người dùng; brief/rubric và hướng dẫn giảng viên đã xác minh trong phạm vi học thuật; quy tắc hiện hành của repo và quyết định dự án phù hợp. Nếu đề và hướng dẫn xung đột, không âm thầm chọn một bên, ghi nhận phần độc lập và hỏi đúng điểm ảnh hưởng. Quy tắc vận hành không sửa rubric, không làm hợp lệ dữ liệu giả, không vượt giới hạn môi trường. Snapshot upstream, archive và báo cáo cũ là tài liệu tham khảo lịch sử, không phải quy tắc hiện hành. X100 là mục tiêu cải thiện đo được, không phải quyền ghi đè.
+Dùng thứ tự và ngoại lệ trong [entry](../rules/entry.vi.md). Snapshot và tài liệu lịch sử không điều khiển phiên hiện hành. Không hứa mức cải thiện định lượng. Review chỉ sửa trong phạm vi được giao. HWQG là tín hiệu của lượt hai, không thêm điểm hoặc tạo lượt thứ ba.

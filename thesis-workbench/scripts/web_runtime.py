@@ -19,7 +19,7 @@ def load_routes(root=ROOT, read=None, *, check_files=True):
         raise ValueError("Invalid route catalog; Quick is not a project task.")
     modules = set()
     for task, row in routes.items():
-        if not nonempty(task) or not isinstance(row, dict) or set(row) != FIELDS:
+        if task in {"mentor", "academic-mentor"} or not nonempty(task) or not isinstance(row, dict) or set(row) != FIELDS:
             raise ValueError("Invalid route: " + str(task))
         if any(not nonempty(row[k]) for k in ("module", "before", "output", "check")):
             raise ValueError("Incomplete contract: " + task)
@@ -35,9 +35,9 @@ def load_routes(root=ROOT, read=None, *, check_files=True):
             raise ValueError("Duplicate route resource: " + task)
         for name in paths:
             rel = PurePosixPath(name)
-            target = (root / name).resolve()
+            target = root / name
             if (rel.is_absolute() or ".." in rel.parts or "\\" in name or
-                    not target.is_relative_to(root.resolve()) or
+                    (check_files and not target.resolve().is_relative_to(root.resolve())) or
                     (not rel.parts or rel.parts[0] not in {"prompts", "rules", "docs"}) or
                     (check_files and not target.is_file())):
                 raise ValueError("Unavailable or unsafe route resource: " + name)
@@ -48,7 +48,16 @@ def task_map(routes):
     return {task: row["module"] for task, row in routes.items()}
 
 
-TASKS = task_map(load_routes())
+HWQG = "rules/human-like-writing.vi.md"
+TASKS = task_map(load_routes(check_files=False))
+
+
+def writing_gate(read, root=ROOT):
+    source = read(root / HWQG)
+    lines = [line[2:] for line in source.splitlines() if line.startswith("- HW")]
+    if [line.split(":")[0] for line in lines] != [f"HW{i:02}" for i in range(1, 43)]:
+        raise ValueError("HWQG: thiếu, trùng hoặc đổi thứ tự mã.")
+    return "HWQG · tín hiệu theo ngữ cảnh, không cấm từ hay suy tác giả. Ghi mỗi lỗi một lần.\n" + "\n".join(lines)
 
 
 def contract_text(routes, task):

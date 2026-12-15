@@ -31,3 +31,16 @@ jobs:
           PY
       - name: Unit and integration tests
         run: python3 -m unittest discover -s thesis-workbench/tests -v
+      - name: Package and check isolated copy
+        run: |
+          python3 scripts/build_skill.py --package "$RUNNER_TEMP/skill.zip"
+          python3 -m zipfile -e "$RUNNER_TEMP/skill.zip" "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check/luan-van-ai-skill"
+          python3 scripts/build_skill.py --check
+          python3 thesis-workbench/scripts/verify_repo.py
+          python3 -m unittest discover -s thesis-workbench/tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: academic-companion
+          path: ${{ runner.temp }}/skill.zip
+          if-no-files-found: error

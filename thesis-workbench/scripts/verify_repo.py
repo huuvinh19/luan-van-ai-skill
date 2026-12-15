@@ -37,6 +37,10 @@ def verify(root: Path = ROOT) -> list[str]:
         errors.append("Hai dạng JSON và CSV của snapshot không khớp.")
     try:
         routes = web_runtime.load_routes(root)
+        web_runtime.writing_gate(lambda path: path.read_text(encoding="utf-8"), root)
+        for name, route in routes.items():
+            if name not in {"intake", "clarify", "optimize"} and web_runtime.HWQG not in route["resources"]:
+                errors.append(f"Thiếu HWQG: {name}")
         if web_runtime.task_map(routes) != TASKS:
             errors.append("Danh mục công đoạn không khớp bộ ghép prompt.")
         if (root / "PROMPT_LUAN_VAN.md").read_text(encoding="utf-8") != assemble("general", root=root):
@@ -57,6 +61,18 @@ def verify(root: Path = ROOT) -> list[str]:
             destination = (path.parent / unquote(parsed.path)).resolve()
             if not destination.is_relative_to(root.resolve()) or not destination.exists():
                 errors.append(f"Link nội bộ không hợp lệ: {path.relative_to(root)} -> {link}")
+    outer = root.parent
+    if (outer / "SKILL.md").is_file():
+        for path in outer.rglob("*.md"):
+            if path.is_relative_to(root) or ".git" in path.parts:
+                continue
+            for link in re.findall(r"\[[^\]]+\]\(([^\s)]+)\)", path.read_text(encoding="utf-8")):
+                parsed = urlsplit(link)
+                if parsed.scheme or not parsed.path:
+                    continue
+                dest = (path.parent / unquote(parsed.path)).resolve()
+                if not dest.is_relative_to(outer.resolve()) or not dest.exists():
+                    errors.append(f"Link ngoài workbench sai: {path.relative_to(outer)} -> {link}")
     for required in ("LICENSE", "THIRD_PARTY_NOTICES.md", "LICENSES/CC0-1.0.txt"):
         if not (root / required).is_file():
             errors.append(f"Thiếu giấy phép/notice: {required}")

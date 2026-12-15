@@ -34,6 +34,8 @@ def validate(state):
     for key in ("changes", "feedback"):
         if not isinstance(state.get(key, []), list):
             raise ValueError(key)
+    if not all(isinstance(change, dict) for change in state.get("changes", [])):
+        raise ValueError("Mỗi thay đổi cần object.")
     memory = state.get("project_memory") or {}
     rows = memory.get("outline", [])
     deps = {row["id"]: row.get("depends_on", []) for row in rows}
@@ -87,12 +89,19 @@ def closure(rows, ids, reverse=False):
 def revise(state, event):
     result = copy.deepcopy(state)
     m = result["project_memory"]
+    if not isinstance(m, dict) or type(m.get("revision")) is not int:
+        raise ValueError("Cần migration dàn ý cũ trước khi thay phiên bản.")
     if not filled(event, ("source", "reason", "kind")) or event.get("revision") != m.get("revision"):
         raise ValueError("Thiếu căn cứ hoặc dùng sai phiên bản.")
     kind = event["kind"]
     if kind not in ("reinforce", "change", "foundation"):
         raise ValueError("Phân loại hướng dẫn trước.")
+    for field in ("requirements", "outline"):
+        if not isinstance(event.get(field, []), list) or not all(filled(x, ("id",)) for x in event.get(field, [])):
+            raise ValueError("Danh sách thay đổi không hợp lệ.")
     affected = []
+    if kind == "reinforce" and (event.get("requirements") or event.get("outline")):
+        raise ValueError("Không gắn thay đổi dàn ý vào sự kiện chỉ củng cố.")
     if kind != "reinforce":
         if kind == "foundation" and not filled(event, ("approval",)):
             raise ValueError("Cần xác nhận thay đổi nền tảng.")
@@ -101,6 +110,9 @@ def revise(state, event):
         sections = {x["id"]: x for x in old}
         changed = {x["id"] for x in event.get("requirements", [])}
         touched = {x["id"] for x in event.get("outline", [])}
+        if any(reqs[key]["kind"] == "required" and row.get("kind") != "required"
+               for row in event.get("requirements", []) for key in [row["id"]] if key in reqs) and kind != "foundation":
+            raise ValueError("Không hạ yêu cầu bắt buộc khi chưa xác nhận thay đổi nền tảng.")
         if not changed and not touched:
             raise ValueError("Thiếu thay đổi.")
         for row in event.get("requirements", []):
@@ -109,6 +121,9 @@ def revise(state, event):
             sections[row["id"]] = row
         m.update(requirements=list(reqs.values()), outline=list(sections.values()), revision=m["revision"] + 1)
         touched.update(x["id"] for x in old + m["outline"] if changed.intersection(x["requirement_ids"]))
+        from project_gate import validate_memory
+        validate_memory(result)
+        validate(result)
         affected = closure(m["outline"], touched)
         result.setdefault("recheck", {}).update(dict.fromkeys(affected, m["revision"]))
         # Preserve provenance, never manufacture confirmation of the new revision.
