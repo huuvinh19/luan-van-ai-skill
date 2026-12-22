@@ -1,0 +1,135 @@
+path,role,bytes,purpose_or_contract,direct_links_and_imports
+.github/workflows/validate.yml,config,1889,validate,SOURCE_MANIFEST.json;scripts/build_skill.py;thesis-workbench/scripts/verify_repo.py
+.gitignore,config,74,.gitignore,
+AGENTS.md,guide,3103,Hướng dẫn đọc repo,SKILL.md;thesis-workbench/docs/PROJECT_INTAKE.md;thesis-workbench/prompts/README.md
+CHANGELOG.md,guide,2039,2.0.0-rc.5,thesis-workbench/docs/RC2.md;thesis-workbench/docs/RC3-AUDIT.md;thesis-workbench/docs/RC4.md;thesis-workbench/docs/TOOLS.md;thesis-workbench/docs/WEB_ACCEPTANCE.md
+LICENSES.md,provenance,1605,Giấy phép theo thành phần,
+README.md,guide,3266,Academic Companion,AGENTS.md;CHANGELOG.md;ROADMAP.md;SKILL.md;thesis-workbench/PROMPT_LUAN_VAN.md;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/ARCHITECTURE.md;thesis-workbench/docs/CHATGPT_WEB_SETUP.md;thesis-workbench/docs/RC2.md;thesis-workbench/docs/RC3-AUDIT.md;thesis-workbench/docs/RC4.md;thesis-workbench/docs/TOOLS.md
+ROADMAP.md,guide,515,Lộ trình,
+SKILL.md,generated,6656,Academic Companion,thesis-workbench/config/module-routing.json;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/CITATION_POLICY.md;thesis-workbench/docs/WORKFLOW.md;thesis-workbench/prompts/02-outline.md;thesis-workbench/prompts/README.md;thesis-workbench/rules/assignment-mode.vi.md;thesis-workbench/rules/candid-review.vi.md;thesis-workbench/rules/core.vi.md;thesis-workbench/rules/human-like-writing.vi.md;thesis-workbench/rules/project-dialogue.vi.md;thesis-workbench/rules/project-memory.vi.md;thesis-workbench/rules/review-criteria.vi.md;thesis-workbench/rules/web-runtime.vi.md
+SOURCE_MANIFEST.json,config,,SOURCE_MANIFEST,all tracked except self
+agents/openai.yaml,config,285,openai,
+licenses/academic-research-upstream-LICENSE.txt,provenance,19584,academic-research-upstream-LICENSE,
+licenses/academic-research-upstream-NOTICE.md,provenance,1042,NOTICE,
+scripts/build_skill.py,script,5991,Build the online skill entry point from the workbench rules; no network calls.,SKILL.md;thesis-workbench/PROMPT_LUAN_VAN.md;thesis-workbench/config/module-routing.json;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/CITATION_POLICY.md;thesis-workbench/docs/WORKFLOW.md;thesis-workbench/prompts/02-outline.md;thesis-workbench/prompts/README.md;thesis-workbench/rules/assignment-mode.vi.md;thesis-workbench/rules/candid-review.vi.md;thesis-workbench/rules/core.vi.md;thesis-workbench/rules/entry.vi.md;thesis-workbench/rules/human-like-writing.vi.md;thesis-workbench/rules/project-dialogue.vi.md;thesis-workbench/rules/project-memory.vi.md;thesis-workbench/rules/review-criteria.vi.md;thesis-workbench/rules/web-runtime.vi.md;thesis-workbench/scripts/build_prompt.py
+skills/academic-research-vietnamese/guide.md,optional,14642,Nghiên cứu và viết luận,thesis-workbench/rules/review-criteria.vi.md
+skills/academic-research-vietnamese/agents/openai.yaml,optional,399,openai,
+skills/academic-research-vietnamese/assets/icon.svg,optional,1210,icon,
+skills/academic-research-vietnamese/references/provenance.md,optional,1352,Provenance and adaptation,
+skills/candid-academic-mentor/LICENSE,provenance,1087,LICENSE,
+skills/candid-academic-mentor/guide.md,optional,2772,Candid academic mentor,thesis-workbench/rules/review-criteria.vi.md
+skills/candid-academic-mentor/agents/openai.yaml,optional,272,openai,
+skills/candid-academic-mentor/assets/icon.svg,optional,667,icon,
+skills/prompt-optimizer/LICENSE,provenance,34766,LICENSE,
+skills/prompt-optimizer/guide.md,optional,5143,Prompt Optimizer,thesis-workbench/rules/request-refinement.vi.md
+skills/prompt-optimizer/agents/openai.yaml,optional,385,openai,
+skills/prompt-optimizer/assets/icon.svg,optional,1210,icon,
+skills/prompt-optimizer/references/general-optimize_en.ts,optional,2674,Role: [Role Name],
+skills/prompt-optimizer/references/iterate_en.ts,optional,3877,iterate_en,
+skills/prompt-optimizer/references/upstream.md,optional,1105,Upstream provenance,
+skills/prompt-optimizer/references/user-prompt-basic_en.ts,optional,3666,user-prompt-basic_en,
+thesis-workbench/.gitignore,config,59,.gitignore,
+thesis-workbench/AGENTS.md,guide,2656,Hướng dẫn trong repo,thesis-workbench/config/module-routing.json;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/LICENSE,provenance,1168,LICENSE,
+thesis-workbench/LICENSES/CC0-1.0.txt,provenance,7048,CC0-1.0,
+thesis-workbench/PROMPT_LUAN_VAN.md,generated,7641,Academic Companion,thesis-workbench/rules/human-like-writing.vi.md
+thesis-workbench/README.md,guide,157,Bộ công cụ luận văn,thesis-workbench/docs/TOOLS.md;thesis-workbench/prompts/README.md
+thesis-workbench/THIRD_PARTY_NOTICES.md,guide,1829,Thông tin bên thứ ba,
+thesis-workbench/VERSION,config,11,VERSION,
+thesis-workbench/archive/AUDIT_2026-10-17.md,history,13675,Rà yêu cầu ngày 2026-10-17,thesis-workbench/archive/stability-2026-10-17.json;thesis-workbench/docs/PROJECT_INTAKE.md;thesis-workbench/docs/PROVENANCE.md;thesis-workbench/docs/REQUIREMENTS_MAP.md;thesis-workbench/upstream/manifest.json
+thesis-workbench/archive/behavior-samples.json,history,8491,behavior-samples,
+thesis-workbench/archive/project-memory-validation-2026-10-23.json,history,21751,project-memory-validation-2026-10-23,
+thesis-workbench/archive/stability-2026-10-17.json,history,39452,stability-2026-10-17,
+thesis-workbench/archive/validation-results.json,history,14904,validation-results,
+thesis-workbench/config/module-routing.json,config,5954,module-routing,thesis-workbench/docs/CITATION_POLICY.md;thesis-workbench/prompts/00-general.md;thesis-workbench/prompts/01-intake.md;thesis-workbench/prompts/02-outline.md;thesis-workbench/prompts/03-sources.md;thesis-workbench/prompts/04-literature.md;thesis-workbench/prompts/05-methodology.md;thesis-workbench/prompts/06-analysis.md;thesis-workbench/prompts/07-draft.md;thesis-workbench/prompts/08-review.md;thesis-workbench/prompts/09-citations.md;thesis-workbench/prompts/10-translate.md;thesis-workbench/prompts/11-export.md;thesis-workbench/prompts/12-optimize.md;thesis-workbench/prompts/13-clarify.md;thesis-workbench/prompts/14-self-review.md;thesis-workbench/rules/candid-review.vi.md;thesis-workbench/rules/core.vi.md;thesis-workbench/rules/human-like-writing.vi.md;thesis-workbench/rules/project-dialogue.vi.md;thesis-workbench/rules/project-memory.vi.md;thesis-workbench/rules/request-refinement.vi.md;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/config/user-requirements.vi.md,guide,4935,"Hồ sơ lịch sử, không phải cấu hình toàn cục: yêu cầu gốc của người viết, nhận ngày 2026-10-17",
+thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md,guide,6411,AI Execution Runbook,thesis-workbench/config/module-routing.json;thesis-workbench/docs/TOOLS.md;thesis-workbench/rules/entry.vi.md;thesis-workbench/rules/web-runtime.vi.md
+thesis-workbench/docs/ARCHITECTURE.md,guide,3262,Bản đồ kiểm toán · Academic Companion,thesis-workbench/docs/INVENTORY-RC3.csv;thesis-workbench/docs/INVENTORY.csv;thesis-workbench/docs/RC4.md
+thesis-workbench/docs/CANDID_REVIEW.md,guide,3376,Phản biện và tự chấm công tâm,thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/docs/CHATGPT_WEB_SETUP.md,guide,3461,Sử dụng Academic Companion trong một Project trên ChatGPT Web,thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/TOOLS.md;thesis-workbench/rules/web-runtime.vi.md
+thesis-workbench/docs/CHECKLIST.md,guide,662,Trước khi giao bản cuối,thesis-workbench/docs/PROJECT_DIALOGUE.md;thesis-workbench/rules/review-criteria.vi.md;thesis-workbench/templates/review.md
+thesis-workbench/docs/CITATION_POLICY.md,guide,1899,Dùng nguồn khi viết,thesis-workbench/docs/TOOLS.md;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/docs/HWQG-TESTS.md,guide,1134,Ca kiểm thử HWQG,
+thesis-workbench/docs/INVENTORY-RC3.csv,config,19544,INVENTORY-RC3,
+thesis-workbench/docs/INVENTORY.csv,config,,INVENTORY,
+thesis-workbench/docs/PROJECT_DIALOGUE.md,guide,7340,Hỏi rõ và tự làm rõ yêu cầu trong cả dự án,thesis-workbench/docs/PROJECT_INTAKE.md
+thesis-workbench/docs/PROJECT_INTAKE.md,guide,5107,Bắt đầu dự án từ lời chat,
+thesis-workbench/docs/PROVENANCE.md,guide,2955,Nguồn và cách hợp nhất,
+thesis-workbench/docs/RC2.md,guide,4088,RC2 · Nghiệm thu bổ sung,
+thesis-workbench/docs/RC3-AUDIT.md,guide,2599,RC3 — đối chiếu tích hợp và giới hạn,thesis-workbench/docs/WEB_ACCEPTANCE.md
+thesis-workbench/docs/RC4.md,guide,8253,Academic Companion · 2.0.0-rc.4,thesis-workbench/docs/ARCHITECTURE.md;thesis-workbench/docs/HWQG-TESTS.md;thesis-workbench/docs/TESTS.csv;thesis-workbench/docs/TOOLS.md
+thesis-workbench/docs/REQUIREMENTS_MAP.md,guide,6095,Đối chiếu yêu cầu của người viết với repo,thesis-workbench/archive/AUDIT_2026-10-17.md
+thesis-workbench/docs/TESTS.csv,config,16732,TESTS,
+thesis-workbench/docs/TOOLS.md,guide,19236,Công cụ và giới hạn kiểm tra,thesis-workbench/config/module-routing.json;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/CANDID_REVIEW.md;thesis-workbench/docs/CHATGPT_WEB_SETUP.md;thesis-workbench/docs/PROJECT_DIALOGUE.md;thesis-workbench/docs/WEB_ACCEPTANCE.md;thesis-workbench/rules/project-memory.vi.md
+thesis-workbench/docs/V2-ACCEPTANCE.md,guide,3051,Nghiệm thu 2.0.0-rc.1,
+thesis-workbench/docs/VALIDATION.md,guide,9515,Kết quả kiểm tra bản 1.2.0,thesis-workbench/archive/behavior-samples.json;thesis-workbench/archive/project-memory-validation-2026-10-23.json;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/docs/WEB_ACCEPTANCE.md,guide,3148,RC3 — kế hoạch kiểm thử chấp nhận trên ChatGPT Web,
+thesis-workbench/docs/WORKFLOW.md,guide,2844,Quy trình một dự án,thesis-workbench/docs/CHECKLIST.md;thesis-workbench/docs/TOOLS.md;thesis-workbench/rules/assignment-mode.vi.md
+thesis-workbench/examples/README.md,demo,1287,Ví dụ kiểm thử hồ sơ,
+thesis-workbench/examples/demo-project/claims.csv,demo,189,claims,
+thesis-workbench/examples/demo-project/data_demo.csv,demo,15,data_demo,
+thesis-workbench/examples/demo-project/draft.md,demo,234,Kết quả minh họa,
+thesis-workbench/examples/demo-project/output_demo.txt,demo,106,output_demo,
+thesis-workbench/examples/demo-project/project.json,demo,1130,project,
+thesis-workbench/examples/demo-project/project_state.json,demo,2929,project_state,
+thesis-workbench/examples/demo-project/requirements.csv,demo,192,requirements,
+thesis-workbench/examples/demo-project/sources.json,demo,3,sources,
+thesis-workbench/experimental/section-guide.md,disabled,1219,Section Writing Guide — COMING SOON — UNDER DEVELOPMENT AND TESTING.,
+thesis-workbench/prompts/00-general.md,task,174,Identify the current request; use Quick for isolated questions. → Select the relevant task or answer a bounded request.,
+thesis-workbench/prompts/01-intake.md,task,1573,Read the supplied brief and existing decisions first. → Record requirements and only consequential missing inputs.,
+thesis-workbench/prompts/02-outline.md,task,3352,"Resolve the scope and read the original requirements. → Versioned requirement-linked outline, evidence and word plan where relevant.",
+thesis-workbench/prompts/03-sources.md,task,1353,Know the claim or research question and source restrictions. → Relevant sources and actual verification states.,
+thesis-workbench/prompts/04-literature.md,task,890,"Use the question and relevant sources actually read. → Synthesis, disagreements and bounded gap.",
+thesis-workbench/prompts/05-methodology.md,task,1353,"Know the question, feasible evidence and constraints. → Suitable design and justified limitations.",
+thesis-workbench/prompts/06-analysis.md,task,2217,"Check the data, method, scope and actual outputs. → Evidence-based interpretation with limits.",
+thesis-workbench/prompts/07-draft.md,task,2750,"Use the current authorised scope, outline, evidence and open errors. → Clean draft; separate limitations and notes.",thesis-workbench/rules/core.vi.md
+thesis-workbench/prompts/08-review.md,task,754,Use original criteria and the actual current artifact. → Evidence-located findings and justified scope verdict.,thesis-workbench/rules/core.vi.md;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/prompts/09-citations.md,task,586,"Read claims, relevant sources and required citation style. → Two-way claim/source/reference audit.",thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/prompts/10-translate.md,task,916,Read the exact original and target language/style. → Meaning-preserving translation.,thesis-workbench/rules/core.vi.md
+thesis-workbench/prompts/11-export.md,task,1851,"Use the current approved content, actual style and open issues. → Requested artifact and explicit verification scope.",thesis-workbench/rules/core.vi.md
+thesis-workbench/prompts/12-optimize.md,task,598,Read the prompt and preserve its intent. → Revised prompt only.,
+thesis-workbench/prompts/13-clarify.md,task,941,Inspect available evidence and actual blocking questions. → Resolve or ask only relevant unresolved points.,
+thesis-workbench/prompts/14-self-review.md,task,1382,Re-read the original criteria and actual version; not earlier self-grades. → Evidence-linked review and authorised fixes.,thesis-workbench/rules/core.vi.md;thesis-workbench/rules/review-criteria.vi.md;thesis-workbench/templates/self-review.json
+thesis-workbench/prompts/README.md,task,2860,Chọn prompt theo việc cần làm,thesis-workbench/config/module-routing.json;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/docs/PROVENANCE.md;thesis-workbench/prompts/00-general.md;thesis-workbench/prompts/01-intake.md;thesis-workbench/prompts/02-outline.md;thesis-workbench/prompts/03-sources.md;thesis-workbench/prompts/04-literature.md;thesis-workbench/prompts/05-methodology.md;thesis-workbench/prompts/06-analysis.md;thesis-workbench/prompts/07-draft.md;thesis-workbench/prompts/08-review.md;thesis-workbench/prompts/09-citations.md;thesis-workbench/prompts/10-translate.md;thesis-workbench/prompts/11-export.md;thesis-workbench/prompts/12-optimize.md;thesis-workbench/prompts/13-clarify.md;thesis-workbench/prompts/14-self-review.md;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/reviews/repo-v1.2.0.json,history,3127,repo-v1.2.0,
+thesis-workbench/rules/assignment-mode.vi.md,rule,1381,Assignment Mode — BTEC và bài tập bậc Cao đẳng/Đại học,thesis-workbench/prompts/01-intake.md;thesis-workbench/prompts/02-outline.md;thesis-workbench/prompts/07-draft.md;thesis-workbench/prompts/08-review.md
+thesis-workbench/rules/candid-review.vi.md,rule,3281,"Phản biện có căn cứ, trò chuyện có cá tính và tự rà công tâm",
+thesis-workbench/rules/core.vi.md,rule,9742,Nguyên tắc học thuật đa ngành,thesis-workbench/rules/human-like-writing.vi.md
+thesis-workbench/rules/entry.vi.md,rule,3661,Academic Companion,
+thesis-workbench/rules/human-like-writing.vi.md,rule,6480,Human-like Writing Quality Gate (HWQG),
+thesis-workbench/rules/project-dialogue.vi.md,rule,6527,"Hỏi rõ trước khi làm, theo dõi xuyên suốt dự án",
+thesis-workbench/rules/project-memory.vi.md,rule,15259,Chọn prompt và giữ bộ nhớ dự án,thesis-workbench/docs/TOOLS.md;thesis-workbench/rules/web-runtime.vi.md
+thesis-workbench/rules/request-refinement.vi.md,rule,2254,Tự chuẩn hóa yêu cầu trong dự án,
+thesis-workbench/rules/review-criteria.vi.md,rule,10095,Năm nhóm kiểm tra bài học thuật,thesis-workbench/rules/core.vi.md;thesis-workbench/rules/human-like-writing.vi.md
+thesis-workbench/rules/web-runtime.vi.md,rule,6507,Web Runtime — lớp tương thích dự phòng,thesis-workbench/config/module-routing.json;thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md;thesis-workbench/rules/project-memory.vi.md
+thesis-workbench/scripts/audit_project.py,script,12016,Check structured project records; does not verify sources or grade prose.,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py
+thesis-workbench/scripts/audit_self_review.py,script,14855,Check consistency of a declared self-review; does not judge the work itself.,thesis-workbench/scripts/project_gate.py;thesis-workbench/scripts/quality.py
+thesis-workbench/scripts/build_prompt.py,script,19863,Assemble the project's rules and one task; makes no model or network calls.,thesis-workbench/config/module-routing.json;thesis-workbench/rules/core.vi.md;thesis-workbench/rules/entry.vi.md;thesis-workbench/rules/human-like-writing.vi.md;thesis-workbench/rules/review-criteria.vi.md;thesis-workbench/scripts/companion.py;thesis-workbench/scripts/project_gate.py;thesis-workbench/scripts/quality.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/scripts/companion.py,script,12286,"Local project operations. No network, implicit writes or semantic grading.",thesis-workbench/scripts/project_gate.py
+thesis-workbench/scripts/project_gate.py,script,23364,Read declared project state and decide clarify/confirm/ready; no model calls.,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/companion.py;thesis-workbench/scripts/quality.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/scripts/quality.py,script,5555,Mechanical checks only. No evaluation of prose or model behaviour.,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/scripts/verify_repo.py,script,4643,"Verify snapshot integrity, generated prompt and local documentation links.",thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/scripts/web_runtime.py,script,5481,Task contracts and declared capability plans; never calls a model or network.,
+thesis-workbench/templates/README.md,schema,6947,Mẫu hồ sơ dự án,thesis-workbench/docs/PROJECT_DIALOGUE.md;thesis-workbench/docs/TOOLS.md;thesis-workbench/examples/README.md;thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/templates/claims.csv,schema,70,claims,
+thesis-workbench/templates/draft.md,schema,189,Bản thảo,
+thesis-workbench/templates/progress.md,schema,1619,Tiến độ dự án,
+thesis-workbench/templates/project.json,schema,759,project,
+thesis-workbench/templates/project_state.json,schema,415,project_state,
+thesis-workbench/templates/requirements.csv,schema,128,requirements,
+thesis-workbench/templates/review.md,schema,872,Nhận xét và sửa bài,thesis-workbench/rules/review-criteria.vi.md
+thesis-workbench/templates/self-review.json,schema,1943,self-review,
+thesis-workbench/templates/sources.json,schema,3,sources,
+thesis-workbench/tests/test_companion.py,test,12137,test_companion,thesis-workbench/scripts/audit_project.py;thesis-workbench/scripts/audit_self_review.py;thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/companion.py;thesis-workbench/scripts/project_gate.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/tests/test_depth.py,test,5157,test_depth,thesis-workbench/scripts/audit_self_review.py;thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/quality.py
+thesis-workbench/tests/test_project_gate.py,test,12102,test_project_gate,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py
+thesis-workbench/tests/test_project_memory.py,test,7453,test_project_memory,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py
+thesis-workbench/tests/test_runtime_integration.py,test,2017,test_runtime_integration,thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py;thesis-workbench/scripts/quality.py;thesis-workbench/scripts/web_runtime.py
+thesis-workbench/tests/test_self_review.py,test,7238,test_self_review,thesis-workbench/scripts/audit_self_review.py;thesis-workbench/scripts/build_prompt.py
+thesis-workbench/tests/test_web_runtime.py,test,3523,test_web_runtime,thesis-workbench/scripts/web_runtime.py
+thesis-workbench/tests/test_workbench.py,test,12033,test_workbench,thesis-workbench/scripts/audit_project.py;thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py;thesis-workbench/scripts/verify_repo.py
+thesis-workbench/tests/test_writing.py,test,3839,test_writing,thesis-workbench/scripts/audit_self_review.py;thesis-workbench/scripts/build_prompt.py;thesis-workbench/scripts/project_gate.py
+thesis-workbench/upstream/LICENSE-SCOPE.txt,provenance,596,LICENSE-SCOPE,
+thesis-workbench/upstream/manifest.json,provenance,4508,manifest,
+thesis-workbench/upstream/selected-prompts.csv,provenance,11912,selected-prompts,
+thesis-workbench/upstream/selected-prompts.json,provenance,13185,selected-prompts,

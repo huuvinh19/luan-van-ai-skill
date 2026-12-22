@@ -14,7 +14,7 @@ VERDICTS = {"ready_for_scope", "needs_revision", "not_fully_checked"}
 REVIEW_AREAS = {"content", "source_verification", "in_text_citations", "reference_list", "language_presentation"}
 
 
-def audit_review(report: dict) -> dict:
+def audit_review(report: dict, *, requirements=None, text=None) -> dict:
     if not isinstance(report, dict):
         raise ValueError("Báo cáo phải là JSON object.")
     for key in ("criteria", "findings", "remaining_limits"):
@@ -40,6 +40,7 @@ def audit_review(report: dict) -> dict:
         flag("invalid_review_type", "review_type", "review_type chỉ nhận general hoặc academic.")
     areas_seen = set()
     criteria_ids = set()
+    required = {r["id"]: r for r in requirements or [] if r["kind"] == "required"}
     judgments = []
     for index, item in enumerate(report["criteria"], 1):
         if not isinstance(item, dict):
@@ -62,10 +63,44 @@ def audit_review(report: dict) -> dict:
         if not isinstance(judgment, str) or judgment not in JUDGMENTS:
             flag("invalid_judgment", loc, "Trạng thái tiêu chí không hợp lệ.")
         judgments.append(judgment)
+        if isinstance(cid, str) and cid in required:
+            spec = required[cid]
+            expected = spec.get("conditions")
+            if not expected or not has_text(spec.get("verb")):
+                flag("missing_decomposition", loc, "Tách điều kiện và ghi động từ từ đề trước khi chấm.")
+                continue
+            parts = item.get("conditions", [])
+            if not isinstance(parts, list) or not all(isinstance(x, dict) and has_text(x.get("id")) for x in parts):
+                raise ValueError("Sai cấu trúc điều kiện.")
+            if len(parts) != len(expected) or {x["id"] for x in parts} != set(expected):
+                flag("condition_coverage", loc, "Thiếu, thừa hoặc trùng mã điều kiện so với hồ sơ.")
+                continue
+            statuses = []
+            for part in parts:
+                status = part.get("judgment")
+                statuses.append(status)
+                where = loc + "." + part["id"]
+                if status not in ("met", "partly_met", "not_met") or not has_text(part.get("reason")):
+                    flag("condition_basis", where, "Thiếu trạng thái hoặc lý do.")
+                if status != "not_met":
+                    quote = part.get("evidence")
+                    if not (has_text(part.get("location")) and has_text(quote) and text and quote in text):
+                        flag("condition_evidence", where, "Cần vị trí và trích đoạn có trong bản thảo --text.")
+                if status != "met" and not has_text(part.get("next_action")):
+                    flag("condition_fix", where, "Nêu phần thiếu và cách sửa.")
+            derived = ("met" if all(v == "met" for v in statuses) else
+                       "not_met" if all(v == "not_met" for v in statuses) else "partly_met")
+            if judgment != derived:
+                flag("condition_mismatch", loc, "Kết quả phải là " + derived)
         if judgment in ("met", "partly_met", "not_met") and not has_text(item.get("evidence")):
             flag("missing_review_evidence", loc, "Kết luận tiêu chí cần vị trí/bằng chứng.")
         if judgment in ("partly_met", "not_met", "not_checked") and not has_text(item.get("next_action")):
             flag("missing_next_action", loc, "Cần ghi việc sửa/kiểm tra tiếp theo.")
+    if required and report.get("grade") is not None and any(
+            x.get("id") in required and x.get("judgment") != "met" for x in report["criteria"] if isinstance(x.get("id"), str)):
+        flag("incomplete_grade", "grade", "Không cấp mức khi còn thiếu điều kiện bắt buộc.")
+    for missing in required.keys() - criteria_ids:
+        flag("unmapped_requirement", missing, "Thiếu tiêu chí bắt buộc.")
     missing_areas = REVIEW_AREAS - areas_seen if review_type == "academic" else set()
     if missing_areas:
         flag("missing_review_areas", "criteria", "Chưa ghi kết quả các nhóm: " + ", ".join(sorted(missing_areas)))
@@ -183,11 +218,18 @@ def main(argv: list[str] | None = None) -> int:
                 memory = state.get("project_memory") or {}
                 if state.get("document_version") and state["document_version"] != report.get("document_version"):
                     raise ValueError("Báo cáo khác phiên bản tài liệu.")
-                report["tracked_errors"] = state.get("tracked_errors", [])
-                report["required_ids"] = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
-                report["recheck"] = (state.get("recheck") or not report["required_ids"]
+                report["review_type"] = "academic"
+                current = [x["id"] for x in memory.get("requirements", []) if x["kind"] == "required"]
+                for key, values in (("tracked_errors", state.get("tracked_errors", [])), ("required_ids", current)):
+                    saved = report.get(key, [])
+                    if not isinstance(saved, list) or not all(isinstance(x, str) and x.strip() for x in saved):
+                        raise ValueError("Danh sách mã không hợp lệ: " + key)
+                    report[key] = sorted(set(saved).union(values))
+                report["recheck"] = (report.get("recheck") or state.get("recheck") or not current
+                                     or any(n["status"] == "pending" for n in state.get("decisions", []))
                                      or report.get("revision") != memory.get("revision"))
-            result = audit_review(report)
+            result = audit_review(report, requirements=memory.get("requirements", []) if args.state else None,
+                                  text=args.text.read_text(encoding="utf-8-sig") if args.text else None)
         else:
             result = {"semantic_checks": "not_performed", "issues": [], "mechanical_status": "not_requested"}
         if args.text:

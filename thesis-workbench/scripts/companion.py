@@ -34,8 +34,19 @@ def validate(state):
     for key in ("changes", "feedback"):
         if not isinstance(state.get(key, []), list):
             raise ValueError(key)
+    if not all(isinstance(change, dict) for change in state.get("changes", [])):
+        raise ValueError("Mỗi thay đổi cần object.")
     memory = state.get("project_memory") or {}
     rows = memory.get("outline", [])
+    if "decisions" in state:
+        if not filled(state, ("project_id",)) or not isinstance(state["decisions"], list):
+            raise ValueError("Hồ sơ quyết định thiếu mã dự án hoặc sai cấu trúc.")
+        for note in state["decisions"]:
+            if (not filled(note, ("key", "value", "source", "status"))
+                    or note["status"] not in ("active", "pending", "history", "superseded")
+                    or not isinstance(note.get("sections"), list)
+                    or not all(isinstance(i, str) for i in note["sections"])):
+                raise ValueError("Quyết định không hợp lệ.")
     deps = {row["id"]: row.get("depends_on", []) for row in rows}
     done = set()
     while len(done) < len(rows):
@@ -87,12 +98,19 @@ def closure(rows, ids, reverse=False):
 def revise(state, event):
     result = copy.deepcopy(state)
     m = result["project_memory"]
+    if not isinstance(m, dict) or type(m.get("revision")) is not int:
+        raise ValueError("Cần migration dàn ý cũ trước khi thay phiên bản.")
     if not filled(event, ("source", "reason", "kind")) or event.get("revision") != m.get("revision"):
         raise ValueError("Thiếu căn cứ hoặc dùng sai phiên bản.")
     kind = event["kind"]
     if kind not in ("reinforce", "change", "foundation"):
         raise ValueError("Phân loại hướng dẫn trước.")
+    for field in ("requirements", "outline"):
+        if not isinstance(event.get(field, []), list) or not all(filled(x, ("id",)) for x in event.get(field, [])):
+            raise ValueError("Danh sách thay đổi không hợp lệ.")
     affected = []
+    if kind == "reinforce" and (event.get("requirements") or event.get("outline")):
+        raise ValueError("Không gắn thay đổi dàn ý vào sự kiện chỉ củng cố.")
     if kind != "reinforce":
         if kind == "foundation" and not filled(event, ("approval",)):
             raise ValueError("Cần xác nhận thay đổi nền tảng.")
@@ -101,6 +119,9 @@ def revise(state, event):
         sections = {x["id"]: x for x in old}
         changed = {x["id"] for x in event.get("requirements", [])}
         touched = {x["id"] for x in event.get("outline", [])}
+        if any(reqs[key]["kind"] == "required" and row.get("kind") != "required"
+               for row in event.get("requirements", []) for key in [row["id"]] if key in reqs) and kind != "foundation":
+            raise ValueError("Không hạ yêu cầu bắt buộc khi chưa xác nhận thay đổi nền tảng.")
         if not changed and not touched:
             raise ValueError("Thiếu thay đổi.")
         for row in event.get("requirements", []):
@@ -109,6 +130,9 @@ def revise(state, event):
             sections[row["id"]] = row
         m.update(requirements=list(reqs.values()), outline=list(sections.values()), revision=m["revision"] + 1)
         touched.update(x["id"] for x in old + m["outline"] if changed.intersection(x["requirement_ids"]))
+        from project_gate import validate_memory
+        validate_memory(result)
+        validate(result)
         affected = closure(m["outline"], touched)
         result.setdefault("recheck", {}).update(dict.fromkeys(affected, m["revision"]))
         # Preserve provenance, never manufacture confirmation of the new revision.
@@ -145,10 +169,51 @@ def merge(existing, incoming):
     return result
 
 
+def remember(state, event):
+    """Upsert one durable decision in a project-bound state snapshot."""
+    if not filled(event, ("project_id", "key", "value", "source", "status")):
+        raise ValueError("Thiếu dự án, mã, nội dung, nguồn hoặc trạng thái.")
+    if state.get("project_id") != event["project_id"]:
+        raise ValueError("Sai dự án; đặt project_id trong hồ sơ trước.")
+    rows = state["project_memory"]["outline"]
+    all_ids = {row["id"] for row in rows}
+    scope = event.get("sections", [])
+    if not isinstance(scope, list) or any(not isinstance(i, str) or i not in all_ids for i in scope):
+        raise ValueError("Mục ngoài dàn ý.")
+    status = event["status"]
+    if status not in ("active", "pending", "history"):
+        raise ValueError("Trạng thái không hợp lệ.")
+    result = copy.deepcopy(state)
+    key = " ".join(event["key"].casefold().split())
+    note = {k: " ".join(event[k].split()) for k in ("value", "source")}
+    note.update(sections=sorted(set(scope)), key=key, status=status)
+    notes = result.setdefault("decisions", [])
+    matching = [n for n in notes if n["key"] == key and n["sections"] == note["sections"]]
+    if note in matching:
+        return result
+    for old in matching:
+        if old["status"] == status or (status == "active" and old["status"] == "pending"):
+            old["status"] = "superseded"
+    notes.append(note)
+    if status == "active":
+        affected = closure(rows, scope or all_ids)
+        result.setdefault("recheck", {}).update(dict.fromkeys(affected, result["project_memory"]["revision"]))
+    return result
+
+
+def recall(state, ids=None):
+    if "decisions" not in state:
+        return
+    notes = state.pop("decisions")
+    for status, name in (("active", "active_decisions"), ("pending", "questions_only")):
+        state[name] = [n for n in notes if n["status"] == status and
+                       (ids is None or not n["sections"] or set(n["sections"]).intersection(ids))]
+
+
 def main():
     from project_gate import load_state, validate_state
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=["revise", "export", "import"])
+    parser.add_argument("operation", choices=["revise", "remember", "export", "import"])
     parser.add_argument("state", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--input", type=Path)
@@ -168,6 +233,8 @@ def main():
         data = json.loads(args.input.read_text(encoding="utf-8"))
         if args.operation == "revise":
             result = revise(state, data)
+        elif args.operation == "remember":
+            result = remember(state, data)
         else:
             state["learning_lessons"] = merge(lessons, data)
             result = state

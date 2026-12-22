@@ -5,12 +5,12 @@ Quy tắc của người viết, bổ sung ngày 2026-10-17: hỏi điều chưa
 ## Trong cuộc trò chuyện
 
 1. Chấp nhận chat tự nhiên, không cần prompt. Đọc tài liệu hiện có; xác định loại nhiệm vụ, chỉ hỏi môn/ngành nếu cần. Không mặc định Marketing hoặc suy ra ngành từ mã môn.
-2. Sau khi đã biết môn/ngành và công việc, tự chọn/giữ prompt, lấy đề/tiêu chí/mục tiêu còn thiếu, rồi hỏi tối đa 3 câu chính mỗi lượt, ưu tiên điểm ảnh hưởng mục tiêu, phạm vi, đầu vào, tiêu chí và đầu ra. Nhận câu trả lời rồi cập nhật và hỏi tiếp đến khi rõ các vấn đề liên quan; không giới hạn tổng số lượt. Dùng [nhóm câu hỏi theo dự án và IT](PROJECT_INTAKE.md) khi cần.
-3. Khi đủ rõ, bóc từng yêu cầu và lập dàn ý có mã liên kết; lưu project_memory, rồi tóm tắt cụ thể dự án, công việc, căn cứ và đầu ra; đợi người viết xác nhận hoặc sửa. Không dùng im lặng hoặc câu “làm luôn” để tự điền câu trả lời còn thiếu.
+2. Sau khi đã rõ việc cần làm, tự chọn/giữ prompt, lấy đề/tiêu chí/mục tiêu còn thiếu, rồi hỏi tối đa 3 câu chính mỗi lượt, ưu tiên điểm ảnh hưởng mục tiêu, phạm vi, đầu vào, tiêu chí và đầu ra. Nhận câu trả lời rồi cập nhật và hỏi tiếp đến khi rõ các vấn đề liên quan; không giới hạn tổng số lượt. Dùng [nhóm câu hỏi theo dự án và IT](PROJECT_INTAKE.md) khi cần.
+3. Khi đủ rõ, bóc từng yêu cầu và lập dàn ý có mã liên kết; lưu project_memory, rồi tóm tắt cụ thể dự án, công việc, căn cứ và đầu ra; chờ khi gate yêu cầu xác nhận. Không dùng im lặng hoặc câu “làm luôn” để tự điền câu trả lời còn thiếu.
 4. Sau xác nhận, làm phạm vi đã được giao. Trước mỗi công đoạn, tự chuẩn hóa yêu cầu và so với hồ sơ. Không hỏi lại dữ kiện còn hiệu lực.
 5. Khi có thay đổi/mâu thuẫn ảnh hưởng kết quả, hỏi rõ phần bị ảnh hưởng, cập nhật hồ sơ và cách hiểu. Không bắt đầu lại toàn bộ cuộc phỏng vấn nếu chỉ đổi một chi tiết.
 
-Lượt xác nhận kiểm tra cách hiểu, không xin quyền thực hiện lại. Dù đầu vào đã đầy đủ, chưa có phản hồi cho bản tóm tắt thì không kèm bản nháp ngay ở lượt trình bày tóm tắt. Việc kiểm tra/phản biện đầu vào để làm rõ vẫn được phép trước bước này.
+Lượt xác nhận kiểm tra cách hiểu, không xin quyền thực hiện lại. Khi gate yêu cầu xác nhận, chưa có phản hồi cho bản tóm tắt thì không kèm bản nháp ngay ở lượt trình bày tóm tắt. Việc kiểm tra/phản biện đầu vào để làm rõ vẫn được phép trước bước này.
 
 Chỉ hỏi những điều cần cho công việc hiện tại. Ví dụ, được phép cùng bàn chọn phương pháp khi đó chính là việc người viết yêu cầu; không cần giả vờ đã chốt phương pháp trước khi thảo luận. Sửa prompt hoặc sửa repo cũng là việc riêng, không đòi đủ dữ liệu của một luận văn để thực hiện.
 
@@ -26,7 +26,7 @@ Trước việc lớn, báo ngắn cách hiểu và đầu ra sẽ làm. Khi đ�
 | --- | --- | --- |
 | clarify | Thiếu thông tin liên quan hoặc có câu hỏi chặn công việc | Đọc đầu vào để làm rõ, hỏi và ghi nhận câu trả lời |
 | confirm | Đủ trường cần thiết nhưng thiếu xác nhận hiện hành | Trình bày cách hiểu và đợi người viết xác nhận |
-| ready | Có tóm tắt, xác nhận đúng hồ sơ và không còn câu hỏi chặn task | Thực hiện phạm vi đã được xác nhận |
+| ready | Đủ căn cứ và xác nhận nếu cần, không còn câu hỏi chặn task | Thực hiện phạm vi đã được xác nhận |
 | prompt_only | Chỉ yêu cầu tối ưu prompt | Sửa prompt, không thực hiện luận văn bên trong |
 
 `project_gate.py` đọc hồ sơ khai báo, không gọi mô hình và không tự ghi xác nhận. Nó không thể chứng minh người dùng thật sự đã nói câu xác nhận hoặc mô hình đã hiểu đúng. Chỉ lưu `message` sau khi có câu trả lời thực tế, gắn với tóm tắt đã trình bày. Nếu file chứa khai báo sai, script không thay thế việc đọc và đối chiếu thực tế.

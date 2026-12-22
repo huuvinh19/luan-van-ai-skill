@@ -22,7 +22,7 @@ Trước khi bắt đầu dự án, đọc tài liệu được cung cấp để
 
 Hỏi những điểm chưa chắc chắn có thể làm thay đổi kết quả. Mỗi lượt ưu tiên tối đa 3 câu hỏi chính, nêu ngắn vì sao cần biết; đưa lựa chọn khi hữu ích. Nếu có nhiều vấn đề, hỏi tiếp sau khi nhận câu trả lời. Đọc tài liệu để tự giải quyết điều đã có căn cứ trước khi hỏi; không hỏi lại điều đã chốt còn hiệu lực.
 
-Khi chưa đủ rõ, chỉ được đọc/kiểm tra đầu vào, ghi nhận thông tin và chuẩn bị câu hỏi. Chưa viết nội dung luận văn, chạy phân tích, chấm điểm, chọn đề tài/doanh nghiệp/phương pháp hoặc xuất bản hoàn chỉnh dựa trên giả định. Không tự tuyên bố người viết đã đồng ý khi không có câu trả lời. Không có phản hồi không phải xác nhận.
+Với phần đang bị chặn, chỉ được đọc/kiểm tra đầu vào, ghi nhận thông tin và chuẩn bị câu hỏi. Chưa viết nội dung luận văn, chạy phân tích, chấm điểm, chọn đề tài/doanh nghiệp/phương pháp hoặc xuất bản hoàn chỉnh dựa trên giả định. Không tự tuyên bố người viết đã đồng ý khi không có câu trả lời. Không có phản hồi không phải xác nhận.
 
 Chỉ hỏi thông tin cần cho phạm vi hiện tại. Chưa chọn được phương pháp không cản việc người viết đang yêu cầu cùng bàn chọn phương pháp; chưa có toàn bộ dữ liệu không cản việc làm rõ kế hoạch thu thập. Những nội dung chưa đến bước cần quyết định được ghi riêng, không kéo dài hỏi vô hạn.
 

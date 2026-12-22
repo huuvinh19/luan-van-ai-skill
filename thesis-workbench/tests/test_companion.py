@@ -42,6 +42,34 @@ class CompanionTests(unittest.TestCase):
         self.m["outline"][0]["subjects"] = ["buyer"]
         self.assertEqual(evaluate_gate(self.p, self.s, "draft")["status"], "confirm")
 
+    def test_decision_scope(self):
+        self.s["project_id"] = "alpha"
+        e = dict(project_id="alpha", key="method", source="brief", sections=["B"],
+                 value="prior_choice", status="active")
+        saved = c.remember(self.s, e)
+        self.assertEqual(saved, c.remember(saved, dict(e, key=" METHOD ")))
+        self.assertEqual(set(saved["recheck"]), {"B", "C"})
+        pending = c.remember(saved, dict(e, status="pending", value="candidate"))
+        waiting = c.remember(self.s, dict(e, status="pending"))
+        self.assertFalse(evaluate_gate(self.p, waiting, "draft", section="C")["can_execute"])
+        self.assertTrue(evaluate_gate(self.p, waiting, "draft", section="D")["can_execute"])
+        view = copy.deepcopy(pending)
+        c.recall(view, {"B"})
+        self.assertEqual(view["active_decisions"][0]["value"], "prior_choice")
+        self.assertEqual(view["questions_only"][0]["value"], "candidate")
+        new = c.remember(pending, dict(e, value="updated_choice"))
+        validate_state(new)
+        self.assertEqual(new["decisions"][0]["status"], "superseded")
+        prompt = assemble("draft", self.p, state=new, section="C")
+        self.assertIn("updated_choice", prompt)
+        self.assertNotIn("prior_choice", prompt)
+        self.assertNotIn("updated_choice", assemble("draft", self.p, state=new, section="D"))
+        with self.assertRaises(ValueError):
+            c.remember(new, dict(e, project_id="beta"))
+
+    def test_single_entry(self):
+        self.assertEqual(list(ROOT.parent.rglob("SKILL.md")), [ROOT.parent / "SKILL.md"])
+
     def test_changes(self):
         event = dict(kind="foundation", source="brief", revision=1, reason="measurement",
                      outline=[dict(self.m["outline"][0], title="New")])
@@ -134,3 +162,59 @@ class CompanionTests(unittest.TestCase):
         report.update(overall_verdict="ready_for_scope", required_ids=["P99"], recheck={"B": 1})
         codes = {i["code"] for i in audit_review(report)["issues"]}
         self.assertTrue({"missing_required_check", "stale_review"} <= codes)
+
+    def test_revision_scope_rc4(self):
+        event = dict(kind="change", source="brief", revision=1, reason="new criteria")
+        first = self.m["outline"][0]
+        new = c.revise(self.s, dict(event, outline=[dict(first, id="E", title="extra")]))
+        self.assertTrue(evaluate_gate(self.p, new, "draft", section="D")["can_execute"])
+        new = c.revise(self.s, dict(event, outline=[dict(first, title="changed")]))
+        new["user_confirmation"] = copy.deepcopy(self.s["user_confirmation"])
+        new["user_confirmation"].update(memory_sha256=memory_fingerprint(new))
+        self.assertEqual(evaluate_gate(self.p, new, "draft", section="C")["status"], "recheck")
+        self.assertTrue(evaluate_gate(self.p, new, "draft", section="D")["can_execute"])
+        receipt = {}
+        assemble("draft", self.p, state=new, section="C", receipt=receipt)
+        self.assertEqual(receipt["selected"], "review")
+
+    def test_combined_review_flags(self):
+        report = json.loads((ROOT / "templates/self-review.json").read_text())
+        report.update(revision=1, overall_verdict="ready_for_scope", review_type="general",
+                      tracked_errors=["E3"], required_ids=["P99"], recheck={"C": 1})
+        report["criteria"].pop()
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = [Path(tmp) / name for name in ("report", "state")]
+            for path, value in zip(paths, (report, self.s)):
+                path.write_text(json.dumps(value))
+            result = subprocess.run([sys.executable, ROOT / "scripts/audit_self_review.py",
+                                     "--report", paths[0], "--state", paths[1]], capture_output=True)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            issues = json.loads(result.stdout)["issues"]
+            self.assertTrue({"missing_tracked_error", "stale_review", "missing_required_check"} <=
+                            {x["code"] for x in issues})
+            self.assertIn("language_presentation", str(issues))
+            self.assertIn("P99", str(issues))
+
+    def test_shared_lesson_scope(self):
+        row = dict.fromkeys(c.LESSON, "synthetic")
+        row.update(status="active", scope="shared", approved=True, redacted=True, extra="secret-x")
+        self.s["learning_lessons"] = [row, dict(row, id="not-cleared", redacted=False)]
+        out = assemble("draft", self.p, state=self.s)
+        self.assertIn("synthetic", out)
+        self.assertNotIn("secret-x", out)
+        self.assertNotIn("not-cleared", out)
+
+    def test_hwqg_rc4(self):
+        import web_runtime as wr
+        source = (ROOT / wr.HWQG).read_text()
+        for path in (ROOT.parent / "SKILL.md", ROOT / "rules/core.vi.md", ROOT / "rules/review-criteria.vi.md"):
+            self.assertIn("human-like-writing.vi.md", path.read_text())
+        for invalid in (source.replace("- HW11:", "- HW12:"), source.replace("- HW02:", "- lost:")):
+            with self.assertRaises(ValueError):
+                wr.writing_gate(lambda _: invalid)
+        for result in (assemble("general", quick_edit=True, state={"support": "review"}),
+                       assemble("draft", self.p, state=self.s)):
+            for i in range(1, 43):
+                self.assertEqual(result.count(f"HW{i:02}:"), 1)
+        self.assertIn("Review:", assemble("general", quick=True, state={"support": "review"}))
+        self.assertNotIn("HW01:", assemble("general", quick=True))

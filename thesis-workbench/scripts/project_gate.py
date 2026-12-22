@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import companion
 import quality
+import web_runtime
 import hashlib
 import json
 from pathlib import Path
 import sys
 
-TASK_NAMES = {"general", "intake", "outline", "sources", "literature", "methodology",
-              "analysis", "draft", "review", "citations", "translate", "export", "optimize", "clarify", "self-review"}
+TASK_NAMES = set(web_runtime.TASKS)
 
 
 # Other institutional or publisher styles use "custom" and the project guide.
@@ -102,6 +102,11 @@ def validate_memory(state: dict) -> None:
             if key == "requirements":
                 if row.get("kind") not in ("required", "suggestion"):
                     raise ValueError("Yêu cầu phải phân biệt required hoặc suggestion.")
+                if "conditions" in row:
+                    parts = row["conditions"]
+                    if not isinstance(parts, dict) or not parts or not all(
+                            isinstance(x, str) and x.strip() for pair in parts.items() for x in pair):
+                        raise ValueError("conditions cần ánh xạ mã sang điều kiện cụ thể.")
                 ids.add(row["id"])
             else:
                 refs = row.get("requirement_ids")
@@ -196,7 +201,7 @@ def validate_state(state: dict) -> None:
             raise ValueError(f"Câu hỏi {qid} đã ghi resolved nhưng thiếu câu trả lời.")
 
 
-def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
+def _evaluate_project(profile: dict | None, state: dict | None, task: str) -> dict:
     profile = {} if profile is None else profile
     validate_profile(profile)
     if not isinstance(task, str) or task not in TASK_NAMES:
@@ -307,18 +312,61 @@ def evaluate_gate(profile: dict | None, state: dict | None, task: str) -> dict:
     }
 
 
+def evaluate_gate(profile, state, task, *, section=None):
+    if section and task == "optimize":
+        raise ValueError("Optimize không nhận mục bài.")
+    if isinstance(state, dict) and state.get("support") == "review" and task in ("draft", "general"):
+        task = "review"
+    gate = _evaluate_project(profile, state, task)
+    if section and state and gate["status"] == "confirm" and state.get("previous_confirmation"):
+        previous = next((x for x in reversed(state.get("changes", [])) if x.get("prior_outline")), None)
+        if previous and previous.get("new_revision") == state["project_memory"].get("revision"):
+            prior = dict(state, project_memory=previous["prior_outline"], user_confirmation=state["previous_confirmation"])
+            prior_ids = {x["id"] for x in prior["project_memory"]["outline"]}
+            prior["recheck"] = {k: v for k, v in prior.get("recheck", {}).items() if k in prior_ids}
+            prior["word_budget"] = {k: v for k, v in prior.get("word_budget", {}).items() if k in prior_ids}
+            old = _evaluate_project(profile, prior, task)
+            if old["can_execute"] and section in prior_ids and section not in state.get("recheck", {}) and section not in previous["affected"]:
+                original = companion.closure(prior["project_memory"]["outline"], [section], reverse=True)
+                current = companion.closure(state["project_memory"]["outline"], [section], reverse=True)
+                def scope(m):
+                    rows = [x for x in m["outline"] if x["id"] in current]
+                    refs = {i for row in rows for i in row["requirement_ids"]}
+                    return rows, [x for x in m["requirements"] if x["id"] in refs]
+                if original == current and scope(prior["project_memory"]) == scope(state["project_memory"]):
+                    gate.update(status="ready", can_execute=True, intake_stage="ready",
+                                next_action="Chỉ tiếp tục mục không đổi đã xác nhận. Bản mới vẫn chờ duyệt.")
+    if section and not (state or {}).get("project_memory"):
+        raise ValueError("Cần dàn ý trước khi lọc mục.")
+    pending = (state or {}).get("recheck", {})
+    if section:
+        ids = companion.closure(state["project_memory"]["outline"], [section], reverse=True)
+        pending = {k: v for k, v in pending.items() if k in ids}
+    unresolved = [n["key"] for n in (state or {}).get("decisions", [])
+                  if n["status"] == "pending" and (not section or not n["sections"] or set(ids).intersection(n["sections"]))]
+    if gate["can_execute"] and unresolved and task in {"general", "draft", "analysis", "translate", "export", "literature", "methodology"}:
+        gate.update(status="recheck", intake_stage="recheck", can_execute=False,
+                    next_action="Hỏi lại quyết định chưa chốt: " + ", ".join(unresolved))
+    if gate["can_execute"] and pending and task in {"general", "draft", "analysis", "translate", "export", "literature", "methodology"}:
+        gate.update(status="recheck", intake_stage="recheck", can_execute=False,
+                    pending_sections=sorted(pending),
+                    next_action="Rà mục cũ và tiền đề trước; chỉ sửa phần được phép, chưa dùng kết quả cũ để viết tiếp.")
+    return gate
+
+
 def main(argv: list[str] | None = None) -> int:
     from build_prompt import TASKS, load_profile
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--task", choices=TASKS, default="general")
+    parser.add_argument("--section")
     args = parser.parse_args(argv)
     try:
         profile = load_profile(args.project / "project.json")
         state_path = args.project / "project_state.json"
         state = load_state(state_path) if state_path.exists() else None
-        result = evaluate_gate(profile, state, args.task)
+        result = evaluate_gate(profile, state, args.task, section=args.section)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["can_execute"] else 1
     except (OSError, ValueError, TypeError) as exc:
