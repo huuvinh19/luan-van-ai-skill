@@ -28,6 +28,8 @@ ROUTE = """## Điều hướng
 - Assignment Mode: [bài tập và BTEC](thesis-workbench/rules/assignment-mode.vi.md). Thesis Mode: [nghiên cứu](thesis-workbench/docs/WORKFLOW.md). Dự án kỹ thuật chọn module theo đầu ra, không bắt buộc quy trình luận văn.
 - Khi lập hoặc đổi dàn ý, đọc [kiểm định và phiên bản](thesis-workbench/prompts/02-outline.md); rà lại các mục bị ảnh hưởng trước khi dùng tiếp.
 
+Theo việc đang làm, chỉ mở hướng dẫn bổ trợ tương ứng: [nghiên cứu](skills/academic-research-vietnamese/guide.md), [tối ưu prompt](skills/prompt-optimizer/guide.md), [phản biện](skills/candid-academic-mentor/guide.md). Ưu tiên đề và quy tắc dự án khi có khác biệt.
+
 ## Nạp đúng phần cần làm
 
 Khi soạn, sửa, dịch, chấm hoặc xuất, dùng [mục 3 bắt buộc](thesis-workbench/rules/core.vi.md#3-viết-rõ-ràng-và-nhất-quán) và [HWQG](thesis-workbench/rules/human-like-writing.vi.md) trong cùng lượt biên tập. Quick chỉ xét câu được giao theo ngữ cảnh, không in bảng kiểm. Dùng [mục 6](thesis-workbench/rules/core.vi.md#6-dung-lượng-và-độ-sâu) cho dung lượng và độ sâu.

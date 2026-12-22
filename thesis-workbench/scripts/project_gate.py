@@ -102,6 +102,11 @@ def validate_memory(state: dict) -> None:
             if key == "requirements":
                 if row.get("kind") not in ("required", "suggestion"):
                     raise ValueError("Yêu cầu phải phân biệt required hoặc suggestion.")
+                if "conditions" in row:
+                    parts = row["conditions"]
+                    if not isinstance(parts, dict) or not parts or not all(
+                            isinstance(x, str) and x.strip() for pair in parts.items() for x in pair):
+                        raise ValueError("conditions cần ánh xạ mã sang điều kiện cụ thể.")
                 ids.add(row["id"])
             else:
                 refs = row.get("requirement_ids")
@@ -337,6 +342,11 @@ def evaluate_gate(profile, state, task, *, section=None):
     if section:
         ids = companion.closure(state["project_memory"]["outline"], [section], reverse=True)
         pending = {k: v for k, v in pending.items() if k in ids}
+    unresolved = [n["key"] for n in (state or {}).get("decisions", [])
+                  if n["status"] == "pending" and (not section or not n["sections"] or set(ids).intersection(n["sections"]))]
+    if gate["can_execute"] and unresolved and task in {"general", "draft", "analysis", "translate", "export", "literature", "methodology"}:
+        gate.update(status="recheck", intake_stage="recheck", can_execute=False,
+                    next_action="Hỏi lại quyết định chưa chốt: " + ", ".join(unresolved))
     if gate["can_execute"] and pending and task in {"general", "draft", "analysis", "translate", "export", "literature", "methodology"}:
         gate.update(status="recheck", intake_stage="recheck", can_execute=False,
                     pending_sections=sorted(pending),

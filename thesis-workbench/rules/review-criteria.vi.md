@@ -59,3 +59,5 @@ Khi có phản hồi, nhận diện phiên bản, tìm lỗi cùng nguyên nhân
 ## Đóng lỗi
 
 Đối chiếu độ đủ và ý mất theo mục 6 core.vi.md. Tự rà trong cùng phiên là self-review, không phải chấm độc lập. Với lỗi quan trọng giữ cùng mã findings, mã yêu cầu, vị trí, căn cứ, mức ảnh hưởng, biện pháp và phiên bản. OPEN → FIXED_PENDING_VERIFICATION khi sửa → VERIFIED chỉ sau khi kiểm đúng bản và ghi bằng chứng mới. Tái diễn thì REOPENED cùng mã, tìm nguyên nhân và kiểm lại. Không hạ mức hay đổi kết luận vì người dùng đồng ý hoặc phản đối. Có lỗi nghiêm trọng chưa xác minh thì không kết luận sẵn sàng.
+
+Lập đối chiếu từng mã → từng điều kiện → vị trí và trích đoạn → lý do đủ/thiếu → cách sửa. Không tính từ khóa hay câu nhắc lại đề là bằng chứng. Đạt khi tất cả đều đủ; đạt một phần khi mới đáp ứng một phần; chưa đạt khi chưa đáp ứng gì. Thiếu tài liệu để kiểm tra thì nêu giới hạn, không cấp mức. Không bù trừ giữa các điều kiện P/M/D hoặc suy điểm từ văn phong. Rà lại yêu cầu nền và đối chiếu với brief, kể cả khi script không báo lỗi.

@@ -1,6 +1,6 @@
 # Academic Companion
 
-Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.4 là bản thử nghiệm đang chờ nghiệm thu.
+Dùng AI để hiểu đề, viết và kiểm tra bài tập, báo cáo nhóm, dự án kỹ thuật hoặc nghiên cứu. Dành cho sinh viên nhiều ngành. Bản 2.0.0-rc.5 là bản thử nghiệm đang chờ nghiệm thu.
 
 [Kiến trúc và ma trận](thesis-workbench/docs/ARCHITECTURE.md) · [Kiểm toán và thử RC4](thesis-workbench/docs/RC4.md)
 
@@ -21,3 +21,5 @@ Với bài lớn, kiểm tra và xác nhận dàn ý trước khi viết. Lưu �
 [Cách chạy với Python](thesis-workbench/docs/TOOLS.md) · [Thay đổi](CHANGELOG.md) · [Lộ trình](ROADMAP.md)
 
 Báo lỗi qua [Issues](https://github.com/huuvinh19/luan-van-ai-skill/issues) với ví dụ giả lập, kết quả mong đợi và thực tế. Để đóng góp, mở PR kèm kiểm thử theo [AGENTS.md](AGENTS.md).
+
+Một điểm vào; tự lưu quyết định theo dự án qua companion.py remember. Khi tự chấm toàn bài, dùng --state và --text; hồ sơ cũ bổ sung verb và conditions theo [dàn ý](thesis-workbench/prompts/02-outline.md). Kiểm tra cấu trúc không thay thế đánh giá học thuật.

@@ -42,6 +42,34 @@ class CompanionTests(unittest.TestCase):
         self.m["outline"][0]["subjects"] = ["buyer"]
         self.assertEqual(evaluate_gate(self.p, self.s, "draft")["status"], "confirm")
 
+    def test_decision_scope(self):
+        self.s["project_id"] = "alpha"
+        e = dict(project_id="alpha", key="method", source="brief", sections=["B"],
+                 value="prior_choice", status="active")
+        saved = c.remember(self.s, e)
+        self.assertEqual(saved, c.remember(saved, dict(e, key=" METHOD ")))
+        self.assertEqual(set(saved["recheck"]), {"B", "C"})
+        pending = c.remember(saved, dict(e, status="pending", value="candidate"))
+        waiting = c.remember(self.s, dict(e, status="pending"))
+        self.assertFalse(evaluate_gate(self.p, waiting, "draft", section="C")["can_execute"])
+        self.assertTrue(evaluate_gate(self.p, waiting, "draft", section="D")["can_execute"])
+        view = copy.deepcopy(pending)
+        c.recall(view, {"B"})
+        self.assertEqual(view["active_decisions"][0]["value"], "prior_choice")
+        self.assertEqual(view["questions_only"][0]["value"], "candidate")
+        new = c.remember(pending, dict(e, value="updated_choice"))
+        validate_state(new)
+        self.assertEqual(new["decisions"][0]["status"], "superseded")
+        prompt = assemble("draft", self.p, state=new, section="C")
+        self.assertIn("updated_choice", prompt)
+        self.assertNotIn("prior_choice", prompt)
+        self.assertNotIn("updated_choice", assemble("draft", self.p, state=new, section="D"))
+        with self.assertRaises(ValueError):
+            c.remember(new, dict(e, project_id="beta"))
+
+    def test_single_entry(self):
+        self.assertEqual(list(ROOT.parent.rglob("SKILL.md")), [ROOT.parent / "SKILL.md"])
+
     def test_changes(self):
         event = dict(kind="foundation", source="brief", revision=1, reason="measurement",
                      outline=[dict(self.m["outline"][0], title="New")])

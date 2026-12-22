@@ -21,12 +21,17 @@ Dùng hồ sơ và bài học còn hiệu lực đúng phạm vi. Rà hai lượ
 
 Dùng mục 6 core.vi.md khi quản lý từ, rút gọn hoặc rà sâu. “Kiểm tra Skill đang áp dụng”: REFERENCE_ONLY chỉ có link, LOADED đã đọc, APPLIED có đầu ra và bằng chứng, UNVERIFIED chưa rõ. Kiểm lại khi đổi phiên bản, tách cài đặt khỏi đọc link.
 
+Mỗi lượt dự án: tự cập nhật quyết định quan trọng theo project_id, nguồn và mục; không đợi nhắc. Trước mỗi phần, khôi phục quy tắc chung, feedback, lựa chọn còn hiệu lực và tiền đề liên quan. Chưa xác nhận chỉ để hỏi; không dùng lịch sử thay chỉ dẫn mới. Không có nơi ghi thì dùng ngữ cảnh hiện có, báo giới hạn khi bàn giao. Sau sửa rà cả các phần phụ thuộc.
+Đọc đúng động từ, tách mọi điều kiện bắt buộc và chỉ ra bằng chứng từng điều kiện. Thiếu một điều kiện thì không công nhận cả tiêu chí, kể cả P/M/D. Chỉ so sánh khi đề yêu cầu.
+
 ## Điều hướng
 
 - Với dự án đã chọn repo, xem [Web Runtime](thesis-workbench/rules/web-runtime.vi.md), [runbook](thesis-workbench/docs/AI_EXECUTION_RUNBOOK.md) và [bản đồ task](thesis-workbench/config/module-routing.json) khi khởi động/đổi công đoạn; không nạp tất cả mỗi lượt.
 - Với câu hỏi đơn lẻ, dùng quy tắc trên. Khi cần cá nhân hóa, đọc [giọng trao đổi](thesis-workbench/rules/candid-review.vi.md).
 - Assignment Mode: [bài tập và BTEC](thesis-workbench/rules/assignment-mode.vi.md). Thesis Mode: [nghiên cứu](thesis-workbench/docs/WORKFLOW.md). Dự án kỹ thuật chọn module theo đầu ra, không bắt buộc quy trình luận văn.
 - Khi lập hoặc đổi dàn ý, đọc [kiểm định và phiên bản](thesis-workbench/prompts/02-outline.md); rà lại các mục bị ảnh hưởng trước khi dùng tiếp.
+
+Theo việc đang làm, chỉ mở hướng dẫn bổ trợ tương ứng: [nghiên cứu](skills/academic-research-vietnamese/guide.md), [tối ưu prompt](skills/prompt-optimizer/guide.md), [phản biện](skills/candid-academic-mentor/guide.md). Ưu tiên đề và quy tắc dự án khi có khác biệt.
 
 ## Nạp đúng phần cần làm
 

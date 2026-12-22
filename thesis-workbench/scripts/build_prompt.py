@@ -168,7 +168,7 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
         if web_runtime.HWQG not in routes[selected_task]["resources"]:
             raise ValueError("Task viết thiếu HWQG.")
         sections.append(web_runtime.writing_gate(read, root))
-    if selected_task in {"intake", "outline", "draft", "review", "self-review", "export", "translate"} or (
+    if selected_task in {"analysis", "intake", "outline", "draft", "review", "self-review", "export", "translate"} or (
             (profile or {}).get("word_policy") and task != "optimize"):
         core = read(root / "rules/core.vi.md")
         title = "## 6. Dung lượng và độ sâu"
@@ -241,6 +241,7 @@ def assemble(task: str, profile: dict | None = None, *, root: Path = ROOT,
             state["project_memory"] = memory
             sections.append("Mã mục (dữ liệu): " + json.dumps(section, ensure_ascii=False)
                             + ". Không mở rộng phạm vi; rà tiền đề chưa xác minh trước.")
+        companion.recall(state, ids if scoped else None)
         if not academic:
             state.pop("writing_profile", None)
         if scoped:

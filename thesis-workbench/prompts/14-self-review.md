@@ -7,3 +7,5 @@ Rà bản vừa viết với [cùng bộ tiêu chí dùng chấm bài người h
 Trả bản hiện hành và phần còn vướng theo yêu cầu. Khi cần lưu kết quả có cấu trúc, dùng [mẫu tự rà](../templates/self-review.json).
 
 Tự rà cùng phiên là self-review. Nếu có người hoặc phiên đánh giá độc lập, chỉ đưa đề, rubric, hướng dẫn và bản bài hiện tại; không gửi kết luận cũ.
+
+Khi chấm toàn bài, chạy audit_self_review.py --state STATE --report REPORT --text DRAFT. Trong mỗi criteria tương ứng, conditions là danh sách gồm id, judgment (met/partly_met/not_met), reason, location, evidence nguyên văn từ bản thảo và next_action nếu thiếu. Hồ sơ cũ phải tách điều kiện trước khi xác nhận đạt. Script không hiểu nghĩa; tự kiểm bằng chứng thực sự trả lời đúng động từ và đủ phạm vi.

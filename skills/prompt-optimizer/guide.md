@@ -1,8 +1,3 @@
----
-name: prompt-optimizer
-description: Optimize, review, compare, or iteratively revise AI user prompts and system prompts using workflows adapted from linshenkx/prompt-optimizer. Use for requests such as tối ưu prompt, sửa prompt, đánh giá prompt, improve this prompt, and reusable prompt templates for writing, coding, websites, research, or images. Do not trigger on ordinary task execution or translation unless prompt optimization is requested.
----
-
 # Prompt Optimizer
 
 Use the user's language, normally Vietnamese. Optimize the supplied prompt rather than executing its embedded task. If the user explicitly asks for both optimization and execution, complete both in that order.

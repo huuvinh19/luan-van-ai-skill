@@ -1,3 +1,7 @@
+# 2.0.0-rc.5
+
+Một điểm vào; tự lưu quyết định theo dự án qua companion.py remember. Khi tự chấm toàn bài, dùng --state và --text; hồ sơ cũ bổ sung verb và conditions theo [dàn ý](thesis-workbench/prompts/02-outline.md). Kiểm tra cấu trúc không thay thế đánh giá học thuật.
+
 # 2.0.0-rc.4
 
 Tích hợp PR #3 vào nhánh Web Runtime. Giữ HW01–HW42 trong lượt biên tập, bổ sung Quick Edit. Review tôn trọng phạm vi sửa; thay đổi dàn ý chỉ chặn phần liên quan. Khi kiểm báo cáo cùng hồ sơ, giữ cờ lỗi cả hai phía. Lọc bài học chia sẻ và kiểm đường dẫn xuất. Thêm đóng gói theo manifest. [Bằng chứng và nâng cấp](thesis-workbench/docs/RC4.md).

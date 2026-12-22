@@ -1,8 +1,3 @@
----
-name: academic-research-vietnamese
-description: "Vietnamese academic research, thesis planning, writing, revision and citation checks, adapted from Imbad0202/academic-research-skills. Use for làm luận, tiểu luận, luận văn, khóa luận, đề cương, tổng quan tài liệu and academic follow-ups. Prioritize the current assignment and confirmed project; use the assignment's citation style, with Harvard as the fallback. Exclude unrelated chat and repository maintenance."
----
-
 # Nghiên cứu và viết luận
 
 Use the academic-research-skills workflow for the academic task requested. Default to Vietnamese and the citation policy of this repository; follow the current assignment and the user's latest requirements. Load project facts from the current conversation and supplied materials, not from another person's or a previous project's history. Never claim universal activation in environments where this skill is unavailable.

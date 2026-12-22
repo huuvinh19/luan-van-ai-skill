@@ -26,6 +26,26 @@ class SelfReviewTests(unittest.TestCase):
             "grade": None, "grading_basis": None,
         }
 
+    def test_condition_map(self):
+        item = self.report["criteria"][0]
+        spec = dict(id="R1", kind="required", verb="Explain", conditions={"a": "cause", "b": "impact"})
+        def check():
+            return {i["code"] for i in audit_review(self.report, requirements=[spec], text="alpha beta")["issues"]}
+        a = dict(id="a", judgment="met", reason="cause", evidence="alpha", location="§1")
+        item["conditions"] = [a]
+        self.assertIn("condition_coverage", check())
+        item["conditions"].append(dict(a))
+        self.assertIn("condition_coverage", check())
+        b = item["conditions"][1]
+        b.update(id="b", judgment="partly_met", next_action="expand")
+        self.assertIn("condition_mismatch", check())
+        b.update(judgment="met", evidence="absent")
+        self.assertIn("condition_evidence", check())
+        b.update(evidence="beta", reason="impact")
+        self.assertFalse(check())
+        del spec["conditions"]
+        self.assertIn("missing_decomposition", check())
+
     def codes(self):
         return {item["code"] for item in audit_review(self.report)["issues"]}
 
